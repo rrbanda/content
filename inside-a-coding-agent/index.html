@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a coding agent</title>
+<script>if (/(?:\?|&)view=notes(?:&|$)/.test(location.search)) document.documentElement.classList.add("notes-view");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800;900&family=Red+Hat+Mono:wght@400;500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#151515; --card:#1c1c1c; --text:#fff; --soft:#d2d2d2; --muted:#8c8c8c;
+  --red:#EE0000; --red-l:#F56E6E; --teal:#37A3A3; --purple:#876FD4; --green:#87BB62; --amber:#F4B400;
+  --line:#2c2c2c; --line-2:#3a3a3a;
+  --sans:"Red Hat Display", Inter, system-ui, sans-serif;
+  --textf:"Red Hat Text", Inter, system-ui, sans-serif;
+  --mono:"Red Hat Mono", ui-monospace, Menlo, monospace;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+html { font-size: clamp(18px, min(1.4vw, 2.55vh), 24px); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { height:100%; background:var(--bg); color:var(--text); font-family:var(--sans); overflow:hidden; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+.deck { position:relative; height:100vh; }
+.slide { position:absolute; inset:0; padding:1.6rem 2.4rem 3.6rem; display:flex; opacity:0; visibility:hidden; pointer-events:none; }
+.slide.current { opacity:1; visibility:visible; pointer-events:auto; }
+.inner { position:relative; z-index:1; width:min(92rem, 100%); margin:0 auto; display:flex; flex-direction:column; flex:1; min-height:0; }
+.glow { position:absolute; border-radius:50%; pointer-events:none; filter:blur(8px); }
+.glow.a { width:34rem; height:34rem; right:-6rem; top:-8rem; background:radial-gradient(circle, rgba(238,0,0,.22), transparent 68%); }
+.glow.b { width:24rem; height:24rem; left:-8rem; bottom:-6rem; background:radial-gradient(circle, rgba(103,83,172,.18), transparent 70%); }
+.eyebrow { font:700 .78rem var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--red); }
+h1 { font-size:3.15rem; line-height:1.02; letter-spacing:-.03em; font-weight:800; max-width:14ch; }
+h2 { font-size:2.05rem; line-height:1.12; letter-spacing:-.02em; font-weight:700; }
+.lead { margin-top:.65rem; max-width:42ch; font-family:var(--textf); font-size:1.2rem; line-height:1.4; color:var(--soft); }
+.accent { color:var(--red); }
+.slide.current .anim { animation:rise .55s var(--ease) both; animation-delay:calc(var(--i, 0) * 70ms); }
+@keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+@keyframes flow { from { transform:translateX(-120%); } to { transform:translateX(320%); } }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity:.35; } 50% { opacity:1; } }
+@keyframes orbit { to { offset-distance:100%; } }
+
+/* title */
+.hero { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:1.5rem; align-items:stretch; }
+.hero-copy { display:flex; flex-direction:column; min-height:0; justify-content:center; }
+.hero h1 { font-size:2.85rem; line-height:1.08; }
+.hero .lead { font-size:1.08rem; margin-top:.4rem; }
+.hero .agenda { margin-top:.5rem; }
+.hero .agenda button { padding:.28rem .15rem; }
+.hero .agenda button em { display:none; }
+.hero .by { margin-top:.4rem; }
+.ticket { display:inline-flex; align-items:center; gap:.45rem; margin-top:.85rem; align-self:flex-start; font:600 .82rem var(--mono); color:#fff; background:#2a0000; border:1px solid rgba(238,0,0,.55); border-radius:999px; padding:.32rem .75rem; }
+.ticket i { width:.45rem; height:.45rem; border-radius:50%; background:var(--red); box-shadow:0 0 8px var(--red); animation:pulse 1.8s ease-in-out infinite; }
+.agenda { margin-top:1rem; max-width:40rem; }
+.agenda-k { font:700 .72rem var(--mono); letter-spacing:.16em; text-transform:uppercase; color:#a3a3a3; padding-bottom:.4rem; border-bottom:1px solid var(--line); }
+.agenda button { width:100%; display:grid; grid-template-columns:2.4rem 1fr auto; gap:.65rem; align-items:center; text-align:left; padding:.42rem .2rem; border-bottom:1px solid #242424; }
+.agenda button i { font-style:normal; font:700 .95rem var(--mono); color:var(--red); }
+.agenda button b { display:block; font-size:1.12rem; }
+.agenda button em { display:block; font-style:normal; font-family:var(--textf); font-size:.92rem; color:#c8c8c8; }
+.agenda button small { font:600 .78rem var(--mono); color:#8a8a8a; }
+.agenda button:hover, .agenda button:focus-visible { background:linear-gradient(90deg, rgba(238,0,0,.14), transparent 72%); outline:none; }
+.agenda button:hover small { color:var(--red-l); }
+.by { margin-top:.85rem; font:500 .82rem var(--mono); color:#b0b0b0; }
+.art { min-height:0; display:flex; align-items:center; justify-content:center; }
+.art svg { width:min(100%, 46rem); height:min(100%, 78vh); overflow:visible; }
+.ring-spin { transform-origin:260px 260px; animation:spin 48s linear infinite; }
+.core-halo { transform-origin:260px 260px; animation:pulse 2.8s ease-in-out infinite; }
+.orbiter { offset-path:path("M260,72 A188,188 0 1 1 259.9,72"); offset-rotate:0deg; animation:orbit 12s linear infinite; }
+
+/* machine */
+.machine { flex:1; min-height:0; margin-top:.7rem; display:grid; grid-template-columns:minmax(0,1fr) 2.4rem minmax(0,1.2fr) 2.4rem minmax(0,1fr); }
+.col { min-height:0; border-radius:14px; padding:.75rem .8rem; display:flex; flex-direction:column; gap:.4rem; }
+.col h3 { font:700 .75rem var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+.col.in { background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); border:1px solid var(--line); }
+.col.in h3 { color:var(--muted); }
+.col.mid { background:radial-gradient(circle at 50% 18%, rgba(238,0,0,.16), transparent 55%), #161616; border:1px solid rgba(238,0,0,.4); }
+.col.mid h3 { color:var(--red-l); text-align:center; }
+.col.out { background:linear-gradient(180deg, rgba(62,134,53,.1), rgba(62,134,53,.02)); border:1px solid rgba(135,187,98,.3); }
+.col.out h3 { color:var(--green); }
+.stack { flex:1; min-height:0; display:flex; flex-direction:column; gap:.4rem; }
+.chip { flex:1; text-align:left; background:#1a1a1a; border:1px solid #333; border-left:3px solid var(--c, var(--red)); border-radius:9px; padding:.45rem .7rem; display:flex; flex-direction:column; justify-content:center; }
+.chip:hover, .chip:focus-visible { border-color:var(--red); outline:none; transform:translateX(2px); }
+.chip b { font-size:1.02rem; }
+.chip span { font-family:var(--textf); font-size:.88rem; color:#c8c8c8; line-height:1.3; margin-top:.12rem; }
+.pipe { display:flex; align-items:center; }
+.pipe span { position:relative; display:block; height:2px; width:100%; background:#333; overflow:hidden; }
+.pipe span::after { content:""; position:absolute; top:-1px; left:0; width:46%; height:4px; background:linear-gradient(90deg, transparent, var(--red), transparent); animation:flow 1.5s linear infinite; }
+.seq { flex:1; min-height:0; display:flex; flex-direction:column; gap:.35rem; }
+.seq button { flex:1; display:grid; grid-template-columns:1.7rem 1fr; gap:.55rem; align-items:center; text-align:left; background:#1a1a1a; border:1px solid #333; border-radius:8px; padding:.35rem .6rem; }
+.seq button:hover, .seq button:focus-visible { border-color:var(--red); outline:none; }
+.seq i { font-style:normal; width:1.6rem; height:1.6rem; border-radius:50%; display:grid; place-items:center; font:800 .78rem var(--mono); color:#fff; background:var(--red); }
+.seq b { display:block; font-size:.95rem; line-height:1.15; }
+.seq em { display:block; font-style:normal; font-family:var(--textf); font-size:.82rem; color:#c8c8c8; }
+
+/* walk */
+.walk { flex:1; min-height:0; margin-top:.55rem; display:flex; flex-direction:column; gap:.7rem; }
+.track { position:relative; display:grid; grid-template-columns:repeat(7, 1fr); padding:1.35rem .2rem .15rem; }
+.rail { position:absolute; left:7%; right:7%; top:2.15rem; height:2px; background:#333; overflow:hidden; }
+.rail i { position:absolute; top:-1px; left:0; width:22%; height:4px; background:linear-gradient(90deg, transparent, var(--red), transparent); animation:flow 2.2s linear infinite; }
+.traveler { position:absolute; top:1.72rem; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:#fff; box-shadow:0 0 0 5px rgba(238,0,0,.28), 0 0 16px var(--red); transition:left .55s var(--ease); z-index:2; }
+.node { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+.ball { width:34px; height:34px; border-radius:50%; border:2px solid #4a4a4a; background:#121212; display:grid; place-items:center; font:800 .78rem var(--mono); color:#9a9a9a; transition:transform .35s var(--ease), border-color .35s, box-shadow .35s, color .35s, background .35s; }
+.node.on .ball { border-color:var(--red); color:#fff; background:#3d0000; transform:scale(1.12); box-shadow:0 0 0 6px rgba(238,0,0,.16); }
+.node.done .ball { border-color:var(--red); color:var(--red-l); }
+.node em { font-style:normal; font-weight:700; font-size:.92rem; }
+.node small { font-family:var(--textf); font-size:.78rem; color:#c8c8c8; text-align:center; line-height:1.25; max-width:9rem; }
+.pair { flex:none; display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+.stage { flex:1; min-height:7.5rem; position:relative; border-radius:14px; border:1px solid #2a2a2a; background:linear-gradient(180deg, #191919, #121212); overflow:hidden; }
+.scene { position:absolute; inset:0; display:none; align-items:stretch; gap:.65rem; padding:.8rem .9rem; }
+.scene.on { display:flex; animation:rise .4s var(--ease) both; }
+.scene .box { flex:1; min-width:0; background:#1e1e1e; border:1px solid #3a3a3a; border-radius:12px; padding:.9rem 1rem; display:flex; flex-direction:column; justify-content:center; text-align:left; }
+.scene .kicker { font:700 .72rem var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--red-l); margin-bottom:.35rem; }
+.scene .box b { display:block; font-size:clamp(1.05rem, 2.2vh, 1.4rem); letter-spacing:-.02em; }
+.scene .box span { display:block; font-family:var(--textf); font-size:clamp(.92rem, 1.9vh, 1.05rem); color:#c8c8c8; line-height:1.35; margin-top:.3rem; }
+.scene .box.hot { border-color:var(--red); background:linear-gradient(180deg, rgba(238,0,0,.16), #1a1a1a 55%); box-shadow:0 0 0 1px rgba(238,0,0,.28); }
+.scene.layers { flex-direction:column; gap:.32rem; }
+.layer { flex:1; display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:0 .85rem; border-radius:8px; background:#1e1e1e; border:1px solid #333; font-weight:650; font-size:clamp(1rem, 2.15vh, 1.2rem); min-width:0; }
+.layer b { flex:1 1 36%; max-width:46%; min-width:0; }
+.layer em { font-style:normal; font:700 .72rem var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#b0b0b0; flex:0 0 auto; }
+.layer span { flex:1 1 50%; font-family:var(--textf); font-weight:450; font-size:clamp(.92rem, 1.9vh, 1.05rem); color:#d0d0d0; text-align:right; line-height:1.3; min-width:0; }
+.layer.hot { border-color:rgba(238,0,0,.7); background:linear-gradient(90deg, rgba(238,0,0,.16), #1a1a1a 42%); }
+.layer.shared { border-left:3px solid var(--red); }
+.layer.move { border-left:3px solid var(--amber); background:#241e12; }
+.layer.move em { color:var(--amber); }
+.fork { flex:1; display:grid; grid-template-columns:1.15fr 1fr; gap:.65rem; align-items:stretch; min-width:0; }
+.fork .col2 { display:flex; flex-direction:column; gap:.65rem; min-height:0; }
+.fork .col2 .box { flex:1; }
+.card { min-height:0; display:flex; flex-direction:column; border-radius:14px; padding:1rem 1.15rem .9rem; background:var(--card); border:1px solid var(--line-2); }
+.card.what { border-top:3px solid var(--red); }
+.card.why { background:linear-gradient(180deg, rgba(103,83,172,.2), #1b1b1b 42%); border-color:rgba(135,111,212,.45); }
+.card .k { font:700 .75rem var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+.card.what .k { color:var(--red); }
+.card.why .k { color:var(--purple); }
+.card h3 { font-size:1.35rem; margin:.15rem 0 .3rem; }
+.card { padding:.85rem 1rem .75rem; }
+.card p { font-family:var(--textf); font-size:1rem; line-height:1.4; color:var(--soft); }
+.meta { padding-top:.5rem; }
+.card.why p { color:#efeaff; }
+.meta { margin-top:auto; padding-top:.55rem; border-top:1px solid #333; font:500 .8rem var(--mono); color:#c4c4c4; line-height:1.35; }
+.ctrl { display:flex; align-items:center; gap:.4rem; }
+.ctrl button { border:1px solid #444; background:#1a1a1a; border-radius:8px; padding:.38rem .75rem; }
+.ctrl .play { background:var(--red); border-color:var(--red); font-weight:700; }
+.ctrl .cnt { margin-left:.4rem; font:600 .7rem var(--mono); color:var(--muted); }
+
+/* checks */
+.ledger { flex:1; min-height:0; margin-top:.65rem; display:flex; flex-direction:column; gap:.38rem; }
+.row { flex:1; display:grid; grid-template-columns:3.2rem minmax(8rem,.7fr) 1.5fr auto; gap:.8rem; align-items:center; text-align:left; background:#1c1c1c; border:1px solid #2a2a2a; border-radius:10px; padding:0 .9rem; }
+.row:hover, .row:focus-visible { border-color:var(--red); outline:none; background:#221111; }
+.row .num { font:800 1.05rem var(--mono); color:var(--red); }
+.row strong { font-size:1.08rem; }
+.row span { font-family:var(--textf); font-size:.98rem; color:#d0d0d0; line-height:1.3; min-width:0; }
+.row .go { font:700 .78rem var(--mono); color:var(--red-l); letter-spacing:.04em; }
+.ledger.cols3 .row { grid-template-columns:minmax(7rem,.7fr) 1.15fr 1.45fr; }
+.ledger .head { background:transparent; border-color:transparent; cursor:default; }
+.ledger .head:hover { background:transparent; border-color:transparent; }
+.ledger .head span { font:700 .72rem var(--mono); letter-spacing:.12em; text-transform:uppercase; color:#a3a3a3; }
+.chapter { flex:1; min-height:0; display:grid; grid-template-columns:1.05fr .95fr; gap:1.6rem; align-items:center; }
+.ch-num { font-weight:800; font-size:clamp(4rem, 11vh, 7rem); line-height:.82; letter-spacing:-.05em; color:var(--red); }
+.fill { flex:1; min-height:0; margin-top:.6rem; display:flex; flex-direction:column; gap:.35rem; }
+.split { flex:1; min-height:0; margin-top:.65rem; display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+.panel { min-height:0; border-radius:14px; padding:.7rem .75rem; display:flex; flex-direction:column; gap:.4rem; background:#161616; border:1px solid #2e2e2e; }
+.panel h3 { font:700 .75rem var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+.panel.dim h3 { color:var(--muted); }
+.panel.hot { border-color:rgba(238,0,0,.45); background:radial-gradient(circle at 20% 0%, rgba(238,0,0,.14), #161616 55%); }
+.panel.hot h3 { color:var(--red-l); }
+.panel .fill { margin-top:.2rem; }
+.cards { flex:1; min-height:0; margin-top:.65rem; display:grid; gap:.65rem; }
+.cards.c3 { grid-template-columns:repeat(3, 1fr); }
+.cards.c4 { grid-template-columns:repeat(4, 1fr); }
+.cards article { min-height:0; background:#1c1c1c; border:1px solid #333; border-top:3px solid var(--red); border-radius:12px; padding:1rem .95rem; display:flex; flex-direction:column; justify-content:flex-start; }
+.cards article.eg { background:#161616; border-top:3px dashed #6f6f6f; }
+.cards article.eg .k { color:#b5b5b5; }
+.cards.mid article { justify-content:center; align-items:center; text-align:center; }
+.cards.mid h3, .cards.mid p { max-width:24rem; }
+.cards .k { font:700 .72rem var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--red-l); }
+.cards h3 { font-size:1.22rem; margin:.25rem 0 .35rem; }
+.cards p { font-family:var(--textf); font-size:.95rem; line-height:1.35; color:var(--soft); }
+.stats { flex:1; min-height:0; margin-top:.7rem; display:grid; grid-template-columns:repeat(3, 1fr); gap:.75rem; }
+.stat { border-radius:14px; border:1px solid #333; background:linear-gradient(180deg, rgba(238,0,0,.2), #161616 48%); padding:1.4rem 1.3rem; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
+.stat b { font-size:clamp(2.2rem, 5vh, 3.4rem); letter-spacing:-.04em; color:#fff; line-height:1.05; }
+.stat span { margin-top:.55rem; max-width:22rem; font-family:var(--textf); font-size:.98rem; line-height:1.35; color:var(--soft); }
+.nest { flex:1; min-height:0; margin-top:.4rem; display:flex; align-items:center; justify-content:center; }
+.box-h { width:min(100%, 54rem); height:100%; border-radius:18px; border:1px solid #3a3a3a; background:#141414; position:relative; display:flex; align-items:center; justify-content:center; }
+.box-h .tag { position:absolute; top:.7rem; left:0; right:0; text-align:center; font:700 .75rem var(--mono); letter-spacing:.16em; color:#a3a3a3; }
+.box-h .corner { position:absolute; font-family:var(--textf); font-size:.88rem; color:#c8c8c8; }
+.box-h .corner.tl { top:2.2rem; left:1.1rem; }
+.box-h .corner.tr { top:2.2rem; right:1.1rem; }
+.box-h .corner.bl { bottom:1rem; left:1.1rem; }
+.box-h .corner.br { bottom:1rem; right:1.1rem; }
+.box-l { width:72%; height:68%; border-radius:14px; border:1px dashed #876FD4; display:flex; align-items:center; justify-content:center; position:relative; }
+.box-l .tag { color:#b9a8f0; }
+.box-m { width:42%; height:46%; border-radius:12px; border:2px solid var(--red); background:radial-gradient(circle, #5a0000, #1a0000 70%); box-shadow:0 0 36px rgba(238,0,0,.35); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.box-m b { letter-spacing:.12em; font-size:1.15rem; }
+.box-m span { font-family:var(--textf); font-size:.9rem; color:#ffd0d0; }
+.flowline { height:2px; background:#333; position:relative; overflow:hidden; margin:.15rem 0 .35rem; }
+.flowline i { position:absolute; top:-1px; left:0; width:28%; height:4px; background:linear-gradient(90deg, transparent, var(--red), transparent); animation:flow 1.8s linear infinite; }
+.speaker { display:none; }
+.close-title { font-size:clamp(1.7rem, 3.1vw, 2.7rem); max-width:none; white-space:nowrap; line-height:1.05; }
+
+.foot { position:fixed; left:0; right:0; bottom:0; z-index:5; height:3rem; display:flex; align-items:center; justify-content:space-between; padding:0 1.6rem; background:linear-gradient(transparent, rgba(12,12,12,.92) 45%); }
+.hint { font:600 .75rem var(--mono); color:#a3a3a3; }
+kbd { font:600 .64rem var(--mono); background:#222; border:1px solid #444; border-radius:3px; padding:.04rem .3rem; color:#ccc; }
+.dots { display:flex; gap:.38rem; }
+.dots button { width:.5rem; height:.5rem; border-radius:50%; background:#444; }
+.dots button.on { background:var(--red); box-shadow:0 0 8px var(--red); }
+.notes { display:none; }
+#presenter { display:none; min-height:100vh; padding:3.2rem 4.2rem 4rem; max-width:54rem; }
+.p-k { font:700 .8rem var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--red); }
+.p-count { margin-top:1.1rem; font:600 .95rem var(--mono); color:#a3a3a3; }
+#p-title { margin-top:.45rem; font-size:2.2rem; line-height:1.15; letter-spacing:-.02em; }
+#p-note { margin-top:1.5rem; font-family:var(--textf); font-size:1.28rem; line-height:1.55; color:#e6e6e6; }
+html.notes-view, html.notes-view body { height:auto; overflow:auto; }
+html.notes-view .deck, html.notes-view .foot, html.notes-view .notes { display:none; }
+html.notes-view #presenter { display:block; }
+@media (prefers-reduced-motion: reduce) {
+  .slide.current .anim, .ring-spin, .core-halo, .orbiter, .pipe span::after, .rail i, .ticket i { animation:none; }
+  .traveler, .chip, .ball { transition:none; }
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide" data-slide="1">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="inner">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow anim" style="--i:0">One turn inside the harness</div>
+        <h1 class="anim" style="--i:1"><span class="accent">Inside</span> a coding agent</h1>
+        <div class="ticket anim" style="--i:3"><i></i>The build is red</div>
+        <nav class="agenda anim" style="--i:4" aria-label="In this deck">
+          <div class="agenda-k">In this deck</div>
+          <button data-jump="2"><i>01</i><span><b>Why the harness exists</b><em>a chat box and a coding agent</em></span><small>02</small></button>
+          <button data-jump="6"><i>02</i><span><b>One turn, in order</b><em>seven control points</em></span><small>06</small></button>
+          <button data-jump="8"><i>03</i><span><b>Brief</b><em>what is already known</em></span><small>08</small></button>
+          <button data-jump="12"><i>04</i><span><b>Prompt</b><em>steady front, moving tail</em></span><small>12</small></button>
+          <button data-jump="16"><i>05</i><span><b>Call and gate</b><em>propose, then decide</em></span><small>16</small></button>
+          <button data-jump="22"><i>06</i><span><b>Cut and record</b><em>what is shortened, what is kept</em></span><small>22</small></button>
+          <button data-jump="28"><i>07</i><span><b>Child</b><em>the task tool, foreground</em></span><small>28</small></button>
+          <button data-jump="30"><i>08</i><span><b>Takeaway</b><em>seven places to point</em></span><small>30</small></button>
+        </nav>
+        <p class="by anim" style="--i:5">Raghuram Banda · December 2026</p>
+      </div>
+      <figure class="art anim" style="--i:2">
+        <svg viewBox="0 0 520 520" role="img" aria-label="The model sits inside the loop, the loop inside the harness. Seven stations orbit the harness.">
+          <defs>
+            <radialGradient id="core" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff3b3b"/><stop offset="70%" stop-color="#EE0000"/><stop offset="100%" stop-color="#8a0000"/>
+            </radialGradient>
+            <filter id="glowf" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle class="ring-spin" cx="260" cy="260" r="188" fill="none" stroke="#EE0000" stroke-width="1.4" stroke-dasharray="3 7" opacity=".85"/>
+          <circle cx="260" cy="260" r="118" fill="none" stroke="#876FD4" stroke-width="1.6" stroke-dasharray="2 6"/>
+          <circle class="core-halo" cx="260" cy="260" r="78" fill="none" stroke="rgba(238,0,0,.55)" stroke-width="2"/>
+          <circle cx="260" cy="260" r="58" fill="url(#core)" filter="url(#glowf)"/>
+          <text x="260" y="254" text-anchor="middle" fill="#fff" font-family="Red Hat Mono, monospace" font-size="13" font-weight="700" letter-spacing="2">MODEL</text>
+          <text x="260" y="272" text-anchor="middle" fill="#ffd0d0" font-family="Red Hat Text, sans-serif" font-size="11">proposes</text>
+          <text x="390" y="168" text-anchor="middle" fill="#b9a8f0" font-family="Red Hat Mono, monospace" font-size="10" letter-spacing="3">LOOP</text>
+          <text x="150" y="168" text-anchor="middle" fill="#F56E6E" font-family="Red Hat Mono, monospace" font-size="10" letter-spacing="3">HARNESS</text>
+          <circle class="orbiter" r="5" fill="#fff" filter="url(#glowf)"/>
+          <g font-family="Red Hat Display, sans-serif" text-anchor="middle" fill="#eee" font-size="12" font-weight="700">
+            <g><circle cx="260" cy="72" r="16" fill="#151515" stroke="#EE0000" stroke-width="2"/><text x="260" y="76" fill="#fff" font-size="11" font-family="Red Hat Mono, monospace">1</text><text x="260" y="40">Brief</text></g>
+            <g><circle cx="407" cy="143" r="16" fill="#151515" stroke="#555"/><text x="407" y="147" fill="#F56E6E" font-size="11" font-family="Red Hat Mono, monospace">2</text><text x="468" y="128">Prompt</text></g>
+            <g><circle cx="443" cy="302" r="16" fill="#151515" stroke="#555"/><text x="443" y="306" fill="#F56E6E" font-size="11" font-family="Red Hat Mono, monospace">3</text><text x="492" y="306">Call</text></g>
+            <g><circle cx="342" cy="429" r="16" fill="#151515" stroke="#555"/><text x="342" y="433" fill="#F56E6E" font-size="11" font-family="Red Hat Mono, monospace">4</text><text x="342" y="468">Gate</text></g>
+            <g><circle cx="178" cy="429" r="16" fill="#151515" stroke="#555"/><text x="178" y="433" fill="#F56E6E" font-size="11" font-family="Red Hat Mono, monospace">5</text><text x="178" y="468">Cut</text></g>
+            <g><circle cx="77" cy="302" r="16" fill="#151515" stroke="#555"/><text x="77" y="306" fill="#F56E6E" font-size="11" font-family="Red Hat Mono, monospace">6</text><text x="77" y="340">Record</text></g>
+            <g><circle cx="113" cy="143" r="16" fill="#151515" stroke="#555"/><text x="113" y="147" fill="#F56E6E" font-size="11" font-family="Red Hat Mono, monospace">7</text><text x="52" y="128">Child</text></g>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </div>
+  <div class="speaker">Who it is for: platform engineers and architects who review, run, or set policy for a coding agent. Engineers who own instructions, permissions, session storage, or subagents are the second row. Walk one request, “The build is red,” through the local OpenCode tree at commit a092466961. The outcome is that they can point at the brief, the prompt order, the gate, the cut, and the record, and ask the same questions of another harness. This commit does not confirm the articles’ quiz scores or token totals. Codex, Claude Code, Qwen Code, and Antigravity are cited from their current docs where this tree differs. The diagram is the review order. The center says the model proposes. Gate, cut, and child run only when that step happens.</div>
+</section>
+
+<section class="slide" data-slide="2">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim" style="--i:0">01</div>
+        <h2 class="anim" style="--i:1">Why the harness exists</h2>
+        <p class="lead anim" style="--i:2">What a model in a chat box cannot do, and what changes when a harness wraps it.</p>
+      </div>
+      <nav class="agenda anim" style="--i:3" aria-label="This chapter">
+        <div class="agenda-k">This chapter</div>
+        <button data-jump="3"><i>01</i><span><b>Chat box and harness</b><em>the model is the same</em></span><small>03</small></button>
+        <button data-jump="4"><i>02</i><span><b>What is a tool call?</b><em>propose, then the harness</em></span><small>04</small></button>
+        <button data-jump="5"><i>03</i><span><b>Three jobs</b><em>model, loop, harness</em></span><small>05</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">Before the seven steps, name the gap. A model in a plain chat box and a model inside a coding agent are not the same object. The model is the engine. This deck is about the harness around it, read from this checkout.</div>
+</section>
+
+<section class="slide" data-slide="3">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">01 · Why the harness exists</div>
+    <h2 class="anim">A chat box returns text. A harness can touch the repo.</h2>
+    <div class="split anim">
+      <div class="panel dim">
+        <h3>LLM in a plain chat window</h3>
+        <div class="fill">
+          <div class="layer"><b>Text in, text out</b><span>That is the whole contract.</span></div>
+          <div class="layer"><b>No file system</b><span>It cannot open the repo.</span></div>
+          <div class="layer"><b>No commands</b><span>It cannot run the build.</span></div>
+          <div class="layer"><b>No transcript on disk</b><span>Nothing is kept here for the next turn.</span></div>
+          <div class="layer"><b>You are the harness</b><span>You paste code in, and paste output back.</span></div>
+        </div>
+      </div>
+      <div class="panel hot">
+        <h3>LLM inside a coding harness</h3>
+        <div class="fill">
+          <div class="layer hot"><b>Reads and writes files</b><span>After the gate allows it, the change is in the repo.</span></div>
+          <div class="layer hot"><b>Runs the shell</b><span>And captures what came back.</span></div>
+          <div class="layer hot"><b>Searches the tree</b><span>Read, grep, glob, and shell. There is no separate test tool.</span></div>
+          <div class="layer hot"><b>Keeps a session</b><span>The next turn resumes from disk.</span></div>
+          <div class="layer hot"><b>Still only proposes</b><span>The harness decides what actually runs.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker">The model is the same kind of engine in both columns. What changes is the harness. In this tree the harness can read, write, search, and run bash after the gate allows it. There is no separate test tool. The session resumes from the database. The model still only proposes a tool name and arguments. Permission decides whether it runs, and an allow here runs on the host.</div>
+</section>
+
+<section class="slide" data-slide="4">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">01 · Why the harness exists</div>
+    <h2 class="anim">A tool call is a proposal. The harness decides.</h2>
+    <div class="flowline" aria-hidden="true"><i></i></div>
+    <div class="fill anim">
+      <div class="layer"><b>Model emits JSON</b><span>A tool name and its arguments. Nothing has run yet.</span></div>
+      <div class="layer shared"><b>Harness validates</b><span>The name is a known tool. The arguments match its schema.</span></div>
+      <div class="layer shared"><b>Harness gates</b><span>Permission rules. No matching rule means ask.</span></div>
+      <div class="layer shared"><b>Harness executes</b><span>Only after the gate. A shell is one named tool.</span></div>
+      <div class="layer hot"><b>Harness clips and returns</b><span>The model sees a cut. The full text stays on disk.</span></div>
+    </div>
+  </div>
+  <div class="speaker">A tool call is a name and arguments. Nothing has run yet. This tree then checks that the name is a known tool, that the arguments match the schema, and that a permission rule allows it. No matching rule means ask. Only then does it run the tool and clip the output. The full tool text is saved beside the database for 7 days. packages/opencode/src/session/processor.ts and tool/truncate.ts.</div>
+</section>
+
+<section class="slide" data-slide="5">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">01 · Why the harness exists</div>
+    <h2 class="anim">Three jobs — model, loop, harness</h2>
+    <div class="nest anim">
+      <div class="box-h">
+        <div class="tag">HARNESS</div>
+        <div class="corner tl">repo context</div>
+        <div class="corner tr">permission rules</div>
+        <div class="corner bl">session storage</div>
+        <div class="corner br">compaction</div>
+        <div class="box-l">
+          <div class="tag">LOOP</div>
+          <div class="corner tl">assembles the prompt</div>
+          <div class="corner tr">parses the reply</div>
+          <div class="corner bl">decides to continue</div>
+          <div class="box-m">
+            <b>MODEL</b>
+            <span>predicts the next tokens</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker">The model predicts the next tokens. The loop is SessionPrompt.run in packages/opencode/src/session/prompt.ts: it reads the messages already stored, calls the model, runs tool calls, and calls the model again while tool calls remain. The harness holds the environment, the instruction files, the permission rules, the truncation, and the database. A stronger model helps. The control points are in the harness.</div>
+</section>
+
+<section class="slide" data-slide="6">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim">02</div>
+        <h2 class="anim">One turn, in order</h2>
+        <p class="lead anim">Seven control points, in this order. A child starts only when one is spawned.</p>
+        <div class="ticket"><i></i>The build is red</div>
+      </div>
+      <nav class="agenda anim" aria-label="The seven steps">
+        <div class="agenda-k">Jump to a step</div>
+        <button data-jump="9"><i>01</i><span><b>Brief</b><em>what is already known</em></span><small>09</small></button>
+        <button data-jump="13"><i>02</i><span><b>Prompt</b><em>what can be cached</em></span><small>13</small></button>
+        <button data-jump="17"><i>03</i><span><b>Call</b><em>resume, then one call</em></span><small>17</small></button>
+        <button data-jump="18"><i>04</i><span><b>Gate</b><em>no rule, then ask</em></span><small>18</small></button>
+        <button data-jump="24"><i>05</i><span><b>Cut</b><em>what is shortened</em></span><small>24</small></button>
+        <button data-jump="26"><i>06</i><span><b>Record</b><em>stored, or sent back</em></span><small>26</small></button>
+        <button data-jump="29"><i>07</i><span><b>Child</b><em>what a child starts with</em></span><small>29</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">From here we follow “The build is red” in order. The questions on the right travel to any coding agent. The answers on the later slides are this checkout of OpenCode, commit a092466961.</div>
+</section>
+
+<section class="slide" data-slide="7">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">02 · One turn</div>
+    <h2 class="anim">Seven control points, in this order</h2>
+    <div class="fill anim">
+      <button class="layer shared" data-jump="9"><b>1 · Brief</b><span>What does the harness already know?</span></button>
+      <button class="layer shared" data-jump="13"><b>2 · Prompt</b><span>What is assembled, and in what order?</span></button>
+      <button class="layer" data-jump="17"><b>3 · Call</b><span>Resume from disk, or start cold?</span></button>
+      <button class="layer hot" data-jump="18"><b>4 · Gate</b><span>Allowed in a sandbox, or on the host?</span></button>
+      <button class="layer" data-jump="24"><b>5 · Cut</b><span>What is clipped, and where does the rest go?</span></button>
+      <button class="layer move" data-jump="26"><b>6 · Record</b><span>What is stored, and what is sent back?</span></button>
+      <button class="layer" data-jump="29"><b>7 · Child</b><span>What does a child start with?</span></button>
+    </div>
+  </div>
+  <div class="speaker">Brief, prompt, call, and record belong to the turn. The gate runs when the model proposes a tool. The cut runs when tool output or history is too long. A child starts only when the task tool is called. Question 4 asks whether an allow runs on the host or stays inside a sandbox. In this tree it runs on the host. The order is the review checklist.</div>
+</section>
+
+<section class="slide" data-slide="8">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim">03</div>
+        <h2 class="anim">Step 1 — Brief</h2>
+        <p class="lead anim">What the harness writes before the first model call. A small workspace, not a dump of the repo.</p>
+      </div>
+      <nav class="agenda anim" aria-label="Brief">
+        <div class="agenda-k">This step</div>
+        <button data-jump="9"><i>01</i><span><b>Why a brief</b><em>“The build is red” is not a complete task</em></span><small>09</small></button>
+        <button data-jump="10"><i>02</i><span><b>In, and not in</b><em>directory and git yes or no</em></span><small>10</small></button>
+        <button data-jump="11"><i>03</i><span><b>How the repo steers</b><em>AGENTS.md, then CLAUDE.md</em></span><small>11</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">The brief is written before the first model call. It is the environment block plus the instruction files the walk finds. It does not include the branch, the file contents, or the README. Those wait for a tool. packages/opencode/src/session/system.ts and session/instruction.ts.</div>
+</section>
+
+<section class="slide" data-slide="9">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">03 · Brief</div>
+    <h2 class="anim">“The build is red” names an outcome, not a command</h2>
+    <div class="fill anim">
+      <div class="layer hot"><b>No command</b><span>The request does not name one. An instruction file can.</span></div>
+      <div class="layer"><b>No failing file</b><span>The agent has to read the repo. The brief does not guess the file.</span></div>
+      <div class="layer"><b>Assembled first</b><span>Working directory, git yes or no, platform, and instructions are written before the first call.</span></div>
+      <div class="layer"><b>Without a brief, there is no workspace</b><span>The transcript can still resume. The model would still have no directory, no platform, and no instruction files.</span></div>
+      <div class="layer shared"><b>A workspace, not only a question</b><span>That is the difference from a plain chat prompt.</span></div>
+    </div>
+  </div>
+  <div class="speaker">“The build is red” is the user message that starts the turn. It names no command and no file. An instruction file can name the command. The environment block tells the model the directory, whether the directory is a git repo, the platform, and the date. It does not guess the failing file. Branch, status, and file contents still wait for a tool. packages/opencode/src/session/system.ts.</div>
+</section>
+
+<section class="slide" data-slide="10">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">03 · Brief</div>
+    <h2 class="anim">What goes into the brief — and what does not</h2>
+    <div class="split anim">
+      <div class="panel hot">
+        <h3>Written before the first call</h3>
+        <div class="fill">
+          <div class="layer hot"><b>Directory</b><span>Working directory and workspace root.</span></div>
+          <div class="layer hot"><b>Git repo</b><span>Yes or no. Not the branch or the status.</span></div>
+          <div class="layer hot"><b>Platform and date</b><span>The model id is written in that same text. This tree adds no temp directory.</span></div>
+          <div class="layer hot"><b>Instruction files</b><span>Discovered from the working directory up to the project root.</span></div>
+        </div>
+      </div>
+      <div class="panel dim">
+        <h3>Only if a tool is asked</h3>
+        <div class="fill">
+          <div class="layer"><b>Branch, status, commits</b><span>Not pasted in. The model has to run git status.</span></div>
+          <div class="layer"><b>File contents</b><span>A read, one page at a time.</span></div>
+          <div class="layer"><b>Search</b><span>Grep or glob.</span></div>
+          <div class="layer"><b>Command output</b><span>The shell tool.</span></div>
+          <div class="layer"><b>README</b><span>Only if the project configures it. Not automatic.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker">session/system.ts environment() writes one block. The first line is the model id, provider and model. Then the working directory, the workspace root, git yes or no, the platform, and today’s date. This tree does not add a temp directory. A references block is added only when project references have descriptions. Branch, status, file contents, search, and command output wait for a tool. The README is not loaded unless the project configures it as an instruction. packages/opencode/src/session/system.ts.</div>
+</section>
+
+<section class="slide" data-slide="11">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">03 · Brief</div>
+    <h2 class="anim">How the repo steers the agent</h2>
+    <div class="cards c3 mid anim">
+      <article>
+        <div class="k">This tree</div>
+        <h3>AGENTS.md</h3>
+        <p>Every copy, from the working directory up to the worktree. If any AGENTS.md exists on that path, CLAUDE.md is not loaded.</p>
+      </article>
+      <article>
+        <div class="k">Only if that name is missing</div>
+        <h3>CLAUDE.md</h3>
+        <p>Every copy on the same path, and only when no AGENTS.md was found. CONTEXT.md is the deprecated third name. The global file is AGENTS.md, otherwise ~/.claude/CLAUDE.md.</p>
+      </article>
+      <article>
+        <div class="k">The question that travels</div>
+        <h3>Which file reloads</h3>
+        <p>Codex uses AGENTS.md. Claude Code uses CLAUDE.md and reloads the project root after compaction. Qwen Code uses QWEN.md. These files steer. They are not rules.</p>
+      </article>
+    </div>
+  </div>
+  <div class="speaker">packages/opencode/src/session/instruction.ts. findUp walks from the working directory to the worktree and keeps every copy of one filename. The filename loop then stops. One AGENTS.md anywhere on that path means CLAUDE.md is not loaded. CONTEXT.md is the deprecated third name, used only when both of the others are missing. The global file is the first that exists: the config AGENTS.md, otherwise ~/.claude/CLAUDE.md, unless the Claude prompt is disabled. The files are read again on the next call. They steer the model. They are not permission rules. Codex, Claude Code, and Qwen Code use their own filenames. Claude Code’s docs say the project-root CLAUDE.md is reloaded after compaction.</div>
+</section>
+
+<section class="slide" data-slide="12">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim">04</div>
+        <h2 class="anim">Step 2 — Prompt</h2>
+        <p class="lead anim">The prompt is an ordered assembly. In this tree the agent or provider prompt comes first. The session messages come last.</p>
+      </div>
+      <nav class="agenda anim" aria-label="Prompt">
+        <div class="agenda-k">This step</div>
+        <button data-jump="13"><i>01</i><span><b>What is assembled</b><em>agent prompt, then the workspace</em></span><small>13</small></button>
+        <button data-jump="14"><i>02</i><span><b>The order</b><em>agent prompt first</em></span><small>14</small></button>
+        <button data-jump="15"><i>03</i><span><b>Prune</b><em>off until compaction.prune</em></span><small>15</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">packages/opencode/src/session/llm/request.ts prepare() puts the agent prompt first, or SystemPrompt.provider(model) when the agent has none. session/prompt.ts then adds the environment, the instruction files, MCP instructions, and skills. The session messages come last. Tool schemas travel as their own snapshot, not inside that system text. This tree does not publish a cache lifetime.</div>
+</section>
+
+<section class="slide" data-slide="13">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">04 · Prompt</div>
+    <h2 class="anim">The agent prompt comes first</h2>
+    <div class="fill anim">
+      <div class="layer shared"><b>Agent or provider prompt</b><span>First. The agent’s own prompt, or the prompt for that model when the agent has none.</span></div>
+      <div class="layer move"><b>Environment and instruction files</b><span>Directory, git yes or no, platform, date, then AGENTS.md or its stand-in.</span></div>
+      <div class="layer"><b>MCP and skills</b><span>After the instruction files. Tool schemas travel separately.</span></div>
+      <div class="layer hot"><b>The question that travels</b><span>Changing the agent rewrites the first part. This tree sets no cache lifetime.</span></div>
+    </div>
+  </div>
+  <div class="speaker">This order is packages/opencode/src/session/llm/request.ts and session/prompt.ts. prepare() joins the agent or provider prompt at the start of the system text, so changing the agent changes the prefix. This tree does not publish a cache lifetime. Claude Code’s current docs call the system prompt the first layer of its prompt cache and deliver CLAUDE.md in the conversation rather than inside that prompt.</div>
+</section>
+
+<section class="slide" data-slide="14">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">04 · Prompt</div>
+    <h2 class="anim">Six parts, in this order</h2>
+    <div class="fill anim">
+      <div class="layer hot"><b>Agent or provider prompt</b><em>First</em></div>
+      <div class="layer shared"><b>Environment</b><em>Directory, git, platform, date</em></div>
+      <div class="layer shared"><b>Instruction files</b><em>AGENTS.md, or the stand-in</em></div>
+      <div class="layer"><b>MCP</b><em>After the files</em></div>
+      <div class="layer"><b>Skills</b><em>After MCP</em></div>
+      <div class="layer move"><b>Session messages</b><em>Last</em></div>
+    </div>
+  </div>
+  <div class="speaker">Six parts, in this order: agent or provider prompt, environment, instruction files, MCP, skills, then session messages. The messages are the moving tail: the request and the transcript already on disk. Switching agents changes the first part. packages/opencode/src/session/llm/request.ts.</div>
+</section>
+
+<section class="slide" data-slide="15">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">04 · Prompt</div>
+    <h2 class="anim">These numbers apply only when prune is on</h2>
+    <div class="stats anim">
+      <div class="stat"><b>Off</b><span>The default. Set compaction.prune before the other two numbers do anything.</span></div>
+      <div class="stat"><b>40,000</b><span>Tokens of recent tool output left alone. The newest two turns are skipped. Skill output is kept.</span></div>
+      <div class="stat"><b>20,000</b><span>Tokens that must be prunable before anything is erased. Below that, older tool output stays.</span></div>
+    </div>
+  </div>
+  <div class="speaker">Prune returns immediately unless compaction.prune is set. The walk starts at the newest message and skips until it has seen two user messages, so that recent span stays. It then protects 40,000 tokens of completed tool output. Skill tool output is skipped. It erases older tool output only when the prunable amount is greater than 20,000 tokens. The 2,000-character cut is a different pass: the summary serializer keeps the start of a tool result. packages/opencode/src/session/compaction.ts.</div>
+</section>
+
+<section class="slide" data-slide="16">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim">05</div>
+        <h2 class="anim">Steps 3 and 4 — Call and gate</h2>
+        <p class="lead anim">The loop calls the model once per step. Every tool in the reply passes the gate before it runs.</p>
+      </div>
+      <nav class="agenda anim" aria-label="Call and gate">
+        <div class="agenda-k">This chapter</div>
+        <button data-jump="17"><i>01</i><span><b>One step of the loop</b><em>resume, call, run, continue</em></span><small>17</small></button>
+        <button data-jump="18"><i>02</i><span><b>What is checked</b><em>name, schema, permission, path</em></span><small>18</small></button>
+        <button data-jump="19"><i>03</i><span><b>Deny, ask, allow</b><em>no rule means ask</em></span><small>19</small></button>
+        <button data-jump="20"><i>04</i><span><b>Four agents</b><em>same gate, different rules</em></span><small>20</small></button>
+        <button data-jump="21"><i>05</i><span><b>A prompt is not a rule</b><em>Explore still allows bash</em></span><small>21</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">The call is SessionPrompt.run, a loop in packages/opencode/src/session/prompt.ts. The gate is where a proposed tool becomes an action, or does not. This checkout has no flag that skips the permission check. experimental.continue_loop_on_deny, when set, lets the loop keep going after a deny. It does not let the denied call run.</div>
+</section>
+
+<section class="slide" data-slide="17">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">05 · Call</div>
+    <h2 class="anim">One step of the loop: resume, call, run, continue</h2>
+    <div class="fill anim">
+      <div class="layer shared"><b>Resume</b><span>The loop reads the transcript already on disk. A new turn does not start from an empty prompt.</span></div>
+      <div class="layer hot"><b>Call</b><span>One model call for this step. The model proposes. It does not remember the last turn by itself.</span></div>
+      <div class="layer"><b>Run</b><span>Each tool call is validated, gated, executed, and clipped before it returns.</span></div>
+      <div class="layer move"><b>Continue</b><span>While the reply still has tool calls, the same loop calls the model again.</span></div>
+    </div>
+  </div>
+  <div class="speaker">The loop is SessionPrompt.run in packages/opencode/src/session/prompt.ts. Each pass reads the stored messages through filterCompacted, which after compaction keeps the summary and the retained tail. It makes one model call. SessionProcessor runs each tool call. If the assistant reply still contains tool calls, the loop calls the model again. It also stops at the agent’s step limit, when one is set. The source does not name this observe, choose, and act. There is no SessionRunner.drain in this checkout.</div>
+</section>
+
+<section class="slide" data-slide="18">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">05 · Gate</div>
+    <h2 class="anim">What is checked before a tool runs</h2>
+    <div class="fill anim">
+      <div class="layer shared"><b>Name</b><span>The model can only call a named tool. An unknown name does not run.</span></div>
+      <div class="layer shared"><b>Schema</b><span>Each tool publishes a schema. Arguments that do not match do not run.</span></div>
+      <div class="layer hot"><b>Permission</b><span>Denied, or ask the user. No matching rule means ask.</span></div>
+      <div class="layer move"><b>Path</b><span>The permission is external_directory. Inside means the working directory or the git worktree.</span></div>
+      <div class="layer hot"><b>After the allow</b><span>This tree runs bash on the host. The Antigravity App’s default allow stays in a sandbox. Leaving it asks again.</span></div>
+    </div>
+  </div>
+  <div class="speaker">Name, schema, and permission are checked before the call. external_directory asks when the path is outside the working directory and the git worktree. After an allow, this tree spawns an ordinary process. The Antigravity App’s Request Review preset, the current default, runs terminal commands in a sandbox when one is available: workspace and temp writes, no network until a read_url allow. Leaving the sandbox asks again unless a command rule covers it. Turbo turns the sandbox off. Remote Agents default to Turbo. Business and enterprise accounts use a separate settings page whose presets do not turn the sandbox on. Codex confines with Seatbelt or bubblewrap. Claude Code’s Bash sandbox is off until enabled. Qwen Code’s sandbox is optional. packages/opencode/src/tool/external-directory.ts and tool/shell.ts. Antigravity’s current permissions and sandbox docs.</div>
+</section>
+
+<section class="slide" data-slide="19">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">05 · Gate</div>
+    <h2 class="anim">In this tree, the last rule wins</h2>
+    <div class="split anim">
+      <div class="panel hot">
+        <h3>No rule matches</h3>
+        <div class="fill">
+          <div class="layer hot"><b>Ask</b><span>evaluate returns ask. Not a silent allow.</span></div>
+          <div class="layer"><b>Not a silent deny</b><span>The user is asked. The call waits.</span></div>
+          <div class="layer"><b>Build does not ask for bash</b><span>The star rule is allow. Question is allowed. A path outside the worktree still asks.</span></div>
+          <div class="layer"><b>No off switch</b><span>This commit has no flag that skips the gate.</span></div>
+        </div>
+      </div>
+      <div class="panel dim">
+        <h3>Several rules match</h3>
+        <div class="fill">
+          <div class="layer"><b>Last match</b><span>A later rule wins over an earlier one.</span></div>
+          <div class="layer hot"><b>Deny wins the lattice</b><span>Deny beats ask, and ask beats allow, when several resources are judged together.</span></div>
+          <div class="layer"><b>A config string can widen</b><span>One permission string can become action star for every resource.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker">packages/opencode/src/permission/index.ts. The last matching rule wins. No match means ask. When several patterns are judged, a deny rejects the call, then an ask waits, then allow runs. Claude Code, Qwen Code, and Antigravity check deny, then ask, then allow, so a later allow does not undo a deny. This commit has no flag that skips the gate. Codex and Qwen Code have a yolo mode that approves. That mode does not, by itself, confine the process. Antigravity’s Turbo preset turns its terminal sandbox off.</div>
+</section>
+
+<section class="slide" data-slide="20">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">05 · Gate</div>
+    <h2 class="anim">Four agents — the same gate, different rules</h2>
+    <div class="ledger cols3 anim">
+      <div class="row head"><span>Agent</span><span>Role</span><span>What this commit allows</span></div>
+      <div class="row"><strong>Build</strong><span>Default primary</span><span>Bash does not ask. Question and plan enter are allowed. .env and a path outside the worktree ask.</span></div>
+      <div class="row"><strong>Plan</strong><span>Primary</span><span>Edit is denied except plan files. It cannot spawn the general subagent.</span></div>
+      <div class="row"><strong>General</strong><span>Subagent</span><span>Star allows tools. Question and the checklist are denied.</span></div>
+      <div class="row"><strong>Explore</strong><span>Subagent</span><span>Allows read, grep, glob, list, bash, and web tools.</span></div>
+    </div>
+  </div>
+  <div class="speaker">Same gate, four rule sets, in packages/opencode/src/agent/agent.ts. The last matching rule wins. No match means ask. The default rules include a star allow, and Build adds question allow and plan_enter allow, so bash does not ask. A path outside the worktree still asks, and .env reads ask. Claude Code’s Manual mode asks before Bash except a built-in set of read-only commands. That is not this tree. Plan denies edit except plan files, and denies spawning the general subagent. General denies todowrite, and question stays denied from the defaults. Explore’s star rule is a deny, then bash is allowed. The explore prompt says not to run bash that modifies state. That line is an instruction, not the rule.</div>
+</section>
+
+<section class="slide" data-slide="21">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">05 · Gate</div>
+    <h2 class="anim">A prompt instruction is not a permission rule</h2>
+    <div class="split anim">
+      <div class="panel dim">
+        <h3>Model prompt — guides</h3>
+        <div class="fill">
+          <div class="layer"><b>“Do not modify files.”</b><span>An instruction. The model can ignore it.</span></div>
+          <div class="layer"><b>“Do not modify state.”</b><span>Explore’s prompt says this, and also tells it to use bash. The rule allows bash.</span></div>
+          <div class="layer"><b>Can be overridden</b><span>A prompt line does not block the call.</span></div>
+        </div>
+      </div>
+      <div class="panel hot">
+        <h3>Permission rules — enforce</h3>
+        <div class="fill">
+          <div class="layer hot"><b>The gate</b><span>Name, schema, permission, path.</span></div>
+          <div class="layer hot"><b>Allowed — this tree runs it</b><span>A matching allow, and a path the rule accepts. This tree does not confine the process.</span></div>
+          <div class="layer hot"><b>Denied — it stops</b><span>Regardless of what the model requested.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker">A prompt line does not block the call. The permission rules do. After an allow, this tree runs bash as an ordinary process on the host. Codex uses an OS sandbox by default. Claude Code’s Bash sandbox is off until enabled. Qwen Code’s sandbox is optional, and its yolo mode auto-approves without turning the sandbox on. The Antigravity App’s Request Review default runs the command in a terminal sandbox and asks again to leave it. Turbo turns that sandbox off. Remote Agents default to Turbo.</div>
+</section>
+
+<section class="slide" data-slide="22">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim">06</div>
+        <h2 class="anim">Steps 5 and 6 — Cut and record</h2>
+        <p class="lead anim">The window is finite. The cut keeps the next call inside it. The record is what the next turn resumes from.</p>
+      </div>
+      <nav class="agenda anim" aria-label="Cut and record">
+        <div class="agenda-k">This chapter</div>
+        <button data-jump="23"><i>01</i><span><b>Context bloat</b><em>an input-side problem</em></span><small>23</small></button>
+        <button data-jump="24"><i>02</i><span><b>Three cuts</b><em>tool, file, summary input</em></span><small>24</small></button>
+        <button data-jump="25"><i>03</i><span><b>Compaction</b><em>five sections, then prune</em></span><small>25</small></button>
+        <button data-jump="26"><i>04</i><span><b>Kept, and sent back</b><em>two views of one session</em></span><small>26</small></button>
+        <button data-jump="27"><i>05</i><span><b>What is stored</b><em>session, messages, parts, todo</em></span><small>27</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">Without a cut, verbose tool results crowd the task out of the window. Without a record, the next turn cannot resume from disk. These are two different stores: what the model sees on the next call, and what the database keeps.</div>
+</section>
+
+<section class="slide" data-slide="23">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">06 · Cut</div>
+    <h2 class="anim">Context bloat is an input-side problem</h2>
+    <div class="cards c3 mid anim">
+      <article class="eg">
+        <div class="k">Illustration, not a measurement</div>
+        <h3>File reads come back</h3>
+        <p>A large read on an early turn is still in the history later. This commit does not drop an older read because the same file was read again. Picture a long file read three times. That picture is not a figure from this commit.</p>
+      </article>
+      <article class="eg">
+        <div class="k">Illustration, not a measurement</div>
+        <h3>Command logs pile up</h3>
+        <p>Build logs, test output, and stack traces re-enter with the transcript. One noisy suite can dominate the window on every later turn.</p>
+      </article>
+      <article>
+        <div class="k">What the cut is for</div>
+        <h3>Tool results are replayed</h3>
+        <p>Every prior tool result travels with the history until compaction shortens it. A lot of apparent model quality is the quality of that window.</p>
+      </article>
+    </div>
+  </div>
+  <div class="speaker">The model cannot see past the window. A file read from an earlier turn stays in the history when the same file is read again. This checkout does not drop that older read. The long-file picture on the first two cards is an illustration, not a measurement from this commit. Compaction is what shortens the history the model sees. packages/opencode/src/session/message-v2.ts filterCompacted.</div>
+</section>
+
+<section class="slide" data-slide="24">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">06 · Cut</div>
+    <h2 class="anim">Three cuts — different targets, different limits</h2>
+    <div class="ledger cols3 anim">
+      <div class="row head"><span>What is cut</span><span>Limit</span><span>Where the rest goes</span></div>
+      <div class="row"><strong>Tool result</strong><span>2,000 lines or 50 KiB, whichever comes first</span><span>Full text saved for 7 days. The model sees the cut and the path.</span></div>
+      <div class="row"><strong>File read</strong><span>The same caps, one page</span><span>The tool returns the offset where the next page starts.</span></div>
+      <div class="row"><strong>Summary input</strong><span>2,000 characters from the start of a tool result</span><span>Text for the summarizer. Not a clip of the prompt the model is answering.</span></div>
+    </div>
+  </div>
+  <div class="speaker">These are three different cuts. Tool output defaults to 2,000 lines or 50 KiB, whichever comes first. tool_output in config can change those two caps. The full text is saved under tool-output and kept for 7 days. A file read uses a 2,000-line page, cuts a single line at 2,000 characters, and stops at 50 KiB, then returns the next offset. The summary serializer is a different operation: it keeps 2,000 characters from the start of a tool result and feeds that to the summarizer. It is not a clip of the prompt the model is answering. packages/opencode/src/tool/truncate.ts, tool/read.ts, and session/compaction.ts.</div>
+</section>
+
+<section class="slide" data-slide="25">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">06 · Cut</div>
+    <h2 class="anim">The summary has five sections</h2>
+    <div class="fill anim">
+      <div class="layer hot"><b>Objective</b><span>What the user is trying to accomplish.</span></div>
+      <div class="layer"><b>Important Details</b><span>Constraints, decisions, and the facts needed to continue.</span></div>
+      <div class="layer"><b>Work State</b><span>Completed, Active, and Blocked.</span></div>
+      <div class="layer"><b>Next Move</b><span>The next concrete action. Relevant Files follows it.</span></div>
+      <div class="layer move"><b>Loaded again, not carried</b><span>Instruction files are not a section. The next call reads them from disk. Claude Code reloads its project-root file after compaction.</span></div>
+    </div>
+  </div>
+  <div class="speaker">The summary template is in packages/core/src/session/compaction.ts, and this package calls buildPrompt from there. The sections are Objective, Important Details, Work State with Completed, Active, and Blocked, then Next Move, then Relevant Files. The template sets no file cap. Tool text fed to that summary is cut to 2,000 characters from the start. Instruction files are not a section. The next call reads them from disk. Claude Code’s docs say it reloads the project-root CLAUDE.md after compaction. Prune is a separate pass and runs only when compaction.prune is set.</div>
+</section>
+
+<section class="slide" data-slide="26">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">06 · Record</div>
+    <h2 class="anim">What is kept — and what is sent back</h2>
+    <div class="split anim">
+      <div class="panel hot">
+        <h3>On disk — the full turn</h3>
+        <div class="fill">
+          <div class="layer hot"><b>opencode.db</b><span>Session, messages, and parts. The full tool text is a file beside it, kept 7 days.</span></div>
+          <div class="layer"><b>Survives restart</b><span>The next turn resumes from this file.</span></div>
+          <div class="layer"><b>The checkpoint is a message</b><span>Compaction writes a message. This tree does not load a personal memory file.</span></div>
+        </div>
+      </div>
+      <div class="panel dim">
+        <h3>Sent back to the model</h3>
+        <div class="fill">
+          <div class="layer"><b>Summary and recent tail</b><span>The compressed view, plus recent messages verbatim.</span></div>
+          <div class="layer"><b>Relevant files</b><span>The summary lists the paths it kept. This template sets no file cap.</span></div>
+          <div class="layer move"><b>Instructions, fresh</b><span>AGENTS.md and the environment are re-sent. They are not served from the summary.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker">The durable record and the prompt are two views of one session. Disk keeps the turn. The model sees the checkpoint and the tail. This tree has no memory tool. The provider prompt for model ids containing gpt-4, o1, or o3 names a markdown file. The harness does not create or load it. packages/core/src/session/sql.ts and packages/opencode/src/session/system.ts</div>
+</section>
+
+<section class="slide" data-slide="27">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">06 · Record</div>
+    <h2 class="anim">What the session stores</h2>
+    <div class="cards c4 mid anim">
+      <article>
+        <h3>Session</h3>
+        <p>One row. Parent id, agent, model, permission rules, and token totals. This is the row a resume starts from.</p>
+      </article>
+      <article>
+        <h3>Messages</h3>
+        <p>One row per message. User, assistant, and tool results. The transcript lives here, including the compaction checkpoint.</p>
+      </article>
+      <article>
+        <h3>Parts</h3>
+        <p>One row per part of a message. Text and tool calls in one assistant turn stay separable.</p>
+      </article>
+      <article>
+        <h3>Todo</h3>
+        <p>todowrite replaces this session’s rows. The next prompt does not paste the list back. This tree loads no personal memory file.</p>
+      </article>
+    </div>
+  </div>
+  <div class="speaker">The transcript uses the session, message, and part tables. The checklist is the todo table. todowrite deletes that session’s rows and inserts the new list. The prompt assembler does not read the table back, so the model sees the earlier tool result. This tree has no memory tool. The provider prompt for model ids containing gpt-4, o1, or o3 tells the model about a file named .github/instructions/memory.instruction.md. The harness does not create or load that file. The usual database file is opencode.db. Another channel uses a file named for that channel. The connection uses WAL. Clipped tool text is saved beside the database for 7 days. packages/core/src/session/sql.ts and packages/opencode/src/session/todo.ts</div>
+</section>
+
+<section class="slide" data-slide="28">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim">07</div>
+        <h2 class="anim">Step 7 — Child</h2>
+        <p class="lead anim">The tool is named task. A new child is a new session. Foreground is the default. It starts from the prompt, not from the parent’s transcript.</p>
+      </div>
+      <nav class="agenda anim" aria-label="Child">
+        <div class="agenda-k">This step</div>
+        <button data-jump="29"><i>01</i><span><b>What crosses</b><em>the prompt, parent denies, then a task id</em></span><small>29</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">The subagent tool id is task, in packages/opencode/src/tool/task.ts. A new child is a new session. Foreground is the default, and the parent waits. Background requires background true and OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS. A follow-up passes task_id and continues that same child session. The child starts from the prompt it is given. The parent transcript does not cross.</div>
+</section>
+
+<section class="slide" data-slide="29">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">07 · Child</div>
+    <h2 class="anim">A child starts with only what the parent provides</h2>
+    <div class="split anim">
+      <div class="panel dim">
+        <h3>Parent — stays here</h3>
+        <div class="fill">
+          <div class="layer"><b>Conversation history</b><span>Does not cross.</span></div>
+          <div class="layer"><b>Tool results and file reads</b><span>Does not cross.</span></div>
+          <div class="layer"><b>Parent denies</b><span>Deny rules and external-directory rules are copied. The child’s own agent decides what it can do.</span></div>
+          <div class="layer"><b>Variant</b><span>Passed on, unless the child names its own model.</span></div>
+        </div>
+      </div>
+      <div class="panel hot">
+        <h3>What the child starts with</h3>
+        <div class="fill">
+          <div class="layer hot"><b>The prompt</b><span>Fresh context. A follow-up passes task_id and keeps that session.</span></div>
+          <div class="layer"><b>One level, by default</b><span>Depth is 1. A child cannot launch a child unless subagent_depth is raised.</span></div>
+          <div class="layer"><b>The catalog hides primaries</b><span>Build and Plan are not offered. The task tool is denied on the child session.</span></div>
+          <div class="layer move"><b>Foreground waits</b><span>Background is experimental, and then the parent is told not to poll.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker">Yes, this tree uses subagents. The tool id is task. A fresh call starts empty. task.txt says the prompt has to carry the task. Parent history does not cross. deriveSubagentSessionPermission copies the parent’s deny rules and external_directory rules. The child’s own agent still decides what it can do. Depth is counted by walking parentID, and the default is 1, so a child cannot launch a child unless subagent_depth is raised. The task catalog hides primary agents. The child session denies task and todowrite unless that subagent already has a rule for that permission. If the child names no model, the parent’s variant is passed. packages/opencode/src/tool/task.ts and src/agent/subagent-permissions.ts.</div>
+</section>
+
+<section class="slide" data-slide="30">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim">08</div>
+        <h2 class="anim">Takeaway</h2>
+        <p class="lead anim">Seven questions, in order, for any coding agent you review or run. The answers below are this commit.</p>
+      </div>
+      <nav class="agenda anim" aria-label="Takeaway">
+        <div class="agenda-k">Close</div>
+        <button data-jump="31"><i>01</i><span><b>Seven questions</b><em>and the answer in this commit</em></span><small>31</small></button>
+        <button data-jump="32"><i>02</i><span><b>The line to remember</b><em>the model proposes</em></span><small>32</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">The seven questions travel. The answers on the next slide are this checkout, commit a092466961. Another harness, and an older reading of OpenCode, can answer differently. The order stays: brief, prompt, call, gate, cut, record, child.</div>
+</section>
+
+<section class="slide" data-slide="31">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">08 · Takeaway</div>
+    <h2 class="anim">Seven places to point when you review an agent</h2>
+    <div class="ledger anim">
+      <button class="row" data-jump="10"><span class="num">01</span><strong>Brief</strong><span>Directory, platform, git yes or no. Not the branch, the files, or a README.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="14"><span class="num">02</span><strong>Prompt</strong><span>Agent or provider prompt first. Environment and instruction files next.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="17"><span class="num">03</span><strong>Call</strong><span>It resumes from the transcript on disk, then calls the model once per step.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="19"><span class="num">04</span><strong>Gate</strong><span>Last rule wins. An allow here runs on the host. Another allow can stay in a sandbox.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="24"><span class="num">05</span><strong>Cut</strong><span>2,000 lines or 50 KiB. The rest is saved. The newest exchange is kept.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="26"><span class="num">06</span><strong>Record</strong><span>The model sees a summary and the recent tail. The store keeps the full turn.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="29"><span class="num">07</span><strong>Child</strong><span>Fresh prompt. The parent waits. One level, unless depth is raised.</span><span class="go">Open →</span></button>
+    </div>
+  </div>
+  <div class="speaker">Each row is a question for any coding agent, and the answer in this checkout. Open jumps back to that picture. In this tree the brief has the directory and git yes or no, not the branch. The agent prompt comes first. The loop resumes from the database. The last matching rule wins, and an allow runs on the host. Tool output defaults to 2,000 lines or 50 KiB. The model sees a summary and the recent tail. A child starts from a fresh prompt, the parent waits, and depth defaults to 1.</div>
+</section>
+
+<section class="slide" data-slide="32">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">What you can do after this</div>
+    <h2 class="close-title anim">The model proposes. Permission decides.</h2>
+    <div class="fill anim">
+      <div class="layer shared"><b>Context</b><span>shapes what the model sees</span></div>
+      <div class="layer hot"><b>Permissions</b><span>allow the call. A sandbox may still confine the process.</span></div>
+      <div class="layer"><b>The cut</b><span>shapes what comes back</span></div>
+      <div class="layer move"><b>The record</b><span>shapes what the next turn resumes from</span></div>
+    </div>
+    <p class="by anim">Raghuram Banda · December 2026</p>
+  </div>
+  <div class="speaker">The outcome is a review you can repeat. Point at the brief, the prompt order, the gate, the cut, and the record on this checkout. Then ask the same questions of the next agent. A prompt line is not a permission. An allow in this tree runs on the host. Another harness can keep that allow inside a sandbox. A child does not inherit the transcript. This tree loads no personal memory file.</div>
+</section>
+
+</main>
+<div class="notes" id="note"></div>
+<div id="presenter">
+  <p class="p-k">Speaker notes</p>
+  <p class="p-count" id="p-count">Waiting for the deck</p>
+  <h1 id="p-title"></h1>
+  <p id="p-note">Press P on the slide tab. This tab follows it.</p>
+</div>
+<footer class="foot">
+  <span class="hint"><kbd>←</kbd> <kbd>→</kbd> slides · <kbd>P</kbd> notes tab</span>
+  <div class="dots" id="dots"></div>
+  <span class="hint" id="count">1 / 32</span>
+</footer>
+<script>
+var NOTES_KEY = "inside-a-coding-agent-notes";
+var channel = ("BroadcastChannel" in window) ? new BroadcastChannel(NOTES_KEY) : null;
+function payloadFor(n) {
+  var slide = document.querySelector('.slide[data-slide="' + n + '"]');
+  var title = slide ? slide.querySelector("h1, h2") : null;
+  var note = slide ? slide.querySelector(".speaker") : null;
+  return {
+    n: n,
+    total: document.querySelectorAll(".slide").length,
+    title: title ? title.textContent.replace(/\s+/g, " ").trim() : "",
+    note: note ? note.textContent.replace(/\s+/g, " ").trim() : ""
+  };
+}
+function renderNotes(payload) {
+  if (!payload) return;
+  document.getElementById("p-count").textContent = "Slide " + payload.n + " / " + payload.total;
+  document.getElementById("p-title").textContent = payload.title;
+  document.getElementById("p-note").textContent = payload.note || "This slide has no speaker note.";
+  document.title = "Notes · " + (payload.title || "Inside a coding agent");
+}
+if (document.documentElement.classList.contains("notes-view")) {
+  function applyStored() {
+    try { renderNotes(JSON.parse(localStorage.getItem(NOTES_KEY) || "null")); } catch (e) {}
+  }
+  function beat() {
+    try { localStorage.setItem(NOTES_KEY + "-beat", String(Date.now())); } catch (e) {}
+  }
+  beat();
+  setInterval(beat, 1000);
+  window.addEventListener("pagehide", function () {
+    try { localStorage.removeItem(NOTES_KEY + "-beat"); } catch (e) {}
+  });
+  if (channel) channel.onmessage = function (event) {
+    renderNotes(event.data);
+    if (event.data && event.data.focus) window.focus();
+  };
+  window.addEventListener("storage", function (event) {
+    if (event.key === NOTES_KEY) applyStored();
+  });
+  applyStored();
+} else {
+  var slides = [].slice.call(document.querySelectorAll(".slide"));
+  var TOTAL = slides.length;
+  function publish(n, focus) {
+    var payload = payloadFor(n);
+    if (focus) payload.focus = true;
+    try { localStorage.setItem(NOTES_KEY, JSON.stringify(payload)); } catch (e) {}
+    if (channel) channel.postMessage(payload);
+  }
+  function notesAlive() {
+    var stamp = 0;
+    try { stamp = Number(localStorage.getItem(NOTES_KEY + "-beat") || 0); } catch (e) {}
+    return Date.now() - stamp < 2500;
+  }
+  function show(n) {
+    n = Math.max(1, Math.min(TOTAL, n));
+    slides.forEach(function (s) { s.classList.toggle("current", Number(s.getAttribute("data-slide")) === n); });
+    document.getElementById("count").textContent = n + " / " + TOTAL;
+    [].forEach.call(document.querySelectorAll("#dots button"), function (b, i) { b.classList.toggle("on", i + 1 === n); });
+    publish(n);
+    var next = location.pathname + location.search + "#s=" + n;
+    if (location.hash !== "#s=" + n) history.replaceState(null, "", next);
+  }
+  function openNotes() {
+    var cur = 1;
+    slides.forEach(function (s) { if (s.classList.contains("current")) cur = Number(s.getAttribute("data-slide")); });
+    publish(cur, true);
+    if (notesAlive()) return;
+    var link = document.createElement("a");
+    link.href = location.pathname + "?view=notes";
+    link.target = "_blank";
+    link.rel = "opener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+  var dots = document.getElementById("dots");
+  for (var i = 1; i <= TOTAL; i++) {
+    var d = document.createElement("button");
+    d.setAttribute("aria-label", "Slide " + i);
+    (function (n) { d.addEventListener("click", function () { show(n); }); })(i);
+    dots.appendChild(d);
+  }
+  document.querySelectorAll("[data-jump]").forEach(function (el) {
+    el.addEventListener("click", function () { show(Number(el.getAttribute("data-jump"))); });
+  });
+  document.addEventListener("keydown", function (e) {
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea") return;
+    var cur = 1;
+    slides.forEach(function (s) { if (s.classList.contains("current")) cur = Number(s.getAttribute("data-slide")); });
+    if (e.key === "ArrowRight") show(cur + 1);
+    else if (e.key === "ArrowLeft") show(cur - 1);
+    else if (e.key === "p" || e.key === "P") openNotes();
+  });
+  function readHash() { var m = /^#s=(\d+)/.exec(location.hash || ""); return m ? Number(m[1]) : 1; }
+  window.addEventListener("hashchange", function () { show(readHash()); });
+  show(readHash());
+}
+</script>
+</body>
+</html>
