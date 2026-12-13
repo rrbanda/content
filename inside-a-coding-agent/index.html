@@ -44,12 +44,12 @@ h2 { font-size:2.05rem; line-height:1.12; letter-spacing:-.02em; font-weight:700
 /* title */
 .hero { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:1.5rem; align-items:stretch; }
 .hero-copy { display:flex; flex-direction:column; min-height:0; justify-content:center; }
-.hero h1 { font-size:2.85rem; line-height:1.08; }
+.hero h1 { font-size:2.85rem; line-height:1.08; max-width:none; }
 .hero .lead { font-size:1.08rem; margin-top:.4rem; }
 .hero .agenda { margin-top:.5rem; }
 .hero .agenda button { padding:.28rem .15rem; }
 .hero .agenda button em { display:none; }
-.hero .by { margin-top:.4rem; }
+.hero .by { margin-top:1.35rem; }
 .ticket { display:inline-flex; align-items:center; gap:.45rem; margin-top:.85rem; align-self:flex-start; font:600 .82rem var(--mono); color:#fff; background:#2a0000; border:1px solid rgba(238,0,0,.55); border-radius:999px; padding:.32rem .75rem; }
 .ticket i { width:.45rem; height:.45rem; border-radius:50%; background:var(--red); box-shadow:0 0 8px var(--red); animation:pulse 1.8s ease-in-out infinite; }
 .agenda { margin-top:1rem; max-width:40rem; }
@@ -227,21 +227,152 @@ html.notes-view #presenter { display:block; }
   <div class="inner">
     <div class="hero">
       <div class="hero-copy">
-        <div class="eyebrow anim" style="--i:0">One turn inside the harness</div>
+        <div class="eyebrow anim" style="--i:0">OpenClaw Enterprise</div>
+        <h1 class="anim" style="--i:1">Where the<br><span class="accent">harness</span> runs</h1>
+        <p class="lead anim" style="--i:2">First, where a harness runs. Then, what one turn does inside it.</p>
+        <nav class="agenda anim" style="--i:3" aria-label="In this deck">
+          <div class="agenda-k">In this deck</div>
+          <button data-jump="2"><i>01</i><span><b>Where the harness runs</b><em>choose it, place it, reach it</em></span><small>02</small></button>
+          <button data-jump="7"><i>02</i><span><b>Inside the harness</b><em>one request, one turn</em></span><small>07</small></button>
+          <button data-jump="36"><i>03</i><span><b>Under the console</b><em>who owns the call</em></span><small>36</small></button>
+          <button data-jump="41"><i>04</i><span><b>Takeaway</b><em>the questions, and the cluster</em></span><small>41</small></button>
+        </nav>
+        <p class="by anim" style="--i:4">Raghuram Banda</p>
+      </div>
+      <div class="art anim" style="--i:2">
+        <div class="fill" style="width:100%;max-width:36rem">
+          <div class="panel hot">
+            <h3>Part 1</h3>
+            <div class="fill">
+              <div class="layer hot"><b>Where it runs</b><span>You choose Codex or OpenClaw. The enterprise places it in a sandbox. People reach it through a gateway.</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Part 2</h3>
+            <div class="fill">
+              <div class="layer"><b>One turn</b><span>Follow one request. The model proposes the next step. The harness decides what runs.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker">Who it is for: platform engineers and architects who review, run, or set policy for a coding agent. Engineers who own instructions, permissions, session storage, or subagents are the second row. Part 1 is the OpenClaw Enterprise journey for a dedicated harness, Codex or OpenClaw: the console, Kubernetes Compute’s gateway, and the OpenShell Agent Sandbox. Part 2 opens a different tree, OpenCode at commit a092466961, so the seven control points are visible in source. Those answers are not the implementation of the harness in that sandbox. The questions travel. This commit does not confirm the articles’ quiz scores or token totals. The call chain, from the saved revision to CreateSandbox, comes after the turn.</div>
+</section>
+
+<section class="slide" data-slide="2">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">01 · You</div>
+    <h2 class="anim">You choose a harness in a ready Namespace</h2>
+    <div class="fill anim">
+      <div class="layer hot"><b>Namespace</b><span>Ready before Create. Agents in this installation run on Kubernetes.</span></div>
+      <div class="layer"><b>Harness</b><span>Codex or OpenClaw. With OpenShell selected, the mode is dedicated.</span></div>
+      <div class="layer"><b>Model credential</b><span>An API key, a PAT, or ChatGPT sign-in. You need operate on that Source.</span></div>
+      <div class="layer move"><b>Create Agent</b><span>Development mode stays off. Create provisions this Agent.</span></div>
+    </div>
+  </div>
+  <div class="speaker">docs/reference/console/create-and-deploy.md. Sign in, select the Namespace, Agents, Create Agent. On Basics, start with the default-codex Preset or choose Provider and Harness. OpenAI defaults to Dedicated Codex. A selected Sandbox Driver requires dedicated execution, so embedded OpenClaw is not this path. Codex accepts an OpenAI API key, a service-account PAT, or experimental ChatGPT sign-in. Binding the Source requires exact operate. Development mode is for a test deployment that runs embedded, runs without a sandbox, or lets the harness read credentials. Leave it off here. Create Agent saves the configuration and deploys.</div>
+</section>
+
+
+<section class="slide" data-slide="3">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">01 · Create</div>
+    <h2 class="anim">Create sends the choice. OCC queues the work.</h2>
+    <div class="fill anim">
+      <div class="layer hot"><b>Console</b><span>Sends the configuration, the harness, and the credential reference.</span></div>
+      <div class="layer"><b>Admission</b><span>OCC checks the Namespace, the Drivers, and your access to that Source.</span></div>
+      <div class="layer"><b>Job</b><span>The API returns a handle. The worker creates the Agent and the first revision.</span></div>
+      <div class="layer move"><b>What you see</b><span>Create opens that revision’s Deployment tab while it starts.</span></div>
+    </div>
+  </div>
+  <div class="speaker">docs/flows/agent-provisioning.md. The console entry is apps/controller/src/console/agents/create.mts. provisionAgent in packages/occ/src/agent-provisioning-requests.ts queues the job. The worker writes the Configuration and the Agent, then submits deployment. Admission records the chosen harness id, dedicated mode, the Kubernetes Compute driver, and the OpenShell sandbox driver id. Create opens the first revision’s Deployment tab as soon as it can read the deployment. If it sees success first, it opens Configuration. A failed create keeps the Agent and the version and links the recovery for that version.</div>
+</section>
+
+
+<section class="slide" data-slide="4">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">01 · Cluster</div>
+    <h2 class="anim">The gateway stays in Kubernetes. The harness runs in the sandbox.</h2>
+    <div class="split anim">
+      <div class="panel dim">
+        <h3>Agent gateway</h3>
+        <div class="fill">
+          <div class="layer"><b>Your tenant namespace</b><span>Kubernetes Compute starts this Pod.</span></div>
+          <div class="layer"><b>Sessions and channels</b><span>They arrive here.</span></div>
+          <div class="layer move"><b>How it connects</b><span>Codex is reached by WebSocket. OpenClaw connects outward.</span></div>
+        </div>
+      </div>
+      <div class="panel hot">
+        <h3>Harness in the sandbox</h3>
+        <div class="fill">
+          <div class="layer hot"><b>OpenShell</b><span>Creates the sandbox. The name is oc- plus a hash of the Agent id.</span></div>
+          <div class="layer"><b>Agent Sandbox</b><span>The controller in agent-sandbox-system is already serving the Sandbox API.</span></div>
+          <div class="layer"><b>Workspace</b><span>/sandbox/oce/workspace. The model credential is on this workload.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker">docs/reference/drivers/openshell-sandbox.md: OpenShell owns the harness and its storage. OCE owns the Agent gateway and revision activation. The local and production installers place the Agent Sandbox controller in agent-sandbox-system and require it ready before OpenShell. After the Agent creates a Sandbox, that object is readable through the Sandbox API. docs/guides/deploy/argocd.md. The sandbox name is oc- plus the first 16 hex characters of the SHA-256 of the Agent id, in apps/controller/src/drivers/sandbox/openshell/managed.ts. The workspace mount is /sandbox/oce/workspace. The model credential is delivered to the harness, not to the gateway.</div>
+</section>
+
+
+<section class="slide" data-slide="5">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">01 · A turn</div>
+    <h2 class="anim">Open chat. The gateway receives it. The harness answers from the sandbox.</h2>
+    <div class="fill anim">
+      <div class="layer hot"><b>Open chat</b><span>Shown when you have operate on this Agent, and browser access is available.</span></div>
+      <div class="layer"><b>Gateway</b><span>Holds the session. Codex is called over the WebSocket. OpenClaw connects outward.</span></div>
+      <div class="layer"><b>Harness</b><span>Runs the turn in the sandbox. Tool work uses the sandbox workspace.</span></div>
+      <div class="layer move"><b>The model</b><span>The harness calls it with the credential it holds.</span></div>
+    </div>
+  </div>
+  <div class="speaker">docs/reference/console.md: the Agent header shows Open chat for operate, and Open Agent UI for administer. docs/design.md: the gateway receives messages. The harness executes the model turn and tools. For dedicated Codex, harnessEndpoint returns the WebSocket URL and the workspace root. The gateway uses remote file operations rather than mounting that workspace. Direct authentication gives the model credential to the harness. Managed delivery gives the harness a placeholder. Either way the gateway does not receive the model key. Activation has already required Codex to report serving. The next part opens the seven control points in a different tree. There, the model proposes and the harness decides. Codex here is already inside the sandbox OpenShell started.</div>
+</section>
+
+
+<section class="slide" data-slide="6">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim">02</div>
+        <h2 class="anim">The harness is in the sandbox. Next we open OpenCode.</h2>
+        <p class="lead anim">The seven questions are the same. The answers on the following slides are one checkout, and they are not the harness you just placed.</p>
+      </div>
+      <nav class="agenda anim" aria-label="The bridge">
+        <div class="agenda-k">Before the walk</div>
+        <button data-jump="7"><i>01</i><span><b>Start the walk</b><em>The build is red</em></span><small>07</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">The harness OpenClaw Enterprise just started is dedicated Codex, or dedicated OpenClaw, inside the OpenShell sandbox. The following slides read packages in the local OpenCode tree at commit a092466961. In that tree an allow runs on the host. The Codex process OCC started is already inside the Agent Sandbox. Codex also has its own OS sandbox in other installs. On this OpenShell path the app-server policy is danger-full-access, because a restricted native profile needs nested namespaces OpenShell blocks. Ask the seven questions of both. Expect a different answer at the gate. Claude Code, Qwen Code, and Antigravity differ again, and this commit does not confirm the articles’ quiz scores or token totals.</div>
+</section>
+
+<section class="slide" data-slide="7">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="inner">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow anim" style="--i:0">Part 2 · One turn inside the harness</div>
         <h1 class="anim" style="--i:1"><span class="accent">Inside</span> a coding agent</h1>
         <div class="ticket anim" style="--i:3"><i></i>The build is red</div>
         <nav class="agenda anim" style="--i:4" aria-label="In this deck">
-          <div class="agenda-k">In this deck</div>
-          <button data-jump="2"><i>01</i><span><b>Why the harness exists</b><em>a chat box and a coding agent</em></span><small>02</small></button>
-          <button data-jump="6"><i>02</i><span><b>One turn, in order</b><em>seven control points</em></span><small>06</small></button>
-          <button data-jump="8"><i>03</i><span><b>Brief</b><em>what is already known</em></span><small>08</small></button>
-          <button data-jump="12"><i>04</i><span><b>Prompt</b><em>steady front, moving tail</em></span><small>12</small></button>
-          <button data-jump="16"><i>05</i><span><b>Call and gate</b><em>propose, then decide</em></span><small>16</small></button>
-          <button data-jump="22"><i>06</i><span><b>Cut and record</b><em>what is shortened, what is kept</em></span><small>22</small></button>
-          <button data-jump="28"><i>07</i><span><b>Child</b><em>the task tool, foreground</em></span><small>28</small></button>
-          <button data-jump="30"><i>08</i><span><b>Takeaway</b><em>seven places to point</em></span><small>30</small></button>
+          <div class="agenda-k">This part</div>
+          <button data-jump="8"><i>01</i><span><b>Why the harness exists</b><em>a chat box and a coding agent</em></span><small>08</small></button>
+          <button data-jump="12"><i>02</i><span><b>One turn, in order</b><em>seven control points</em></span><small>12</small></button>
+          <button data-jump="14"><i>03</i><span><b>Brief</b><em>what is already known</em></span><small>14</small></button>
+          <button data-jump="18"><i>04</i><span><b>Prompt</b><em>steady front, moving tail</em></span><small>18</small></button>
+          <button data-jump="22"><i>05</i><span><b>Call and gate</b><em>propose, then decide</em></span><small>22</small></button>
+          <button data-jump="28"><i>06</i><span><b>Cut and record</b><em>what is shortened, what is kept</em></span><small>28</small></button>
+          <button data-jump="34"><i>07</i><span><b>Child</b><em>the task tool, foreground</em></span><small>34</small></button>
         </nav>
-        <p class="by anim" style="--i:5">Raghuram Banda · December 2026</p>
+        <p class="by anim" style="--i:5">Raghuram Banda</p>
       </div>
       <figure class="art anim" style="--i:2">
         <svg viewBox="0 0 520 520" role="img" aria-label="The model sits inside the loop, the loop inside the harness. Seven stations orbit the harness.">
@@ -273,10 +404,11 @@ html.notes-view #presenter { display:block; }
       </figure>
     </div>
   </div>
-  <div class="speaker">Who it is for: platform engineers and architects who review, run, or set policy for a coding agent. Engineers who own instructions, permissions, session storage, or subagents are the second row. Walk one request, “The build is red,” through the local OpenCode tree at commit a092466961. The outcome is that they can point at the brief, the prompt order, the gate, the cut, and the record, and ask the same questions of another harness. This commit does not confirm the articles’ quiz scores or token totals. Codex, Claude Code, Qwen Code, and Antigravity are cited from their current docs where this tree differs. The diagram is the review order. The center says the model proposes. Gate, cut, and child run only when that step happens.</div>
+  <div class="speaker">This is part 2. The room has already seen where OpenClaw Enterprise runs a dedicated harness, Codex or OpenClaw: the console, the gateway, and the OpenShell Agent Sandbox. Walk one request, “The build is red,” through the local OpenCode tree at commit a092466961. These answers belong to this checkout. They are not the implementation of the Codex or OpenClaw harness in that sandbox. The questions travel. This commit does not confirm the articles’ quiz scores or token totals. Codex, Claude Code, Qwen Code, and Antigravity are cited from their current docs where this tree differs. The diagram is the review order for this part. The center says the model proposes. Gate, cut, and child run only when that step happens.</div>
 </section>
 
-<section class="slide" data-slide="2">
+
+<section class="slide" data-slide="8">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -287,16 +419,17 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" style="--i:3" aria-label="This chapter">
         <div class="agenda-k">This chapter</div>
-        <button data-jump="3"><i>01</i><span><b>Chat box and harness</b><em>the model is the same</em></span><small>03</small></button>
-        <button data-jump="4"><i>02</i><span><b>What is a tool call?</b><em>propose, then the harness</em></span><small>04</small></button>
-        <button data-jump="5"><i>03</i><span><b>Three jobs</b><em>model, loop, harness</em></span><small>05</small></button>
+        <button data-jump="9"><i>01</i><span><b>Chat box and harness</b><em>the model is the same</em></span><small>09</small></button>
+        <button data-jump="10"><i>02</i><span><b>What is a tool call?</b><em>propose, then the harness</em></span><small>10</small></button>
+        <button data-jump="11"><i>03</i><span><b>Three jobs</b><em>model, loop, harness</em></span><small>11</small></button>
       </nav>
     </div>
   </div>
   <div class="speaker">Before the seven steps, name the gap. A model in a plain chat box and a model inside a coding agent are not the same object. The model is the engine. This deck is about the harness around it, read from this checkout.</div>
 </section>
 
-<section class="slide" data-slide="3">
+
+<section class="slide" data-slide="9">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">01 · Why the harness exists</div>
@@ -327,7 +460,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">The model is the same kind of engine in both columns. What changes is the harness. In this tree the harness can read, write, search, and run bash after the gate allows it. There is no separate test tool. The session resumes from the database. The model still only proposes a tool name and arguments. Permission decides whether it runs, and an allow here runs on the host.</div>
 </section>
 
-<section class="slide" data-slide="4">
+
+<section class="slide" data-slide="10">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">01 · Why the harness exists</div>
@@ -344,7 +478,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">A tool call is a name and arguments. Nothing has run yet. This tree then checks that the name is a known tool, that the arguments match the schema, and that a permission rule allows it. No matching rule means ask. Only then does it run the tool and clip the output. The full tool text is saved beside the database for 7 days. packages/opencode/src/session/processor.ts and tool/truncate.ts.</div>
 </section>
 
-<section class="slide" data-slide="5">
+
+<section class="slide" data-slide="11">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">01 · Why the harness exists</div>
@@ -372,7 +507,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">The model predicts the next tokens. The loop is SessionPrompt.run in packages/opencode/src/session/prompt.ts: it reads the messages already stored, calls the model, runs tool calls, and calls the model again while tool calls remain. The harness holds the environment, the instruction files, the permission rules, the truncation, and the database. A stronger model helps. The control points are in the harness.</div>
 </section>
 
-<section class="slide" data-slide="6">
+
+<section class="slide" data-slide="12">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -384,38 +520,40 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="The seven steps">
         <div class="agenda-k">Jump to a step</div>
-        <button data-jump="9"><i>01</i><span><b>Brief</b><em>what is already known</em></span><small>09</small></button>
-        <button data-jump="13"><i>02</i><span><b>Prompt</b><em>what can be cached</em></span><small>13</small></button>
-        <button data-jump="17"><i>03</i><span><b>Call</b><em>resume, then one call</em></span><small>17</small></button>
-        <button data-jump="18"><i>04</i><span><b>Gate</b><em>no rule, then ask</em></span><small>18</small></button>
-        <button data-jump="24"><i>05</i><span><b>Cut</b><em>what is shortened</em></span><small>24</small></button>
-        <button data-jump="26"><i>06</i><span><b>Record</b><em>stored, or sent back</em></span><small>26</small></button>
-        <button data-jump="29"><i>07</i><span><b>Child</b><em>what a child starts with</em></span><small>29</small></button>
+        <button data-jump="15"><i>01</i><span><b>Brief</b><em>what is already known</em></span><small>15</small></button>
+        <button data-jump="19"><i>02</i><span><b>Prompt</b><em>what can be cached</em></span><small>19</small></button>
+        <button data-jump="23"><i>03</i><span><b>Call</b><em>resume, then one call</em></span><small>23</small></button>
+        <button data-jump="24"><i>04</i><span><b>Gate</b><em>no rule, then ask</em></span><small>24</small></button>
+        <button data-jump="30"><i>05</i><span><b>Cut</b><em>what is shortened</em></span><small>30</small></button>
+        <button data-jump="32"><i>06</i><span><b>Record</b><em>stored, or sent back</em></span><small>32</small></button>
+        <button data-jump="35"><i>07</i><span><b>Child</b><em>what a child starts with</em></span><small>35</small></button>
       </nav>
     </div>
   </div>
   <div class="speaker">From here we follow “The build is red” in order. The questions on the right travel to any coding agent. The answers on the later slides are this checkout of OpenCode, commit a092466961.</div>
 </section>
 
-<section class="slide" data-slide="7">
+
+<section class="slide" data-slide="13">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">02 · One turn</div>
     <h2 class="anim">Seven control points, in this order</h2>
     <div class="fill anim">
-      <button class="layer shared" data-jump="9"><b>1 · Brief</b><span>What does the harness already know?</span></button>
-      <button class="layer shared" data-jump="13"><b>2 · Prompt</b><span>What is assembled, and in what order?</span></button>
-      <button class="layer" data-jump="17"><b>3 · Call</b><span>Resume from disk, or start cold?</span></button>
-      <button class="layer hot" data-jump="18"><b>4 · Gate</b><span>Allowed in a sandbox, or on the host?</span></button>
-      <button class="layer" data-jump="24"><b>5 · Cut</b><span>What is clipped, and where does the rest go?</span></button>
-      <button class="layer move" data-jump="26"><b>6 · Record</b><span>What is stored, and what is sent back?</span></button>
-      <button class="layer" data-jump="29"><b>7 · Child</b><span>What does a child start with?</span></button>
+      <button class="layer shared" data-jump="15"><b>1 · Brief</b><span>What does the harness already know?</span></button>
+      <button class="layer shared" data-jump="19"><b>2 · Prompt</b><span>What is assembled, and in what order?</span></button>
+      <button class="layer" data-jump="23"><b>3 · Call</b><span>Resume from disk, or start cold?</span></button>
+      <button class="layer hot" data-jump="24"><b>4 · Gate</b><span>Allowed in a sandbox, or on the host?</span></button>
+      <button class="layer" data-jump="30"><b>5 · Cut</b><span>What is clipped, and where does the rest go?</span></button>
+      <button class="layer move" data-jump="32"><b>6 · Record</b><span>What is stored, and what is sent back?</span></button>
+      <button class="layer" data-jump="35"><b>7 · Child</b><span>What does a child start with?</span></button>
     </div>
   </div>
   <div class="speaker">Brief, prompt, call, and record belong to the turn. The gate runs when the model proposes a tool. The cut runs when tool output or history is too long. A child starts only when the task tool is called. Question 4 asks whether an allow runs on the host or stays inside a sandbox. In this tree it runs on the host. The order is the review checklist.</div>
 </section>
 
-<section class="slide" data-slide="8">
+
+<section class="slide" data-slide="14">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -426,16 +564,17 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Brief">
         <div class="agenda-k">This step</div>
-        <button data-jump="9"><i>01</i><span><b>Why a brief</b><em>“The build is red” is not a complete task</em></span><small>09</small></button>
-        <button data-jump="10"><i>02</i><span><b>In, and not in</b><em>directory and git yes or no</em></span><small>10</small></button>
-        <button data-jump="11"><i>03</i><span><b>How the repo steers</b><em>AGENTS.md, then CLAUDE.md</em></span><small>11</small></button>
+        <button data-jump="15"><i>01</i><span><b>Why a brief</b><em>“The build is red” is not a complete task</em></span><small>15</small></button>
+        <button data-jump="16"><i>02</i><span><b>In, and not in</b><em>directory and git yes or no</em></span><small>16</small></button>
+        <button data-jump="17"><i>03</i><span><b>How the repo steers</b><em>AGENTS.md, then CLAUDE.md</em></span><small>17</small></button>
       </nav>
     </div>
   </div>
   <div class="speaker">The brief is written before the first model call. It is the environment block plus the instruction files the walk finds. It does not include the branch, the file contents, or the README. Those wait for a tool. packages/opencode/src/session/system.ts and session/instruction.ts.</div>
 </section>
 
-<section class="slide" data-slide="9">
+
+<section class="slide" data-slide="15">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">03 · Brief</div>
@@ -451,7 +590,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">“The build is red” is the user message that starts the turn. It names no command and no file. An instruction file can name the command. The environment block tells the model the directory, whether the directory is a git repo, the platform, and the date. It does not guess the failing file. Branch, status, and file contents still wait for a tool. packages/opencode/src/session/system.ts.</div>
 </section>
 
-<section class="slide" data-slide="10">
+
+<section class="slide" data-slide="16">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">03 · Brief</div>
@@ -481,7 +621,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">session/system.ts environment() writes one block. The first line is the model id, provider and model. Then the working directory, the workspace root, git yes or no, the platform, and today’s date. This tree does not add a temp directory. A references block is added only when project references have descriptions. Branch, status, file contents, search, and command output wait for a tool. The README is not loaded unless the project configures it as an instruction. packages/opencode/src/session/system.ts.</div>
 </section>
 
-<section class="slide" data-slide="11">
+
+<section class="slide" data-slide="17">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">03 · Brief</div>
@@ -507,7 +648,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">packages/opencode/src/session/instruction.ts. findUp walks from the working directory to the worktree and keeps every copy of one filename. The filename loop then stops. One AGENTS.md anywhere on that path means CLAUDE.md is not loaded. CONTEXT.md is the deprecated third name, used only when both of the others are missing. The global file is the first that exists: the config AGENTS.md, otherwise ~/.claude/CLAUDE.md, unless the Claude prompt is disabled. The files are read again on the next call. They steer the model. They are not permission rules. Codex, Claude Code, and Qwen Code use their own filenames. Claude Code’s docs say the project-root CLAUDE.md is reloaded after compaction.</div>
 </section>
 
-<section class="slide" data-slide="12">
+
+<section class="slide" data-slide="18">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -518,16 +660,17 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Prompt">
         <div class="agenda-k">This step</div>
-        <button data-jump="13"><i>01</i><span><b>What is assembled</b><em>agent prompt, then the workspace</em></span><small>13</small></button>
-        <button data-jump="14"><i>02</i><span><b>The order</b><em>agent prompt first</em></span><small>14</small></button>
-        <button data-jump="15"><i>03</i><span><b>Prune</b><em>off until compaction.prune</em></span><small>15</small></button>
+        <button data-jump="19"><i>01</i><span><b>What is assembled</b><em>agent prompt, then the workspace</em></span><small>19</small></button>
+        <button data-jump="20"><i>02</i><span><b>The order</b><em>agent prompt first</em></span><small>20</small></button>
+        <button data-jump="21"><i>03</i><span><b>Prune</b><em>off until compaction.prune</em></span><small>21</small></button>
       </nav>
     </div>
   </div>
   <div class="speaker">packages/opencode/src/session/llm/request.ts prepare() puts the agent prompt first, or SystemPrompt.provider(model) when the agent has none. session/prompt.ts then adds the environment, the instruction files, MCP instructions, and skills. The session messages come last. Tool schemas travel as their own snapshot, not inside that system text. This tree does not publish a cache lifetime.</div>
 </section>
 
-<section class="slide" data-slide="13">
+
+<section class="slide" data-slide="19">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">04 · Prompt</div>
@@ -542,7 +685,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">This order is packages/opencode/src/session/llm/request.ts and session/prompt.ts. prepare() joins the agent or provider prompt at the start of the system text, so changing the agent changes the prefix. This tree does not publish a cache lifetime. Claude Code’s current docs call the system prompt the first layer of its prompt cache and deliver CLAUDE.md in the conversation rather than inside that prompt.</div>
 </section>
 
-<section class="slide" data-slide="14">
+
+<section class="slide" data-slide="20">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">04 · Prompt</div>
@@ -559,7 +703,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">Six parts, in this order: agent or provider prompt, environment, instruction files, MCP, skills, then session messages. The messages are the moving tail: the request and the transcript already on disk. Switching agents changes the first part. packages/opencode/src/session/llm/request.ts.</div>
 </section>
 
-<section class="slide" data-slide="15">
+
+<section class="slide" data-slide="21">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">04 · Prompt</div>
@@ -573,7 +718,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">Prune returns immediately unless compaction.prune is set. The walk starts at the newest message and skips until it has seen two user messages, so that recent span stays. It then protects 40,000 tokens of completed tool output. Skill tool output is skipped. It erases older tool output only when the prunable amount is greater than 20,000 tokens. The 2,000-character cut is a different pass: the summary serializer keeps the start of a tool result. packages/opencode/src/session/compaction.ts.</div>
 </section>
 
-<section class="slide" data-slide="16">
+
+<section class="slide" data-slide="22">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -584,18 +730,19 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Call and gate">
         <div class="agenda-k">This chapter</div>
-        <button data-jump="17"><i>01</i><span><b>One step of the loop</b><em>resume, call, run, continue</em></span><small>17</small></button>
-        <button data-jump="18"><i>02</i><span><b>What is checked</b><em>name, schema, permission, path</em></span><small>18</small></button>
-        <button data-jump="19"><i>03</i><span><b>Deny, ask, allow</b><em>no rule means ask</em></span><small>19</small></button>
-        <button data-jump="20"><i>04</i><span><b>Four agents</b><em>same gate, different rules</em></span><small>20</small></button>
-        <button data-jump="21"><i>05</i><span><b>A prompt is not a rule</b><em>Explore still allows bash</em></span><small>21</small></button>
+        <button data-jump="23"><i>01</i><span><b>One step of the loop</b><em>resume, call, run, continue</em></span><small>23</small></button>
+        <button data-jump="24"><i>02</i><span><b>What is checked</b><em>name, schema, permission, path</em></span><small>24</small></button>
+        <button data-jump="25"><i>03</i><span><b>Deny, ask, allow</b><em>no rule means ask</em></span><small>25</small></button>
+        <button data-jump="26"><i>04</i><span><b>Four agents</b><em>same gate, different rules</em></span><small>26</small></button>
+        <button data-jump="27"><i>05</i><span><b>A prompt is not a rule</b><em>Explore still allows bash</em></span><small>27</small></button>
       </nav>
     </div>
   </div>
   <div class="speaker">The call is SessionPrompt.run, a loop in packages/opencode/src/session/prompt.ts. The gate is where a proposed tool becomes an action, or does not. This checkout has no flag that skips the permission check. experimental.continue_loop_on_deny, when set, lets the loop keep going after a deny. It does not let the denied call run.</div>
 </section>
 
-<section class="slide" data-slide="17">
+
+<section class="slide" data-slide="23">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Call</div>
@@ -610,7 +757,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">The loop is SessionPrompt.run in packages/opencode/src/session/prompt.ts. Each pass reads the stored messages through filterCompacted, which after compaction keeps the summary and the retained tail. It makes one model call. SessionProcessor runs each tool call. If the assistant reply still contains tool calls, the loop calls the model again. It also stops at the agent’s step limit, when one is set. The source does not name this observe, choose, and act. There is no SessionRunner.drain in this checkout.</div>
 </section>
 
-<section class="slide" data-slide="18">
+
+<section class="slide" data-slide="24">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Gate</div>
@@ -626,7 +774,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">Name, schema, and permission are checked before the call. external_directory asks when the path is outside the working directory and the git worktree. After an allow, this tree spawns an ordinary process. The Antigravity App’s Request Review preset, the current default, runs terminal commands in a sandbox when one is available: workspace and temp writes, no network until a read_url allow. Leaving the sandbox asks again unless a command rule covers it. Turbo turns the sandbox off. Remote Agents default to Turbo. Business and enterprise accounts use a separate settings page whose presets do not turn the sandbox on. Codex confines with Seatbelt or bubblewrap. Claude Code’s Bash sandbox is off until enabled. Qwen Code’s sandbox is optional. packages/opencode/src/tool/external-directory.ts and tool/shell.ts. Antigravity’s current permissions and sandbox docs.</div>
 </section>
 
-<section class="slide" data-slide="19">
+
+<section class="slide" data-slide="25">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Gate</div>
@@ -654,7 +803,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">packages/opencode/src/permission/index.ts. The last matching rule wins. No match means ask. When several patterns are judged, a deny rejects the call, then an ask waits, then allow runs. Claude Code, Qwen Code, and Antigravity check deny, then ask, then allow, so a later allow does not undo a deny. This commit has no flag that skips the gate. Codex and Qwen Code have a yolo mode that approves. That mode does not, by itself, confine the process. Antigravity’s Turbo preset turns its terminal sandbox off.</div>
 </section>
 
-<section class="slide" data-slide="20">
+
+<section class="slide" data-slide="26">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Gate</div>
@@ -670,7 +820,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">Same gate, four rule sets, in packages/opencode/src/agent/agent.ts. The last matching rule wins. No match means ask. The default rules include a star allow, and Build adds question allow and plan_enter allow, so bash does not ask. A path outside the worktree still asks, and .env reads ask. Claude Code’s Manual mode asks before Bash except a built-in set of read-only commands. That is not this tree. Plan denies edit except plan files, and denies spawning the general subagent. General denies todowrite, and question stays denied from the defaults. Explore’s star rule is a deny, then bash is allowed. The explore prompt says not to run bash that modifies state. That line is an instruction, not the rule.</div>
 </section>
 
-<section class="slide" data-slide="21">
+
+<section class="slide" data-slide="27">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Gate</div>
@@ -697,7 +848,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">A prompt line does not block the call. The permission rules do. After an allow, this tree runs bash as an ordinary process on the host. Codex uses an OS sandbox by default. Claude Code’s Bash sandbox is off until enabled. Qwen Code’s sandbox is optional, and its yolo mode auto-approves without turning the sandbox on. The Antigravity App’s Request Review default runs the command in a terminal sandbox and asks again to leave it. Turbo turns that sandbox off. Remote Agents default to Turbo.</div>
 </section>
 
-<section class="slide" data-slide="22">
+
+<section class="slide" data-slide="28">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -708,18 +860,19 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Cut and record">
         <div class="agenda-k">This chapter</div>
-        <button data-jump="23"><i>01</i><span><b>Context bloat</b><em>an input-side problem</em></span><small>23</small></button>
-        <button data-jump="24"><i>02</i><span><b>Three cuts</b><em>tool, file, summary input</em></span><small>24</small></button>
-        <button data-jump="25"><i>03</i><span><b>Compaction</b><em>five sections, then prune</em></span><small>25</small></button>
-        <button data-jump="26"><i>04</i><span><b>Kept, and sent back</b><em>two views of one session</em></span><small>26</small></button>
-        <button data-jump="27"><i>05</i><span><b>What is stored</b><em>session, messages, parts, todo</em></span><small>27</small></button>
+        <button data-jump="29"><i>01</i><span><b>Context bloat</b><em>an input-side problem</em></span><small>29</small></button>
+        <button data-jump="30"><i>02</i><span><b>Three cuts</b><em>tool, file, summary input</em></span><small>30</small></button>
+        <button data-jump="31"><i>03</i><span><b>Compaction</b><em>five sections, then prune</em></span><small>31</small></button>
+        <button data-jump="32"><i>04</i><span><b>Kept, and sent back</b><em>two views of one session</em></span><small>32</small></button>
+        <button data-jump="33"><i>05</i><span><b>What is stored</b><em>session, messages, parts, todo</em></span><small>33</small></button>
       </nav>
     </div>
   </div>
   <div class="speaker">Without a cut, verbose tool results crowd the task out of the window. Without a record, the next turn cannot resume from disk. These are two different stores: what the model sees on the next call, and what the database keeps.</div>
 </section>
 
-<section class="slide" data-slide="23">
+
+<section class="slide" data-slide="29">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Cut</div>
@@ -745,7 +898,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">The model cannot see past the window. A file read from an earlier turn stays in the history when the same file is read again. This checkout does not drop that older read. The long-file picture on the first two cards is an illustration, not a measurement from this commit. Compaction is what shortens the history the model sees. packages/opencode/src/session/message-v2.ts filterCompacted.</div>
 </section>
 
-<section class="slide" data-slide="24">
+
+<section class="slide" data-slide="30">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Cut</div>
@@ -760,7 +914,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">These are three different cuts. Tool output defaults to 2,000 lines or 50 KiB, whichever comes first. tool_output in config can change those two caps. The full text is saved under tool-output and kept for 7 days. A file read uses a 2,000-line page, cuts a single line at 2,000 characters, and stops at 50 KiB, then returns the next offset. The summary serializer is a different operation: it keeps 2,000 characters from the start of a tool result and feeds that to the summarizer. It is not a clip of the prompt the model is answering. packages/opencode/src/tool/truncate.ts, tool/read.ts, and session/compaction.ts.</div>
 </section>
 
-<section class="slide" data-slide="25">
+
+<section class="slide" data-slide="31">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Cut</div>
@@ -776,7 +931,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">The summary template is in packages/core/src/session/compaction.ts, and this package calls buildPrompt from there. The sections are Objective, Important Details, Work State with Completed, Active, and Blocked, then Next Move, then Relevant Files. The template sets no file cap. Tool text fed to that summary is cut to 2,000 characters from the start. Instruction files are not a section. The next call reads them from disk. Claude Code’s docs say it reloads the project-root CLAUDE.md after compaction. Prune is a separate pass and runs only when compaction.prune is set.</div>
 </section>
 
-<section class="slide" data-slide="26">
+
+<section class="slide" data-slide="32">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Record</div>
@@ -803,7 +959,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">The durable record and the prompt are two views of one session. Disk keeps the turn. The model sees the checkpoint and the tail. This tree has no memory tool. The provider prompt for model ids containing gpt-4, o1, or o3 names a markdown file. The harness does not create or load it. packages/core/src/session/sql.ts and packages/opencode/src/session/system.ts</div>
 </section>
 
-<section class="slide" data-slide="27">
+
+<section class="slide" data-slide="33">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Record</div>
@@ -830,7 +987,8 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">The transcript uses the session, message, and part tables. The checklist is the todo table. todowrite deletes that session’s rows and inserts the new list. The prompt assembler does not read the table back, so the model sees the earlier tool result. This tree has no memory tool. The provider prompt for model ids containing gpt-4, o1, or o3 tells the model about a file named .github/instructions/memory.instruction.md. The harness does not create or load that file. The usual database file is opencode.db. Another channel uses a file named for that channel. The connection uses WAL. Clipped tool text is saved beside the database for 7 days. packages/core/src/session/sql.ts and packages/opencode/src/session/todo.ts</div>
 </section>
 
-<section class="slide" data-slide="28">
+
+<section class="slide" data-slide="34">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -841,14 +999,15 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Child">
         <div class="agenda-k">This step</div>
-        <button data-jump="29"><i>01</i><span><b>What crosses</b><em>the prompt, parent denies, then a task id</em></span><small>29</small></button>
+        <button data-jump="35"><i>01</i><span><b>What crosses</b><em>the prompt, parent denies, then a task id</em></span><small>35</small></button>
       </nav>
     </div>
   </div>
   <div class="speaker">The subagent tool id is task, in packages/opencode/src/tool/task.ts. A new child is a new session. Foreground is the default, and the parent waits. Background requires background true and OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS. A follow-up passes task_id and continues that same child session. The child starts from the prompt it is given. The parent transcript does not cross.</div>
 </section>
 
-<section class="slide" data-slide="29">
+
+<section class="slide" data-slide="35">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">07 · Child</div>
@@ -877,44 +1036,146 @@ html.notes-view #presenter { display:block; }
   <div class="speaker">Yes, this tree uses subagents. The tool id is task. A fresh call starts empty. task.txt says the prompt has to carry the task. Parent history does not cross. deriveSubagentSessionPermission copies the parent’s deny rules and external_directory rules. The child’s own agent still decides what it can do. Depth is counted by walking parentID, and the default is 1, so a child cannot launch a child unless subagent_depth is raised. The task catalog hides primary agents. The child session denies task and todowrite unless that subagent already has a rule for that permission. If the child names no model, the parent’s variant is passed. packages/opencode/src/tool/task.ts and src/agent/subagent-permissions.ts.</div>
 </section>
 
-<section class="slide" data-slide="30">
+
+<section class="slide" data-slide="36">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
       <div>
-        <div class="ch-num anim">08</div>
+        <div class="ch-num anim">03</div>
+        <h2 class="anim">Under the console</h2>
+        <p class="lead anim">The journey at the start is this call. OCC recorded the revision. The worker asked Kubernetes Compute. OpenShell created the sandbox.</p>
+      </div>
+      <nav class="agenda anim" aria-label="Under the console">
+        <div class="agenda-k">The call</div>
+        <button data-jump="37"><i>01</i><span><b>Three owners</b><em>control plane, gateway, sandbox</em></span><small>37</small></button>
+        <button data-jump="38"><i>02</i><span><b>The revision</b><em>written before anything starts</em></span><small>38</small></button>
+        <button data-jump="39"><i>03</i><span><b>The call</b><em>from the worker to CreateSandbox</em></span><small>39</small></button>
+        <button data-jump="40"><i>04</i><span><b>What stays apart</b><em>credential, workspace, identity</em></span><small>40</small></button>
+      </nav>
+    </div>
+  </div>
+  <div class="speaker">Part 1 was the console journey. This part names the same path in the controller. OpenClaw Control Plane stores the revision. Kubernetes Compute owns the Agent gateway. OpenShell owns the harness process and its storage. The Agent Sandbox controller, kubernetes-sigs/agent-sandbox v0.5.2, serves the Sandbox API in agent-sandbox-system and is ready before OpenShell. OCC calls the OpenShell gateway. It does not call that controller. docs/design.md, docs/reference/drivers/openshell-sandbox.md, and docs/guides/deploy/argocd.md.</div>
+</section>
+
+<section class="slide" data-slide="37">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">03 · Under the console</div>
+    <h2 class="anim">One Agent, three owners</h2>
+    <div class="cards c3 mid anim">
+      <article>
+        <div class="k">OpenClaw Control Plane</div>
+        <h3>The revision</h3>
+        <p>Admits the Agent, the harness, and the sandbox driver. Authorizes the change. The model turn runs later, in the data plane.</p>
+      </article>
+      <article>
+        <div class="k">Kubernetes Compute</div>
+        <h3>The gateway</h3>
+        <p>Starts the Agent gateway in the tenant namespace. Sessions and channels arrive there.</p>
+      </article>
+      <article>
+        <div class="k">OpenShell</div>
+        <h3>The sandbox</h3>
+        <p>Runs Codex, or dedicated OpenClaw, and keeps the workspace. The Agent Sandbox controller is already serving that cluster.</p>
+      </article>
+    </div>
+  </div>
+  <div class="speaker">docs/design.md: OCC owns desired state, authorization, and resource lifecycles. Installation-selected Drivers turn that state into infrastructure. The data plane runs the conversation. docs/reference/drivers/openshell-sandbox.md: OpenShell owns the harness and persistent storage. OCE owns the Agent gateway and revision activation. OpenShell’s controller creates the harness Pod. Install Agent Sandbox 0.5.2 first, in agent-sandbox-system, and wait for its API and conversion webhook. Then install OpenShell. A missing Sandbox API fails the OpenShell render. After an Agent creates a Sandbox, that object is readable through the Sandbox API. docs/guides/deploy/argocd.md and docs/guides/deploy/local-kubernetes-development.md. On a local cluster, oce-system holds OCC and the OpenShell gateway. Tenant oce-* namespaces hold the gateway Pod and the sandboxes.</div>
+</section>
+
+
+<section class="slide" data-slide="38">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">03 · Under the console</div>
+    <h2 class="anim">Admission writes the decision before anything starts</h2>
+    <div class="fill anim">
+      <div class="layer hot"><b>Harness</b><span>Codex, or OpenClaw. The approved set is those two.</span></div>
+      <div class="layer"><b>Mode</b><span>Dedicated. A selected sandbox requires this mode.</span></div>
+      <div class="layer"><b>Compute</b><span>Kubernetes. This driver will start the gateway.</span></div>
+      <div class="layer move"><b>Sandbox driver</b><span>The OpenShell driver id, stored on the revision.</span></div>
+    </div>
+  </div>
+  <div class="speaker">packages/occ/src/agent-deployment-admission.ts copies the approved harness, the Compute driver id, and sandboxDriverId onto the AgentRevision. requireSandboxExecutionMode in packages/occ/src/agent-harness-topology.ts rejects a selected Sandbox Driver when execution mode is embedded. The bundled resolver approves Codex only when the mode is dedicated, and approves OpenClaw for either mode, in apps/controller/src/composition/production-harness.ts. A standalone execution admission must include sandboxDriverId, checked in packages/occ/src/state/platform-state.ts. The sandbox driver receives that revision. It does not choose the harness.</div>
+</section>
+
+
+<section class="slide" data-slide="39">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">03 · Under the console</div>
+    <h2 class="anim">From the saved revision to a running harness</h2>
+    <div class="fill anim">
+      <div class="layer hot"><b>Worker</b><span>Claims the revision and calls Compute prepareRevision.</span></div>
+      <div class="layer"><b>Launch</b><span>Kubernetes Compute builds the harness command after the gateway exists.</span></div>
+      <div class="layer"><b>Check</b><span>OpenShell accepts dedicated Codex or dedicated OpenClaw.</span></div>
+      <div class="layer"><b>CreateSandbox</b><span>Stable name: oc- plus a hash of the Agent id.</span></div>
+      <div class="layer move"><b>Endpoint</b><span>Codex returns a WebSocket URL. OpenClaw enrolls outward.</span></div>
+    </div>
+  </div>
+  <div class="speaker">apps/controller/src/worker.ts prepareRevision calls compute.prepareRevision. apps/controller/src/drivers/compute/kubernetes/index.ts harnessLaunch builds the command. When the revision’s sandboxDriverId matches this driver, SandboxHarnessRuntime.prepare calls provisionHarness. apps/controller/src/drivers/sandbox/openshell/managed.ts reconcileHarness calls CreateSandbox on the OpenShell gateway client. The sandbox name is oc- plus the first 16 hex characters of the SHA-256 of the Agent id. harnessEndpoint returns a URL only when the harness id is codex. Activation waits until harnessStatus reports serving. Dedicated OpenClaw enrolls outward to the gateway, and that exposure is withdrawn after enrollment. docs/flows/openshell-sandbox-provisioning.md.</div>
+</section>
+
+
+<section class="slide" data-slide="40">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="eyebrow anim">03 · Under the console</div>
+    <h2 class="anim">The credential and the workspace stay with the harness</h2>
+    <div class="fill anim">
+      <div class="layer hot"><b>Model credential</b><span>Delivered to the harness workload.</span></div>
+      <div class="layer"><b>Workspace</b><span>OpenShell storage, mounted at /sandbox/oce/workspace.</span></div>
+      <div class="layer"><b>Gateway path</b><span>WebSocket for Codex. Outward enrollment for OpenClaw. Remote files either way.</span></div>
+      <div class="layer"><b>Identity</b><span>OpenShell rejects a projected Agent ServiceAccount.</span></div>
+      <div class="layer move"><b>Other harness ids</b><span>Refused before CreateSandbox.</span></div>
+    </div>
+  </div>
+  <div class="speaker">docs/design.md: direct authentication gives the model credential to the executing harness. Managed delivery gives the harness a placeholder. Those bindings leave the model credential off the gateway. The gateway uses scoped remote file operations rather than mounting the harness workspace. provisionSandboxHarness refuses protected execution, a projected workload identity, and any harness id other than openclaw or codex. observeHarness refuses a sandbox whose revision-id annotation does not match the revision being activated. The sandbox named in the earlier gate slides is the harness’s own process confinement, such as Seatbelt. This slide is the cluster placement.</div>
+</section>
+
+
+<section class="slide" data-slide="41">
+  <div class="glow a"></div>
+  <div class="inner">
+    <div class="chapter">
+      <div>
+        <div class="ch-num anim">04</div>
         <h2 class="anim">Takeaway</h2>
         <p class="lead anim">Seven questions, in order, for any coding agent you review or run. The answers below are this commit.</p>
       </div>
       <nav class="agenda anim" aria-label="Takeaway">
         <div class="agenda-k">Close</div>
-        <button data-jump="31"><i>01</i><span><b>Seven questions</b><em>and the answer in this commit</em></span><small>31</small></button>
-        <button data-jump="32"><i>02</i><span><b>The line to remember</b><em>the model proposes</em></span><small>32</small></button>
+        <button data-jump="42"><i>01</i><span><b>Seven questions</b><em>and the answer in this commit</em></span><small>42</small></button>
+        <button data-jump="43"><i>02</i><span><b>The line to remember</b><em>the model proposes</em></span><small>43</small></button>
+        <button data-jump="2"><i>03</i><span><b>Where the harness runs</b><em>console, gateway, sandbox</em></span><small>02</small></button>
       </nav>
     </div>
   </div>
   <div class="speaker">The seven questions travel. The answers on the next slide are this checkout, commit a092466961. Another harness, and an older reading of OpenCode, can answer differently. The order stays: brief, prompt, call, gate, cut, record, child.</div>
 </section>
 
-<section class="slide" data-slide="31">
+
+<section class="slide" data-slide="42">
   <div class="glow b"></div>
   <div class="inner">
-    <div class="eyebrow anim">08 · Takeaway</div>
+    <div class="eyebrow anim">04 · Takeaway</div>
     <h2 class="anim">Seven places to point when you review an agent</h2>
     <div class="ledger anim">
-      <button class="row" data-jump="10"><span class="num">01</span><strong>Brief</strong><span>Directory, platform, git yes or no. Not the branch, the files, or a README.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="14"><span class="num">02</span><strong>Prompt</strong><span>Agent or provider prompt first. Environment and instruction files next.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="17"><span class="num">03</span><strong>Call</strong><span>It resumes from the transcript on disk, then calls the model once per step.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="19"><span class="num">04</span><strong>Gate</strong><span>Last rule wins. An allow here runs on the host. Another allow can stay in a sandbox.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="24"><span class="num">05</span><strong>Cut</strong><span>2,000 lines or 50 KiB. The rest is saved. The newest exchange is kept.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="26"><span class="num">06</span><strong>Record</strong><span>The model sees a summary and the recent tail. The store keeps the full turn.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="29"><span class="num">07</span><strong>Child</strong><span>Fresh prompt. The parent waits. One level, unless depth is raised.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="16"><span class="num">01</span><strong>Brief</strong><span>Directory, platform, git yes or no. Not the branch, the files, or a README.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="20"><span class="num">02</span><strong>Prompt</strong><span>Agent or provider prompt first. Environment and instruction files next.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="23"><span class="num">03</span><strong>Call</strong><span>It resumes from the transcript on disk, then calls the model once per step.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="25"><span class="num">04</span><strong>Gate</strong><span>Last rule wins. An allow here runs on the host. Another allow can stay in a sandbox.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="30"><span class="num">05</span><strong>Cut</strong><span>2,000 lines or 50 KiB. The rest is saved. The newest exchange is kept.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="32"><span class="num">06</span><strong>Record</strong><span>The model sees a summary and the recent tail. The store keeps the full turn.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="35"><span class="num">07</span><strong>Child</strong><span>Fresh prompt. The parent waits. One level, unless depth is raised.</span><span class="go">Open →</span></button>
     </div>
   </div>
-  <div class="speaker">Each row is a question for any coding agent, and the answer in this checkout. Open jumps back to that picture. In this tree the brief has the directory and git yes or no, not the branch. The agent prompt comes first. The loop resumes from the database. The last matching rule wins, and an allow runs on the host. Tool output defaults to 2,000 lines or 50 KiB. The model sees a summary and the recent tail. A child starts from a fresh prompt, the parent waits, and depth defaults to 1.</div>
+  <div class="speaker">Each row is a question for any coding agent, and the answer in this checkout. Open jumps back to that picture. The sandbox in the gate row is process confinement inside this OpenCode tree. An allow here runs on the host. OpenClaw Enterprise places Codex or OpenClaw in the Agent Sandbox. That journey is at the start of the deck. In this tree the brief has the directory and git yes or no, not the branch. The agent prompt comes first. The loop resumes from the database. The last matching rule wins, and an allow runs on the host. Tool output defaults to 2,000 lines or 50 KiB. The model sees a summary and the recent tail. A child starts from a fresh prompt, the parent waits, and depth defaults to 1.</div>
 </section>
 
-<section class="slide" data-slide="32">
+
+<section class="slide" data-slide="43">
   <div class="glow a"></div><div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">What you can do after this</div>
@@ -924,11 +1185,14 @@ html.notes-view #presenter { display:block; }
       <div class="layer hot"><b>Permissions</b><span>allow the call. A sandbox may still confine the process.</span></div>
       <div class="layer"><b>The cut</b><span>shapes what comes back</span></div>
       <div class="layer move"><b>The record</b><span>shapes what the next turn resumes from</span></div>
+      <div class="layer"><b>The placement</b><span>The revision, the gateway, the sandbox, and the credential on the harness.</span></div>
     </div>
-    <p class="by anim">Raghuram Banda · December 2026</p>
+    <p class="by anim">Raghuram Banda</p>
   </div>
-  <div class="speaker">The outcome is a review you can repeat. Point at the brief, the prompt order, the gate, the cut, and the record on this checkout. Then ask the same questions of the next agent. A prompt line is not a permission. An allow in this tree runs on the host. Another harness can keep that allow inside a sandbox. A child does not inherit the transcript. This tree loads no personal memory file.</div>
+  <div class="speaker">The outcome is a review you can repeat. Point at the brief, the prompt order, the gate, the cut, and the record on this checkout. Then ask the same questions of the next agent. A prompt line is not a permission. An allow in this tree runs on the host. Another harness can keep that allow inside a sandbox. A child does not inherit the transcript. This tree loads no personal memory file. On the cluster, OCC admits Codex or OpenClaw, Kubernetes Compute runs the gateway, and OpenShell runs the harness in the Agent Sandbox.</div>
 </section>
+
+
 
 </main>
 <div class="notes" id="note"></div>
@@ -941,7 +1205,7 @@ html.notes-view #presenter { display:block; }
 <footer class="foot">
   <span class="hint"><kbd>←</kbd> <kbd>→</kbd> slides · <kbd>P</kbd> notes tab</span>
   <div class="dots" id="dots"></div>
-  <span class="hint" id="count">1 / 32</span>
+  <span class="hint" id="count">1 / 43</span>
 </footer>
 <script>
 var NOTES_KEY = "inside-a-coding-agent-notes";
