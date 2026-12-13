@@ -175,6 +175,17 @@ h2 { font-size:2.05rem; line-height:1.12; letter-spacing:-.02em; font-weight:700
 .cards.mid h3, .cards.mid p { max-width:24rem; }
 .cards .k { font:700 .72rem var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--red-l); }
 .cards h3 { font-size:1.22rem; margin:.25rem 0 .35rem; }
+.steer article { align-items:stretch; text-align:left; }
+.steer h3, .steer p { max-width:none; text-align:left; }
+.steer p { margin-top:.15rem; }
+.filewalk, .facts { list-style:none; flex:none; display:flex; flex-direction:column; gap:.4rem; margin:.7rem 0 .55rem; }
+.filewalk li, .facts li { display:flex; justify-content:space-between; align-items:center; gap:.55rem; min-height:2.6rem; padding:.4rem .65rem; border-radius:8px; background:#161616; border:1px solid #2c2c2c; }
+.filewalk b, .facts b { font-size:.98rem; }
+.filewalk span, .facts span { font-family:var(--mono); font-size:.74rem; letter-spacing:.02em; color:#c4c4c4; text-align:right; white-space:nowrap; }
+.slide.current .steer .filewalk li { animation:lightstep .65s var(--ease) both; animation-delay:calc((var(--n, 1) - 1) * .42s); }
+.slide.current .steer .filewalk li.kept { animation-name:staykey; animation-duration:1.15s; }
+.slide.current .steer .fallback { animation:lightallow .8s var(--ease) 1.55s both; }
+.slide.current .steer .travel { animation:lightstep .8s var(--ease) 2.15s both; }
 .cards p { font-family:var(--textf); font-size:.95rem; line-height:1.35; color:var(--soft); }
 .stats { flex:1; min-height:0; margin-top:.7rem; display:grid; grid-template-columns:repeat(3, 1fr); gap:.75rem; }
 .stat { border-radius:14px; border:1px solid #333; background:linear-gradient(180deg, rgba(238,0,0,.2), #161616 48%); padding:1.4rem 1.3rem; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
@@ -213,8 +224,44 @@ kbd { font:600 .64rem var(--mono); background:#222; border:1px solid #444; borde
 html.notes-view, html.notes-view body { height:auto; overflow:auto; }
 html.notes-view .deck, html.notes-view .foot, html.notes-view .notes { display:none; }
 html.notes-view #presenter { display:block; }
+@keyframes lightstep {
+  0% { box-shadow: inset 0 0 0 0 transparent; }
+  40% { box-shadow: inset 4px 0 0 var(--red), 0 0 0 1px rgba(238,0,0,.45); }
+  100% { box-shadow: inset 3px 0 0 rgba(238,0,0,.28); }
+}
+@keyframes lightallow {
+  0% { box-shadow: inset 0 0 0 0 transparent; }
+  40% { box-shadow: inset 4px 0 0 var(--amber), 0 0 0 1px rgba(244,180,0,.5); }
+  100% { box-shadow: inset 3px 0 0 rgba(244,180,0,.4); }
+}
+@keyframes staykey {
+  0%, 28% { box-shadow: inset 3px 0 0 rgba(238,0,0,.2); }
+  55% { box-shadow: inset 4px 0 0 var(--red), 0 0 22px rgba(238,0,0,.22); }
+  100% { box-shadow: inset 4px 0 0 var(--red), 0 0 12px rgba(238,0,0,.16); }
+}
+@keyframes modelpulse {
+  0%, 100% { box-shadow: 0 0 28px rgba(238,0,0,.28); }
+  50% { box-shadow: 0 0 48px rgba(238,0,0,.55); }
+}
+.slide.current .arrive-msg { animation: lightstep 1.5s var(--ease) .35s both; }
+.slide.current .stay-key { animation: staykey 2.4s var(--ease) 1s both; }
+.slide.current .steps .layer { animation: lightstep .85s var(--ease) both; animation-delay: calc((var(--n, 1) - 1) * .48s); }
+.slide.current .steps .layer.allow { animation-name: lightallow; animation-delay: calc(2.15s + (var(--n, 4) - 4) * .5s); }
+.slide.current .steps .layer.again { animation: lightstep .85s var(--ease) .48s both, lightstep .85s var(--ease) 2.6s both; }
+.slide.current .already .layer { animation: lightstep .7s var(--ease) .2s both; }
+.slide.current .stack .layer { animation: lightstep .7s var(--ease) both; animation-delay: calc((var(--n, 1) - 1) * .22s); }
+.slide.current .stack .layer.tail { animation-name: lightallow; animation-delay: 1.7s; }
+.slide.current .thin .layer { animation: lightallow .8s var(--ease) .9s both; }
+.slide.current .gate .layer { animation: lightstep .8s var(--ease) both; animation-delay: calc((var(--n, 1) - 1) * .4s); }
+.slide.current .gate .layer.allowpath { animation-name: lightallow; animation-delay: .95s; }
+.slide.current .gate .layer.stop { animation-name: staykey; animation-duration: 1.6s; animation-delay: .95s; }
+.slide.current .box-m { animation: modelpulse 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .slide.current .anim, .ring-spin, .core-halo, .orbiter, .pipe span::after, .rail i, .ticket i { animation:none; }
+  .slide.current .anim, .ring-spin, .core-halo, .orbiter, .pipe span::after, .rail i, .ticket i,
+  .slide.current .arrive-msg, .slide.current .stay-key, .slide.current .steps .layer,
+  .slide.current .already .layer, .slide.current .stack .layer, .slide.current .thin .layer,
+  .slide.current .gate .layer, .slide.current .box-m,
+  .slide.current .steer .filewalk li, .slide.current .steer .fallback, .slide.current .steer .travel { animation:none; }
   .traveler, .chip, .ball { transition:none; }
 }
 </style>
@@ -269,10 +316,10 @@ html.notes-view #presenter { display:block; }
       <div class="layer hot"><b>Namespace</b><span>Ready before Create. Agents in this installation run on Kubernetes.</span></div>
       <div class="layer"><b>Harness</b><span>Codex or OpenClaw. With OpenShell selected, the mode is dedicated.</span></div>
       <div class="layer"><b>Model credential</b><span>An API key, a PAT, or ChatGPT sign-in. You need operate on that Source.</span></div>
-      <div class="layer move"><b>Create Agent</b><span>Development mode stays off. Create provisions this Agent.</span></div>
+      <div class="layer move"><b>Create Agent</b><span>Development mode stays off with Credential Proxy. Direct delivery requires it.</span></div>
     </div>
   </div>
-  <div class="speaker">docs/reference/console/create-and-deploy.md. Sign in, select the Namespace, Agents, Create Agent. On Basics, start with the default-codex Preset or choose Provider and Harness. OpenAI defaults to Dedicated Codex. A selected Sandbox Driver requires dedicated execution, so embedded OpenClaw is not this path. Codex accepts an OpenAI API key, a service-account PAT, or experimental ChatGPT sign-in. Binding the Source requires exact operate. Development mode is for a test deployment that runs embedded, runs without a sandbox, or lets the harness read credentials. Leave it off here. Create Agent saves the configuration and deploys.</div>
+  <div class="speaker">docs/reference/console/create-and-deploy.md. Sign in, select the Namespace, Agents, Create Agent. On Basics, start with the default-codex Preset or choose Provider and Harness. OpenAI defaults to Dedicated Codex. A selected Sandbox Driver requires dedicated execution, so embedded OpenClaw is not this path. Codex accepts an OpenAI API key, a service-account PAT, or experimental ChatGPT sign-in. Binding the Source requires exact operate. Development mode is required when the harness can read a credential, including direct model delivery. Sandboxed OpenShell with Credential Proxy shows only a placeholder, so development mode stays off. Create Agent saves the configuration and deploys.</div>
 </section>
 
 
@@ -302,7 +349,7 @@ html.notes-view #presenter { display:block; }
         <h3>Agent gateway</h3>
         <div class="fill">
           <div class="layer"><b>Your tenant namespace</b><span>Kubernetes Compute starts this Pod.</span></div>
-          <div class="layer"><b>Sessions and channels</b><span>They arrive here.</span></div>
+          <div class="layer arrive-msg"><b>Sessions and channels</b><span>They arrive here.</span></div>
           <div class="layer move"><b>How it connects</b><span>Codex is reached by WebSocket. OpenClaw connects outward.</span></div>
         </div>
       </div>
@@ -311,12 +358,13 @@ html.notes-view #presenter { display:block; }
         <div class="fill">
           <div class="layer hot"><b>OpenShell</b><span>Creates the sandbox. The name is oc- plus a hash of the Agent id.</span></div>
           <div class="layer"><b>Agent Sandbox</b><span>The controller in agent-sandbox-system is already serving the Sandbox API.</span></div>
-          <div class="layer"><b>Workspace</b><span>/sandbox/oce/workspace. The model credential is on this workload.</span></div>
+          <div class="layer"><b>Workspace</b><span>/sandbox/oce/workspace. OpenShell storage for this harness.</span></div>
+          <div class="layer"><b>Model key</b><span>Credential Proxy: a placeholder. Direct delivery: the key is on the harness.</span></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="speaker">docs/reference/drivers/openshell-sandbox.md: OpenShell owns the harness and its storage. OCE owns the Agent gateway and revision activation. The local and production installers place the Agent Sandbox controller in agent-sandbox-system and require it ready before OpenShell. After the Agent creates a Sandbox, that object is readable through the Sandbox API. docs/guides/deploy/argocd.md. The sandbox name is oc- plus the first 16 hex characters of the SHA-256 of the Agent id, in apps/controller/src/drivers/sandbox/openshell/managed.ts. The workspace mount is /sandbox/oce/workspace. The model credential is delivered to the harness, not to the gateway.</div>
+  <div class="speaker">docs/reference/drivers/openshell-sandbox.md: OpenShell owns the harness and its storage. OCE owns the Agent gateway and revision activation. The local and production installers place the Agent Sandbox controller in agent-sandbox-system and require it ready before OpenShell. After the Agent creates a Sandbox, that object is readable through the Sandbox API. docs/guides/deploy/argocd.md. The sandbox name is oc- plus the first 16 hex characters of the SHA-256 of the Agent id, in apps/controller/src/drivers/sandbox/openshell/managed.ts. The workspace mount is /sandbox/oce/workspace. docs/reference/agents/deployment.md: sandboxed OpenShell with Credential Proxy shows the harness a placeholder, so development mode stays off. OpenShell substitutes the key on an approved request. The Source stays in OpenShell custody, or in OCC custody with OpenShell attaching the Provider. Direct delivery places the key on the harness and requires development mode. docs/reference/credential-sources/openshell.md.</div>
 </section>
 
 
@@ -329,10 +377,10 @@ html.notes-view #presenter { display:block; }
       <div class="layer hot"><b>Open chat</b><span>Shown when you have operate on this Agent, and browser access is available.</span></div>
       <div class="layer"><b>Gateway</b><span>Holds the session. Codex is called over the WebSocket. OpenClaw connects outward.</span></div>
       <div class="layer"><b>Harness</b><span>Runs the turn in the sandbox. Tool work uses the sandbox workspace.</span></div>
-      <div class="layer move"><b>The model</b><span>The harness calls it with the credential it holds.</span></div>
+      <div class="layer move"><b>The model</b><span>Credential Proxy sends a placeholder, and OpenShell adds the key on an approved request. Direct delivery sends the key.</span></div>
     </div>
   </div>
-  <div class="speaker">docs/reference/console.md: the Agent header shows Open chat for operate, and Open Agent UI for administer. docs/design.md: the gateway receives messages. The harness executes the model turn and tools. For dedicated Codex, harnessEndpoint returns the WebSocket URL and the workspace root. The gateway uses remote file operations rather than mounting that workspace. Direct authentication gives the model credential to the harness. Managed delivery gives the harness a placeholder. Either way the gateway does not receive the model key. Activation has already required Codex to report serving. The next part opens the seven control points in a different tree. There, the model proposes and the harness decides. Codex here is already inside the sandbox OpenShell started.</div>
+  <div class="speaker">docs/reference/console.md: the Agent header shows Open chat for operate, and Open Agent UI for administer. docs/design.md: the gateway receives messages. The harness executes the model turn and tools. For dedicated Codex, harnessEndpoint returns the WebSocket URL and the workspace root. The gateway uses remote file operations rather than mounting that workspace. docs/reference/agents/deployment.md: with Credential Proxy the harness sends a placeholder, and OpenShell adds the key on an approved request. docs/design.md: managed delivery keeps the credential in trusted custody. Direct delivery places the key on the harness and requires development mode. The model binding does not give that key to the gateway. A separate static Source can be bound to the gateway for startup or a channel proxy. Activation has already required Codex to report serving. The next part opens the seven control points in a different tree. There, the model proposes and the harness decides. Codex here is already inside the sandbox OpenShell started.</div>
 </section>
 
 
@@ -466,13 +514,12 @@ html.notes-view #presenter { display:block; }
   <div class="inner">
     <div class="eyebrow anim">01 · Why the harness exists</div>
     <h2 class="anim">A tool call is a proposal. The harness decides.</h2>
-    <div class="flowline" aria-hidden="true"><i></i></div>
-    <div class="fill anim">
-      <div class="layer"><b>Model emits JSON</b><span>A tool name and its arguments. Nothing has run yet.</span></div>
-      <div class="layer shared"><b>Harness validates</b><span>The name is a known tool. The arguments match its schema.</span></div>
-      <div class="layer shared"><b>Harness gates</b><span>Permission rules. No matching rule means ask.</span></div>
-      <div class="layer shared"><b>Harness executes</b><span>Only after the gate. A shell is one named tool.</span></div>
-      <div class="layer hot"><b>Harness clips and returns</b><span>The model sees a cut. The full text stays on disk.</span></div>
+    <div class="fill anim steps">
+      <div class="layer" style="--n:1"><b>Model emits JSON</b><span>A tool name and its arguments. Nothing has run yet.</span></div>
+      <div class="layer shared" style="--n:2"><b>Harness validates</b><span>The name is a known tool. The arguments match its schema.</span></div>
+      <div class="layer shared" style="--n:3"><b>Harness gates</b><span>Permission rules. No matching rule means ask.</span></div>
+      <div class="layer shared allow" style="--n:4"><b>Harness executes</b><span>Only after the gate. A shell is one named tool.</span></div>
+      <div class="layer hot allow" style="--n:5"><b>Harness clips and returns</b><span>The model sees a cut. The full text stays on disk.</span></div>
     </div>
   </div>
   <div class="speaker">A tool call is a name and arguments. Nothing has run yet. This tree then checks that the name is a known tool, that the arguments match the schema, and that a permission rule allows it. No matching rule means ask. Only then does it run the tool and clip the output. The full tool text is saved beside the database for 7 days. packages/opencode/src/session/processor.ts and tool/truncate.ts.</div>
@@ -599,7 +646,7 @@ html.notes-view #presenter { display:block; }
     <div class="split anim">
       <div class="panel hot">
         <h3>Written before the first call</h3>
-        <div class="fill">
+        <div class="fill already">
           <div class="layer hot"><b>Directory</b><span>Working directory and workspace root.</span></div>
           <div class="layer hot"><b>Git repo</b><span>Yes or no. Not the branch or the status.</span></div>
           <div class="layer hot"><b>Platform and date</b><span>The model id is written in that same text. This tree adds no temp directory.</span></div>
@@ -608,7 +655,7 @@ html.notes-view #presenter { display:block; }
       </div>
       <div class="panel dim">
         <h3>Only if a tool is asked</h3>
-        <div class="fill">
+        <div class="fill closed">
           <div class="layer"><b>Branch, status, commits</b><span>Not pasted in. The model has to run git status.</span></div>
           <div class="layer"><b>File contents</b><span>A read, one page at a time.</span></div>
           <div class="layer"><b>Search</b><span>Grep or glob.</span></div>
@@ -627,25 +674,40 @@ html.notes-view #presenter { display:block; }
   <div class="inner">
     <div class="eyebrow anim">03 · Brief</div>
     <h2 class="anim">How the repo steers the agent</h2>
-    <div class="cards c3 mid anim">
+    <div class="cards c3 steer anim">
       <article>
-        <div class="k">This tree</div>
+        <div class="k">This tree · the walk</div>
         <h3>AGENTS.md</h3>
-        <p>Every copy, from the working directory up to the worktree. If any AGENTS.md exists on that path, CLAUDE.md is not loaded.</p>
+        <ol class="filewalk">
+          <li class="kept" style="--n:1"><b>Working directory</b><span>Kept</span></li>
+          <li style="--n:2"><b>A directory between</b><span>Visited</span></li>
+          <li class="kept" style="--n:3"><b>Worktree</b><span>Kept</span></li>
+        </ol>
+        <p>Every copy of that name is kept. The filename search then stops, so CLAUDE.md is not loaded.</p>
       </article>
-      <article>
+      <article class="fallback">
         <div class="k">Only if that name is missing</div>
         <h3>CLAUDE.md</h3>
-        <p>Every copy on the same path, and only when no AGENTS.md was found. CONTEXT.md is the deprecated third name. The global file is AGENTS.md, otherwise ~/.claude/CLAUDE.md.</p>
+        <ul class="facts">
+          <li><b>Same path</b><span>Every copy</span></li>
+          <li><b>Third name</b><span>CONTEXT.md, deprecated</span></li>
+          <li><b>Global file</b><span>AGENTS.md, else CLAUDE.md</span></li>
+        </ul>
+        <p>CLAUDE.md is read only when the walk found no AGENTS.md. The global file is the config AGENTS.md, otherwise ~/.claude/CLAUDE.md.</p>
       </article>
-      <article>
+      <article class="travel">
         <div class="k">The question that travels</div>
         <h3>Which file reloads</h3>
-        <p>Codex uses AGENTS.md. Claude Code uses CLAUDE.md and reloads the project root after compaction. Qwen Code uses QWEN.md. These files steer. They are not rules.</p>
+        <ul class="facts">
+          <li><b>Codex</b><span>AGENTS.md</span></li>
+          <li><b>Claude Code</b><span>CLAUDE.md, after compaction</span></li>
+          <li><b>Qwen Code</b><span>QWEN.md</span></li>
+        </ul>
+        <p>These files steer the model. They are not permission rules.</p>
       </article>
     </div>
   </div>
-  <div class="speaker">packages/opencode/src/session/instruction.ts. findUp walks from the working directory to the worktree and keeps every copy of one filename. The filename loop then stops. One AGENTS.md anywhere on that path means CLAUDE.md is not loaded. CONTEXT.md is the deprecated third name, used only when both of the others are missing. The global file is the first that exists: the config AGENTS.md, otherwise ~/.claude/CLAUDE.md, unless the Claude prompt is disabled. The files are read again on the next call. They steer the model. They are not permission rules. Codex, Claude Code, and Qwen Code use their own filenames. Claude Code’s docs say the project-root CLAUDE.md is reloaded after compaction.</div>
+  <div class="speaker">packages/opencode/src/session/instruction.ts. findUp walks from the working directory to the worktree and keeps every copy of one filename. The filename loop then stops. The three rows are the shape of that walk, not a count of files in a repo. A directory with no AGENTS.md is still visited. One AGENTS.md anywhere on that path means CLAUDE.md is not loaded. CONTEXT.md is the deprecated third name, used only when both of the others are missing. The global file is the first that exists: the config AGENTS.md, otherwise ~/.claude/CLAUDE.md, unless the Claude prompt is disabled. The files are read again on the next call. They steer the model. They are not permission rules. Codex, Claude Code, and Qwen Code use their own filenames. Claude Code’s docs say the project-root CLAUDE.md is reloaded after compaction.</div>
 </section>
 
 
@@ -691,13 +753,13 @@ html.notes-view #presenter { display:block; }
   <div class="inner">
     <div class="eyebrow anim">04 · Prompt</div>
     <h2 class="anim">Six parts, in this order</h2>
-    <div class="fill anim">
-      <div class="layer hot"><b>Agent or provider prompt</b><em>First</em></div>
-      <div class="layer shared"><b>Environment</b><em>Directory, git, platform, date</em></div>
-      <div class="layer shared"><b>Instruction files</b><em>AGENTS.md, or the stand-in</em></div>
-      <div class="layer"><b>MCP</b><em>After the files</em></div>
-      <div class="layer"><b>Skills</b><em>After MCP</em></div>
-      <div class="layer move"><b>Session messages</b><em>Last</em></div>
+    <div class="fill anim stack">
+      <div class="layer hot" style="--n:1"><b>Agent or provider prompt</b><em>First</em></div>
+      <div class="layer shared" style="--n:2"><b>Environment</b><em>Directory, git, platform, date</em></div>
+      <div class="layer shared" style="--n:3"><b>Instruction files</b><em>AGENTS.md, or the stand-in</em></div>
+      <div class="layer" style="--n:4"><b>MCP</b><em>After the files</em></div>
+      <div class="layer" style="--n:5"><b>Skills</b><em>After MCP</em></div>
+      <div class="layer move tail" style="--n:6"><b>Session messages</b><em>Last</em></div>
     </div>
   </div>
   <div class="speaker">Six parts, in this order: agent or provider prompt, environment, instruction files, MCP, skills, then session messages. The messages are the moving tail: the request and the transcript already on disk. Switching agents changes the first part. packages/opencode/src/session/llm/request.ts.</div>
@@ -747,11 +809,11 @@ html.notes-view #presenter { display:block; }
   <div class="inner">
     <div class="eyebrow anim">05 · Call</div>
     <h2 class="anim">One step of the loop: resume, call, run, continue</h2>
-    <div class="fill anim">
-      <div class="layer shared"><b>Resume</b><span>The loop reads the transcript already on disk. A new turn does not start from an empty prompt.</span></div>
-      <div class="layer hot"><b>Call</b><span>One model call for this step. The model proposes. It does not remember the last turn by itself.</span></div>
-      <div class="layer"><b>Run</b><span>Each tool call is validated, gated, executed, and clipped before it returns.</span></div>
-      <div class="layer move"><b>Continue</b><span>While the reply still has tool calls, the same loop calls the model again.</span></div>
+    <div class="fill anim steps">
+      <div class="layer shared" style="--n:1"><b>Resume</b><span>The loop reads the transcript already on disk. A new turn does not start from an empty prompt.</span></div>
+      <div class="layer hot again" style="--n:2"><b>Call</b><span>One model call for this step. The model proposes. It does not remember the last turn by itself.</span></div>
+      <div class="layer" style="--n:3"><b>Run</b><span>Each tool call is validated, gated, executed, and clipped before it returns.</span></div>
+      <div class="layer move" style="--n:4"><b>Continue</b><span>While the reply still has tool calls, the same loop calls the model again.</span></div>
     </div>
   </div>
   <div class="speaker">The loop is SessionPrompt.run in packages/opencode/src/session/prompt.ts. Each pass reads the stored messages through filterCompacted, which after compaction keeps the summary and the retained tail. It makes one model call. SessionProcessor runs each tool call. If the assistant reply still contains tool calls, the loop calls the model again. It also stops at the agent’s step limit, when one is set. The source does not name this observe, choose, and act. There is no SessionRunner.drain in this checkout.</div>
@@ -837,10 +899,10 @@ html.notes-view #presenter { display:block; }
       </div>
       <div class="panel hot">
         <h3>Permission rules — enforce</h3>
-        <div class="fill">
-          <div class="layer hot"><b>The gate</b><span>Name, schema, permission, path.</span></div>
-          <div class="layer hot"><b>Allowed — this tree runs it</b><span>A matching allow, and a path the rule accepts. This tree does not confine the process.</span></div>
-          <div class="layer hot"><b>Denied — it stops</b><span>Regardless of what the model requested.</span></div>
+        <div class="fill gate">
+          <div class="layer hot" style="--n:1"><b>The gate</b><span>Name, schema, permission, path.</span></div>
+          <div class="layer hot allowpath"><b>Allowed — this tree runs it</b><span>A matching allow, and a path the rule accepts. This tree does not confine the process.</span></div>
+          <div class="layer hot stop"><b>Denied — it stops</b><span>Regardless of what the model requested.</span></div>
         </div>
       </div>
     </div>
@@ -948,7 +1010,7 @@ html.notes-view #presenter { display:block; }
       </div>
       <div class="panel dim">
         <h3>Sent back to the model</h3>
-        <div class="fill">
+        <div class="fill thin">
           <div class="layer"><b>Summary and recent tail</b><span>The compressed view, plus recent messages verbatim.</span></div>
           <div class="layer"><b>Relevant files</b><span>The summary lists the paths it kept. This template sets no file cap.</span></div>
           <div class="layer move"><b>Instructions, fresh</b><span>AGENTS.md and the environment are re-sent. They are not served from the summary.</span></div>
@@ -1025,7 +1087,7 @@ html.notes-view #presenter { display:block; }
       <div class="panel hot">
         <h3>What the child starts with</h3>
         <div class="fill">
-          <div class="layer hot"><b>The prompt</b><span>Fresh context. A follow-up passes task_id and keeps that session.</span></div>
+          <div class="layer hot arrive-msg"><b>The prompt</b><span>Fresh context. A follow-up passes task_id and keeps that session.</span></div>
           <div class="layer"><b>One level, by default</b><span>Depth is 1. A child cannot launch a child unless subagent_depth is raised.</span></div>
           <div class="layer"><b>The catalog hides primaries</b><span>Build and Plan are not offered. The task tool is denied on the child session.</span></div>
           <div class="layer move"><b>Foreground waits</b><span>Background is experimental, and then the parent is told not to poll.</span></div>
@@ -1051,7 +1113,7 @@ html.notes-view #presenter { display:block; }
         <button data-jump="37"><i>01</i><span><b>Three owners</b><em>control plane, gateway, sandbox</em></span><small>37</small></button>
         <button data-jump="38"><i>02</i><span><b>The revision</b><em>written before anything starts</em></span><small>38</small></button>
         <button data-jump="39"><i>03</i><span><b>The call</b><em>from the worker to CreateSandbox</em></span><small>39</small></button>
-        <button data-jump="40"><i>04</i><span><b>What stays apart</b><em>credential, workspace, identity</em></span><small>40</small></button>
+        <button data-jump="40"><i>04</i><span><b>What stays apart</b><em>key in custody, workspace, identity</em></span><small>40</small></button>
       </nav>
     </div>
   </div>
@@ -1106,12 +1168,12 @@ html.notes-view #presenter { display:block; }
   <div class="inner">
     <div class="eyebrow anim">03 · Under the console</div>
     <h2 class="anim">From the saved revision to a running harness</h2>
-    <div class="fill anim">
-      <div class="layer hot"><b>Worker</b><span>Claims the revision and calls Compute prepareRevision.</span></div>
-      <div class="layer"><b>Launch</b><span>Kubernetes Compute builds the harness command after the gateway exists.</span></div>
-      <div class="layer"><b>Check</b><span>OpenShell accepts dedicated Codex or dedicated OpenClaw.</span></div>
-      <div class="layer"><b>CreateSandbox</b><span>Stable name: oc- plus a hash of the Agent id.</span></div>
-      <div class="layer move"><b>Endpoint</b><span>Codex returns a WebSocket URL. OpenClaw enrolls outward.</span></div>
+    <div class="fill anim steps">
+      <div class="layer hot" style="--n:1"><b>Worker</b><span>Claims the revision and calls Compute prepareRevision.</span></div>
+      <div class="layer" style="--n:2"><b>Launch</b><span>Kubernetes Compute builds the harness command after the gateway exists.</span></div>
+      <div class="layer" style="--n:3"><b>Check</b><span>OpenShell accepts dedicated Codex or dedicated OpenClaw.</span></div>
+      <div class="layer" style="--n:4"><b>CreateSandbox</b><span>Stable name: oc- plus a hash of the Agent id.</span></div>
+      <div class="layer move" style="--n:5"><b>Endpoint</b><span>Codex returns a WebSocket URL. OpenClaw enrolls outward.</span></div>
     </div>
   </div>
   <div class="speaker">apps/controller/src/worker.ts prepareRevision calls compute.prepareRevision. apps/controller/src/drivers/compute/kubernetes/index.ts harnessLaunch builds the command. When the revision’s sandboxDriverId matches this driver, SandboxHarnessRuntime.prepare calls provisionHarness. apps/controller/src/drivers/sandbox/openshell/managed.ts reconcileHarness calls CreateSandbox on the OpenShell gateway client. The sandbox name is oc- plus the first 16 hex characters of the SHA-256 of the Agent id. harnessEndpoint returns a URL only when the harness id is codex. Activation waits until harnessStatus reports serving. Dedicated OpenClaw enrolls outward to the gateway, and that exposure is withdrawn after enrollment. docs/flows/openshell-sandbox-provisioning.md.</div>
@@ -1122,16 +1184,16 @@ html.notes-view #presenter { display:block; }
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">03 · Under the console</div>
-    <h2 class="anim">The credential and the workspace stay with the harness</h2>
+    <h2 class="anim">Where the key goes depends on delivery. The workspace stays in the sandbox.</h2>
     <div class="fill anim">
-      <div class="layer hot"><b>Model credential</b><span>Delivered to the harness workload.</span></div>
+      <div class="layer hot stay-key"><b>Model key</b><span>Credential Proxy: a placeholder. Direct delivery: the key is on the harness.</span></div>
       <div class="layer"><b>Workspace</b><span>OpenShell storage, mounted at /sandbox/oce/workspace.</span></div>
       <div class="layer"><b>Gateway path</b><span>WebSocket for Codex. Outward enrollment for OpenClaw. Remote files either way.</span></div>
       <div class="layer"><b>Identity</b><span>OpenShell rejects a projected Agent ServiceAccount.</span></div>
       <div class="layer move"><b>Other harness ids</b><span>Refused before CreateSandbox.</span></div>
     </div>
   </div>
-  <div class="speaker">docs/design.md: direct authentication gives the model credential to the executing harness. Managed delivery gives the harness a placeholder. Those bindings leave the model credential off the gateway. The gateway uses scoped remote file operations rather than mounting the harness workspace. provisionSandboxHarness refuses protected execution, a projected workload identity, and any harness id other than openclaw or codex. observeHarness refuses a sandbox whose revision-id annotation does not match the revision being activated. The sandbox named in the earlier gate slides is the harness’s own process confinement, such as Seatbelt. This slide is the cluster placement.</div>
+  <div class="speaker">docs/reference/agents/deployment.md: sandboxed OpenShell with Credential Proxy gives the harness a placeholder, so development mode stays off. docs/reference/credential-sources/openshell.md: OpenShell TokenService keeps the Source in a Workspace Provider, and the proxy attaches that Provider. OCC custody resolves the Source and OpenShell attaches the shared Provider. Either way the harness sees a placeholder, and OpenShell substitutes the key on an approved request. Direct delivery places the key on the harness and requires development mode. The gateway uses scoped remote file operations rather than mounting the harness workspace. A separate static Source can be bound to the gateway for startup or a channel proxy. provisionSandboxHarness refuses protected execution, a projected workload identity, and any harness id other than openclaw or codex. observeHarness refuses a sandbox whose revision-id annotation does not match the revision being activated. The sandbox named in the earlier gate slides is the harness’s own process confinement, such as Seatbelt. This slide is the cluster placement.</div>
 </section>
 
 
@@ -1185,11 +1247,11 @@ html.notes-view #presenter { display:block; }
       <div class="layer hot"><b>Permissions</b><span>allow the call. A sandbox may still confine the process.</span></div>
       <div class="layer"><b>The cut</b><span>shapes what comes back</span></div>
       <div class="layer move"><b>The record</b><span>shapes what the next turn resumes from</span></div>
-      <div class="layer"><b>The placement</b><span>The revision, the gateway, the sandbox, and the credential on the harness.</span></div>
+      <div class="layer"><b>The placement</b><span>The revision, the gateway, and the sandbox. A placeholder only with Credential Proxy.</span></div>
     </div>
     <p class="by anim">Raghuram Banda</p>
   </div>
-  <div class="speaker">The outcome is a review you can repeat. Point at the brief, the prompt order, the gate, the cut, and the record on this checkout. Then ask the same questions of the next agent. A prompt line is not a permission. An allow in this tree runs on the host. Another harness can keep that allow inside a sandbox. A child does not inherit the transcript. This tree loads no personal memory file. On the cluster, OCC admits Codex or OpenClaw, Kubernetes Compute runs the gateway, and OpenShell runs the harness in the Agent Sandbox. The next slide is the order of those decisions.</div>
+  <div class="speaker">The outcome is a review you can repeat. Point at the brief, the prompt order, the gate, the cut, and the record on this checkout. Then ask the same questions of the next agent. A prompt line is not a permission. An allow in this tree runs on the host. Another harness can keep that allow inside a sandbox. A child does not inherit the transcript. This tree loads no personal memory file. On the cluster, OCC admits Codex or OpenClaw, Kubernetes Compute runs the gateway, and OpenShell runs the harness in the Agent Sandbox. With Credential Proxy the harness holds a placeholder, and OpenShell substitutes the key on an approved request. Direct delivery places the key on the harness. The next slide is the order of those decisions.</div>
 </section>
 
 <section class="slide" data-slide="44">
@@ -1197,14 +1259,14 @@ html.notes-view #presenter { display:block; }
   <div class="inner">
     <div class="eyebrow anim">04 · Takeaway</div>
     <h2 class="anim">Four decisions, in this order</h2>
-    <div class="fill anim">
-      <div class="layer"><b>Admission</b><span>The revision names the harness, dedicated mode, and the OpenShell driver before anything starts.</span></div>
-      <div class="layer"><b>Placement</b><span>The gateway stays in Kubernetes. The harness and the model credential run in the sandbox.</span></div>
-      <div class="layer"><b>The turn</b><span>The model proposes a tool. The harness gate allows, asks, or denies.</span></div>
-      <div class="layer hot"><b>After the allow</b><span>This OpenCode allow runs on the host. OpenShell Codex uses danger-full-access inside the Agent Sandbox.</span></div>
+    <div class="fill anim steps">
+      <div class="layer" style="--n:1"><b>Admission</b><span>The revision names the harness, dedicated mode, and the OpenShell driver before anything starts.</span></div>
+      <div class="layer" style="--n:2"><b>Placement</b><span>The gateway stays in Kubernetes. The harness runs in the sandbox. A placeholder only with Credential Proxy.</span></div>
+      <div class="layer" style="--n:3"><b>The turn</b><span>The model proposes a tool. The harness gate allows, asks, or denies.</span></div>
+      <div class="layer hot" style="--n:4"><b>After the allow</b><span>This OpenCode allow runs on the host. OpenShell Codex uses danger-full-access inside the Agent Sandbox.</span></div>
     </div>
   </div>
-  <div class="speaker">Read the four rows in order. Admission copies the approved harness, dedicated mode, and sandboxDriverId onto the AgentRevision before the worker starts the gateway. A selected Sandbox Driver requires dedicated execution. packages/occ/src/agent-deployment-admission.ts and requireSandboxExecutionMode in packages/occ/src/agent-harness-topology.ts. Placement is the split already on the cluster slides: Kubernetes Compute starts the gateway in the tenant namespace, OpenShell creates the sandbox, and the model credential is delivered to the harness workload. The turn is this OpenCode checkout. The model names a tool. No matching rule means ask. The last matching rule wins, and an allow runs on the host. On the OpenShell path, the configureAgent hook sets appServer.sandbox to danger-full-access. OpenShell blocks the nested bubblewrap namespaces a restricted Codex profile needs, so the confinement left to review is the Agent Sandbox. docs/reference/drivers/openshell-sandbox.md.</div>
+  <div class="speaker">Read the four rows in order. Admission copies the approved harness, dedicated mode, and sandboxDriverId onto the AgentRevision before the worker starts the gateway. A selected Sandbox Driver requires dedicated execution. packages/occ/src/agent-deployment-admission.ts and requireSandboxExecutionMode in packages/occ/src/agent-harness-topology.ts. Placement is the split already on the cluster slides: Kubernetes Compute starts the gateway in the tenant namespace, OpenShell creates the sandbox. With Credential Proxy the harness holds a placeholder and OpenShell substitutes the key on an approved request. Direct delivery places the key on the harness and requires development mode. The turn is this OpenCode checkout. The model names a tool. No matching rule means ask. The last matching rule wins, and an allow runs on the host. On the OpenShell path, the configureAgent hook sets appServer.sandbox to danger-full-access. OpenShell blocks the nested bubblewrap namespaces a restricted Codex profile needs, so the confinement left to review is the Agent Sandbox. docs/reference/drivers/openshell-sandbox.md.</div>
 </section>
 
 
