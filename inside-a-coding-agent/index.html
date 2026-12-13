@@ -1142,17 +1142,17 @@ html.notes-view #presenter { display:block; }
       <div>
         <div class="ch-num anim">04</div>
         <h2 class="anim">Takeaway</h2>
-        <p class="lead anim">Seven questions, in order, for any coding agent you review or run. The answers below are this commit.</p>
+        <p class="lead anim">Seven questions for the turn. Then four decisions that place an allow.</p>
       </div>
       <nav class="agenda anim" aria-label="Takeaway">
         <div class="agenda-k">Close</div>
         <button data-jump="42"><i>01</i><span><b>Seven questions</b><em>and the answer in this commit</em></span><small>42</small></button>
         <button data-jump="43"><i>02</i><span><b>The line to remember</b><em>the model proposes</em></span><small>43</small></button>
-        <button data-jump="2"><i>03</i><span><b>Where the harness runs</b><em>console, gateway, sandbox</em></span><small>02</small></button>
+        <button data-jump="44"><i>03</i><span><b>Four decisions</b><em>admission, then the allow</em></span><small>44</small></button>
       </nav>
     </div>
   </div>
-  <div class="speaker">The seven questions travel. The answers on the next slide are this checkout, commit a092466961. Another harness, and an older reading of OpenCode, can answer differently. The order stays: brief, prompt, call, gate, cut, record, child.</div>
+  <div class="speaker">The seven questions travel. The answers on the next slide are this checkout, commit a092466961. The last slide joins those answers to the cluster: admission, placement, the turn, then where an allow runs. Another harness, and an older reading of OpenCode, can answer differently. The order stays: brief, prompt, call, gate, cut, record, child.</div>
 </section>
 
 
@@ -1189,7 +1189,22 @@ html.notes-view #presenter { display:block; }
     </div>
     <p class="by anim">Raghuram Banda</p>
   </div>
-  <div class="speaker">The outcome is a review you can repeat. Point at the brief, the prompt order, the gate, the cut, and the record on this checkout. Then ask the same questions of the next agent. A prompt line is not a permission. An allow in this tree runs on the host. Another harness can keep that allow inside a sandbox. A child does not inherit the transcript. This tree loads no personal memory file. On the cluster, OCC admits Codex or OpenClaw, Kubernetes Compute runs the gateway, and OpenShell runs the harness in the Agent Sandbox.</div>
+  <div class="speaker">The outcome is a review you can repeat. Point at the brief, the prompt order, the gate, the cut, and the record on this checkout. Then ask the same questions of the next agent. A prompt line is not a permission. An allow in this tree runs on the host. Another harness can keep that allow inside a sandbox. A child does not inherit the transcript. This tree loads no personal memory file. On the cluster, OCC admits Codex or OpenClaw, Kubernetes Compute runs the gateway, and OpenShell runs the harness in the Agent Sandbox. The next slide is the order of those decisions.</div>
+</section>
+
+<section class="slide" data-slide="44">
+  <div class="glow b"></div>
+  <div class="inner">
+    <div class="eyebrow anim">04 · Takeaway</div>
+    <h2 class="anim">Four decisions, in this order</h2>
+    <div class="fill anim">
+      <div class="layer"><b>Admission</b><span>The revision names the harness, dedicated mode, and the OpenShell driver before anything starts.</span></div>
+      <div class="layer"><b>Placement</b><span>The gateway stays in Kubernetes. The harness and the model credential run in the sandbox.</span></div>
+      <div class="layer"><b>The turn</b><span>The model proposes a tool. The harness gate allows, asks, or denies.</span></div>
+      <div class="layer hot"><b>After the allow</b><span>This OpenCode allow runs on the host. OpenShell Codex uses danger-full-access inside the Agent Sandbox.</span></div>
+    </div>
+  </div>
+  <div class="speaker">Read the four rows in order. Admission copies the approved harness, dedicated mode, and sandboxDriverId onto the AgentRevision before the worker starts the gateway. A selected Sandbox Driver requires dedicated execution. packages/occ/src/agent-deployment-admission.ts and requireSandboxExecutionMode in packages/occ/src/agent-harness-topology.ts. Placement is the split already on the cluster slides: Kubernetes Compute starts the gateway in the tenant namespace, OpenShell creates the sandbox, and the model credential is delivered to the harness workload. The turn is this OpenCode checkout. The model names a tool. No matching rule means ask. The last matching rule wins, and an allow runs on the host. On the OpenShell path, the configureAgent hook sets appServer.sandbox to danger-full-access. OpenShell blocks the nested bubblewrap namespaces a restricted Codex profile needs, so the confinement left to review is the Agent Sandbox. docs/reference/drivers/openshell-sandbox.md.</div>
 </section>
 
 
@@ -1205,7 +1220,7 @@ html.notes-view #presenter { display:block; }
 <footer class="foot">
   <span class="hint"><kbd>←</kbd> <kbd>→</kbd> slides · <kbd>P</kbd> notes tab</span>
   <div class="dots" id="dots"></div>
-  <span class="hint" id="count">1 / 43</span>
+  <span class="hint" id="count">1 / 44</span>
 </footer>
 <script>
 var NOTES_KEY = "inside-a-coding-agent-notes";
