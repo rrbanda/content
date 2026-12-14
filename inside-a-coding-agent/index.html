@@ -317,87 +317,90 @@ html.notes-view #presenter { display:block; }
   <div class="inner">
     <div class="eyebrow anim">01 · The map</div>
     <h2 class="anim">The control plane commits it. The data plane runs the turn.</h2>
-    <div class="jobs anim" role="img" aria-label="OpenClaw Enterprise installation. The control plane commits desired state. The data plane runs the gateway and the OpenShell sandbox. Planned pieces are dashed.">
-      <svg viewBox="-2 -2 1124 504" overflow="visible">
+    <div class="jobs anim" role="img" aria-label="OpenClaw Enterprise installation. The control plane commits desired state. The data plane runs an agent workload: an OpenShell sandbox and a harness. The workspace mount is /sandbox/oce/workspace. Inference and tools sit beside the installation. Planned pieces and planned connections are dashed.">
+      <svg viewBox="-4 -4 1168 560" overflow="visible">
         <defs>
           <marker id="oce-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 1.2 L8 5 L0 8.8 Z" fill="#8C8C8C"/>
           </marker>
         </defs>
-        <rect x="16" y="0" width="196" height="36" rx="12" fill="#1A1724" stroke="#5C4E86"/>
-        <text x="114" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Users and automation</text>
-        <line x1="70" y1="36" x2="100" y2="118" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
-        <rect x="12" y="48" width="860" height="452" rx="16" fill="#121212" stroke="#3A3A3A"/>
-        <text class="k" x="32" y="72" font-size="12" font-weight="700" fill="#F56E6E">OCE INSTALLATION</text>
-        <text x="852" y="72" text-anchor="end" font-size="12" fill="#A3A3A3">Namespace boundaries isolate tenants</text>
-        <rect x="28" y="88" width="310" height="252" rx="12" fill="#141820" stroke="#3A4A62"/>
-        <text class="k" x="44" y="112" font-size="12" font-weight="700" fill="#9BB4D4">CONTROL PLANE</text>
-        <rect x="44" y="126" width="128" height="58" rx="10" fill="#1C2430" stroke="#3A4A62"/>
-        <text x="108" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">API and console</text>
-        <text x="108" y="166" text-anchor="middle" font-size="11" fill="#C4C4C4">Desired state</text>
-        <rect x="194" y="126" width="128" height="58" rx="10" fill="#1C2430" stroke="#3A4A62"/>
-        <text x="258" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Worker</text>
-        <text x="258" y="166" text-anchor="middle" font-size="11" fill="#C4C4C4">Claims work</text>
-        <line x1="172" y1="155" x2="190" y2="155" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
-        <line x1="108" y1="184" x2="108" y2="214" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
-        <text x="116" y="204" font-size="10" fill="#8C8C8C">commit</text>
-        <line x1="258" y1="184" x2="258" y2="214" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
-        <rect x="44" y="218" width="128" height="64" rx="10" fill="#1C2430" stroke="#3A4A62"/>
-        <text x="108" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">PostgreSQL</text>
-        <text x="108" y="260" text-anchor="middle" font-size="11" fill="#C4C4C4">State and the queue</text>
-        <rect x="194" y="218" width="128" height="64" rx="10" fill="#1C2430" stroke="#3A4A62"/>
-        <text x="258" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Compute Driver</text>
-        <text x="258" y="260" text-anchor="middle" font-size="11" fill="#C4C4C4">Gateway, then sandbox</text>
-        <line x1="172" y1="250" x2="190" y2="250" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
-        <rect x="352" y="88" width="504" height="252" rx="12" fill="#141414" stroke="#3A3A3A"/>
-        <text class="k" x="368" y="112" font-size="12" font-weight="700" fill="#F56E6E">DATA PLANE</text>
-        <text x="460" y="112" font-size="12" fill="#A3A3A3">one tenant</text>
-        <rect x="368" y="124" width="230" height="48" rx="10" fill="#1C1414" stroke="#EE0000"/>
-        <text x="483" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Agent gateway</text>
-        <text x="483" y="160" text-anchor="middle" font-size="11" fill="#C4C4C4">Sessions arrive in this namespace</text>
-        <rect x="368" y="178" width="472" height="86" rx="12" fill="#141C14" stroke="#4E7A3A"/>
-        <text class="k" x="382" y="198" font-size="11" font-weight="700" fill="#A9C896">SANDBOX</text>
-        <text x="450" y="198" font-size="11" fill="#A9C896">OpenShell</text>
-        <rect x="382" y="208" width="300" height="54" rx="8" fill="#1C1C1C" stroke="#3A3A3A"/>
-        <text x="532" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Harness · model turn and tools</text>
-        <text x="532" y="246" text-anchor="middle" font-size="11" fill="#C4C4C4">Workspace /sandbox/oce/workspace</text>
-        <text x="756" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Model key</text>
-        <text x="756" y="246" text-anchor="middle" font-size="11" fill="#C4C4C4">A placeholder</text>
-        <rect x="368" y="286" width="228" height="44" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
-        <text x="482" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Tool Gateway</text>
-        <text x="482" y="320" text-anchor="middle" font-size="11" fill="#A3A3A3">Planned</text>
-        <rect x="612" y="286" width="228" height="44" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
-        <text x="726" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Agent Identity</text>
-        <text x="726" y="320" text-anchor="middle" font-size="11" fill="#A3A3A3">Planned</text>
-        <line x1="482" y1="286" x2="482" y2="268" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
-        <line x1="726" y1="286" x2="726" y2="268" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
-        <line x1="322" y1="248" x2="364" y2="148" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
-        <text x="338" y="188" font-size="10" fill="#8C8C8C">lifecycle</text>
-        <rect x="28" y="352" width="828" height="52" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
-        <text class="k" x="44" y="374" font-size="11" font-weight="700" fill="#A3A3A3">CONTEXT</text>
-        <text x="120" y="374" font-size="13" font-weight="700" fill="#FFFFFF">Shared context layer · Planned</text>
-        <text x="120" y="392" font-size="11" fill="#A3A3A3">Knowledge, session history, and long-term memory</text>
-        <rect x="28" y="414" width="828" height="70" rx="12" fill="#141C14" stroke="#4E7A3A"/>
-        <text class="k" x="44" y="440" font-size="11" font-weight="700" fill="#A9C896">OBSERVABILITY AND AUDIT</text>
-        <text x="44" y="462" font-size="13" fill="#FFFFFF">Metrics and logs. Traces are planned.</text>
-        <text x="640" y="462" text-anchor="end" font-size="12" fill="#A9C896">Dashed means planned</text>
-        <rect x="888" y="88" width="216" height="140" rx="12" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
-        <text class="k" x="996" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#C8B6F0">INFERENCE</text>
-        <text x="996" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Model Registry · Router</text>
-        <text x="996" y="162" text-anchor="middle" font-size="12" fill="#A3A3A3">Planned</text>
-        <text x="996" y="186" text-anchor="middle" font-size="11" fill="#C4C4C4">The harness still calls</text>
-        <text x="996" y="202" text-anchor="middle" font-size="11" fill="#C4C4C4">the model</text>
-        <line x1="840" y1="220" x2="884" y2="150" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
-        <rect x="888" y="244" width="216" height="126" rx="12" fill="#1A1724" stroke="#5C4E86"/>
-        <text class="k" x="996" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#C8B6F0">TOOLS</text>
-        <text x="996" y="294" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">MCP servers</text>
-        <text x="996" y="316" text-anchor="middle" font-size="12" fill="#C4C4C4">Custom and third-party tools</text>
-        <text x="996" y="342" text-anchor="middle" font-size="11" fill="#A3A3A3">Tool Gateway path is planned</text>
-        <line x1="840" y1="230" x2="884" y2="290" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
+        <rect x="16" y="0" width="210" height="30" rx="10" fill="#1A1724" stroke="#5C4E86"/>
+        <text x="121" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Users and automation</text>
+        <path d="M121 30 V36 H2 V138 H34" fill="none" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <rect x="8" y="42" width="828" height="340" rx="16" fill="#121212" stroke="#3A3A3A"/>
+        <text class="k" x="24" y="64" font-size="12" font-weight="700" fill="#F56E6E">OCE INSTALLATION</text>
+        <text x="816" y="64" text-anchor="end" font-size="12" fill="#A3A3A3">Namespace boundaries isolate tenants</text>
+        <rect x="20" y="78" width="292" height="290" rx="12" fill="#141820" stroke="#3A4A62"/>
+        <text class="k" x="34" y="98" font-size="12" font-weight="700" fill="#9BB4D4">CONTROL PLANE</text>
+        <rect x="34" y="110" width="122" height="56" rx="10" fill="#1C2430" stroke="#3A4A62"/>
+        <text x="95" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">API and console</text>
+        <text x="95" y="150" text-anchor="middle" font-size="11" fill="#C4C4C4">Desired state</text>
+        <rect x="174" y="110" width="122" height="56" rx="10" fill="#1C2430" stroke="#3A4A62"/>
+        <text x="235" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Worker</text>
+        <text x="235" y="150" text-anchor="middle" font-size="11" fill="#C4C4C4">Claims work</text>
+        <line x1="156" y1="138" x2="174" y2="138" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <line x1="95" y1="166" x2="95" y2="202" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <text x="103" y="188" font-size="10" fill="#8C8C8C">commit</text>
+        <line x1="235" y1="166" x2="235" y2="228" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <rect x="34" y="206" width="122" height="78" rx="10" fill="#1C2430" stroke="#3A4A62"/>
+        <text x="95" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">PostgreSQL</text>
+        <text x="95" y="248" text-anchor="middle" font-size="11" fill="#C4C4C4">Persistent state</text>
+        <text x="95" y="264" text-anchor="middle" font-size="11" fill="#C4C4C4">and work</text>
+        <rect x="174" y="228" width="122" height="48" rx="10" fill="#1C2430" stroke="#3A4A62"/>
+        <text x="235" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Compute Driver</text>
+        <path d="M156 246 H165 V138 H174" fill="none" stroke="#8C8C8C" stroke-width="1.3" marker-start="url(#oce-arrow)" marker-end="url(#oce-arrow)"/>
+        <path d="M296 252 H318 V190 H346" fill="none" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <text x="310" y="182" text-anchor="end" font-size="10" fill="#8C8C8C">lifecycle</text>
+        <rect x="332" y="78" width="488" height="290" rx="12" fill="#141414" stroke="#3A3A3A"/>
+        <text class="k" x="346" y="98" font-size="12" font-weight="700" fill="#F56E6E">DATA PLANE</text>
+        <rect x="346" y="110" width="460" height="160" rx="10" fill="#161616" stroke="#3A3A3A"/>
+        <text x="360" y="130" font-size="13" font-weight="700" fill="#FFFFFF">Agent workload</text>
+        <rect x="358" y="140" width="436" height="118" rx="10" fill="#141C14" stroke="#4E7A3A"/>
+        <text x="372" y="160" font-size="13" font-weight="700" fill="#A9C896">Sandbox</text>
+        <text x="448" y="160" font-size="12" fill="#A9C896">OpenShell</text>
+        <rect x="372" y="172" width="408" height="74" rx="8" fill="#1C1C1C" stroke="#3A3A3A"/>
+        <text x="386" y="196" font-size="13" font-weight="700" fill="#FFFFFF">Harness</text>
+        <text x="386" y="216" font-size="12" fill="#C4C4C4">Model and tool execution</text>
+        <text x="386" y="234" font-size="11" fill="#A3A3A3">Workspace /sandbox/oce/workspace</text>
+        <rect x="346" y="292" width="222" height="46" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text x="457" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Tool Gateway</text>
+        <text x="457" y="326" text-anchor="middle" font-size="11" fill="#A3A3A3">Planned</text>
+        <rect x="584" y="292" width="222" height="46" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text x="695" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Agent Identity</text>
+        <text x="695" y="326" text-anchor="middle" font-size="11" fill="#A3A3A3">Planned</text>
+        <line x1="457" y1="292" x2="457" y2="270" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
+        <line x1="695" y1="292" x2="695" y2="270" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
+        <path d="M780 209 H842 V143 H864" fill="none" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
+        <path d="M457 338 V356 H842 V316 H864" fill="none" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
+        <rect x="848" y="78" width="304" height="168" rx="12" fill="#1A1724" stroke="#5C4E86"/>
+        <text class="k" x="1000" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#C8B6F0">INFERENCE</text>
+        <rect x="864" y="112" width="272" height="62" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text x="1000" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Model Registry · Router</text>
+        <text x="1000" y="156" text-anchor="middle" font-size="12" fill="#A3A3A3">Planned</text>
+        <line x1="1000" y1="174" x2="1000" y2="198" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
+        <text x="1000" y="220" text-anchor="middle" font-size="13" fill="#FFFFFF">Model execution</text>
+        <rect x="848" y="258" width="304" height="110" rx="12" fill="#1A1724" stroke="#5C4E86"/>
+        <text class="k" x="1000" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#C8B6F0">TOOLS AND INTEGRATIONS</text>
+        <text x="1000" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">MCP servers</text>
+        <text x="1000" y="334" text-anchor="middle" font-size="12" fill="#C4C4C4">Custom and third-party tools</text>
+        <rect x="8" y="394" width="828" height="58" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text class="k" x="24" y="416" font-size="11" font-weight="700" fill="#A3A3A3">CONTEXT</text>
+        <text x="816" y="416" text-anchor="end" font-size="13" font-weight="700" fill="#FFFFFF">Shared context layer · Planned</text>
+        <text x="24" y="438" font-size="11" fill="#A3A3A3">Knowledge retrieval and grounding</text>
+        <text x="430" y="438" font-size="11" fill="#A3A3A3">Session history and long-term memory</text>
+        <rect x="8" y="462" width="828" height="70" rx="12" fill="#141C14" stroke="#4E7A3A"/>
+        <text class="k" x="24" y="488" font-size="11" font-weight="700" fill="#A9C896">OBSERVABILITY AND AUDIT</text>
+        <text x="816" y="488" text-anchor="end" font-size="11" fill="#A9C896">Control plane · Agents · inference · tools · context</text>
+        <text x="24" y="512" font-size="13" fill="#FFFFFF">Metrics and logs · Traces planned</text>
+        <text x="816" y="512" text-anchor="end" font-size="11" fill="#A9C896">Coverage extends as planned services are added</text>
+        <line x1="864" y1="424" x2="920" y2="424" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
+        <text x="932" y="428" font-size="12" fill="#A3A3A3">Planned connection</text>
+        <rect x="864" y="448" width="56" height="26" rx="6" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text x="932" y="466" font-size="12" fill="#A3A3A3">Planned component</text>
       </svg>
     </div>
   </div>
-  <div class="speaker">docs/design.md is the architecture overview. The API serves the console. An independent worker claims operations from the queue and calls the selected Drivers. PostgreSQL stores platform state, IAM policy, controller work, and audit evidence. Namespace boundaries isolate tenants. Kubernetes Compute starts the Agent gateway in the tenant namespace. With OpenShell, OpenShell alone manages the harness namespace and storage. The workspace mount is /sandbox/oce/workspace. With Credential Proxy the harness sees a placeholder. Direct delivery places the key on the harness and requires development mode. Dashed boxes are the remaining design work in that same document: Tool Gateway, Agent Identity, Model Registry and Router, and the shared context layer. Metrics and logs have an operational contract. Traces on this picture are the planned portion. Existing per-Agent OpenClaw gateways remain the supported tool path. Install Agent Sandbox 0.5.2 first, in agent-sandbox-system, and wait for its API. Then install OpenShell. OCC calls the OpenShell gateway. On a local cluster, oce-system holds OCC and the OpenShell gateway. Tenant oce-* namespaces hold the gateway Pod and the sandboxes.</div>
+  <div class="speaker">docs/design.md is the architecture overview. The API serves the console. An independent worker claims operations from the queue and calls the selected Drivers. PostgreSQL stores platform state, IAM policy, controller work, and audit evidence. This picture follows the target architecture figure. Namespace boundaries isolate tenants. The data plane is the agent workload: an OpenShell sandbox, then the harness. The harness line is the workspace mount, /sandbox/oce/workspace. With Credential Proxy the harness sees a placeholder. Direct delivery places the key on the harness and requires development mode. Dashed boxes and dashed arrows are the remaining design work and its planned connections: Tool Gateway, Agent Identity, Model Registry and Router, and the shared context layer. Inference is present. The harness still calls the model. Metrics and logs have an operational contract. Traces on this picture are the planned portion. Existing per-Agent OpenClaw gateways remain the supported tool path. Install Agent Sandbox 0.5.2 first, in agent-sandbox-system, and wait for its API. Then install OpenShell. OCC calls the OpenShell gateway. On a local cluster, oce-system holds OCC and the OpenShell gateway. Tenant oce-* namespaces hold the gateway Pod and the sandboxes.</div>
 </section>
 
 
@@ -426,7 +429,7 @@ html.notes-view #presenter { display:block; }
       <div class="layer hot"><b>Console</b><span>Sends the configuration, the harness, and the credential reference.</span></div>
       <div class="layer"><b>Admission</b><span>OCC checks the Namespace, the Drivers, and your access to that Source.</span></div>
       <div class="layer"><b>Job</b><span>The API returns a handle. The worker creates the Agent and the first revision.</span></div>
-      <div class="layer move"><b>What you see</b><span>Create opens that revision’s Deployment tab while it starts.</span></div>
+      <div class="layer move"><b>What you see</b><span>Create opens the Deployment tab once it can read the deployment. Job success first opens Configuration.</span></div>
     </div>
   </div>
   <div class="speaker">docs/flows/agent-provisioning.md. The console entry is apps/controller/src/console/agents/create.mts. provisionAgent in packages/occ/src/agent-provisioning-requests.ts queues the job. The worker writes the Configuration and the Agent, then submits deployment. Admission records the chosen harness id, dedicated mode, the Kubernetes Compute driver, and the OpenShell sandbox driver id. Create opens the first revision’s Deployment tab as soon as it can read the deployment. If it sees success first, it opens Configuration. A failed create keeps the Agent and the version and links the recovery for that version.</div>
@@ -440,7 +443,7 @@ html.notes-view #presenter { display:block; }
     <h2 class="anim">The gateway stays in Kubernetes. The harness runs in the sandbox.</h2>
     <div class="split anim">
       <div class="panel dim">
-        <h3>Agent gateway</h3>
+        <h3>Gateway</h3>
         <div class="fill">
           <div class="layer"><b>Your tenant namespace</b><span>Kubernetes Compute starts this Pod.</span></div>
           <div class="layer arrive-msg"><b>Sessions and channels</b><span>They arrive here.</span></div>
@@ -458,7 +461,7 @@ html.notes-view #presenter { display:block; }
       </div>
     </div>
   </div>
-  <div class="speaker">docs/reference/drivers/openshell-sandbox.md: OpenShell owns the harness and its storage. OCE owns the Agent gateway and revision activation. The local and production installers place the Agent Sandbox controller in agent-sandbox-system and require it ready before OpenShell. After the Agent creates a Sandbox, that object is readable through the Sandbox API. docs/guides/deploy/argocd.md. The sandbox name is oc- plus the first 16 hex characters of the SHA-256 of the Agent id, in apps/controller/src/drivers/sandbox/openshell/managed.ts. The workspace mount is /sandbox/oce/workspace. docs/reference/agents/deployment.md: sandboxed OpenShell with Credential Proxy shows the harness a placeholder, so development mode stays off. OpenShell substitutes the key on an approved request. The Source stays in OpenShell custody, or in OCC custody with OpenShell attaching the Provider. Direct delivery places the key on the harness and requires development mode. docs/reference/credential-sources/openshell.md.</div>
+  <div class="speaker">docs/reference/drivers/openshell-sandbox.md: OpenShell owns the harness and its storage. OCE owns the Gateway and revision activation. The local and production installers place the Agent Sandbox controller in agent-sandbox-system and require it ready before OpenShell. After the Agent creates a Sandbox, that object is readable through the Sandbox API. docs/guides/deploy/argocd.md. The sandbox name is oc- plus the first 16 hex characters of the SHA-256 of the Agent id, in apps/controller/src/drivers/sandbox/openshell/managed.ts. The workspace mount is /sandbox/oce/workspace. docs/reference/agents/deployment.md: sandboxed OpenShell with Credential Proxy shows the harness a placeholder, so development mode stays off. OpenShell substitutes the key on an approved request. The Source stays in OpenShell custody, or in OCC custody with OpenShell attaching the Provider. Direct delivery places the key on the harness and requires development mode. docs/reference/credential-sources/openshell.md.</div>
 </section>
 
 
@@ -767,7 +770,7 @@ html.notes-view #presenter { display:block; }
       <div class="layer hot"><b>No command</b><span>The request does not name one. An instruction file can.</span></div>
       <div class="layer"><b>No failing file</b><span>The agent has to read the repo. The brief does not guess the file.</span></div>
       <div class="layer"><b>Assembled first</b><span>Working directory, git yes or no, platform, and instructions are written before the first call.</span></div>
-      <div class="layer"><b>Without a brief, there is no workspace</b><span>The transcript can still resume. The model would still have no directory, no platform, and no instruction files.</span></div>
+      <div class="layer"><b>The brief names the directory</b><span>The transcript can still resume without that block. The model is then not told the directory, the platform, or the instruction files.</span></div>
       <div class="layer shared"><b>A workspace, not only a question</b><span>That is the difference from a plain chat prompt.</span></div>
     </div>
   </div>
@@ -787,7 +790,7 @@ html.notes-view #presenter { display:block; }
           <div class="layer hot"><b>Directory</b><span>Working directory and workspace root.</span></div>
           <div class="layer hot"><b>Git repo</b><span>Yes or no. Not the branch or the status.</span></div>
           <div class="layer hot"><b>Platform and date</b><span>The model id is written in that same text. This tree adds no temp directory.</span></div>
-          <div class="layer hot"><b>Instruction files</b><span>Discovered from the working directory up to the project root.</span></div>
+          <div class="layer hot"><b>Instruction files</b><span>Discovered from the working directory up to the worktree.</span></div>
         </div>
       </div>
       <div class="panel dim">
@@ -910,7 +913,7 @@ html.notes-view #presenter { display:block; }
     <h2 class="anim">These numbers apply only when prune is on</h2>
     <div class="stats anim">
       <div class="stat"><b>Off</b><span>The default. Set compaction.prune before the other two numbers do anything.</span></div>
-      <div class="stat"><b>40,000</b><span>Tokens of recent tool output left alone. The newest two turns are skipped. Skill output is kept.</span></div>
+      <div class="stat"><b>40,000</b><span>Tokens of recent tool output left alone. The walk skips until it has seen two user messages. Skill output is kept.</span></div>
       <div class="stat"><b>20,000</b><span>Tokens that must be prunable before anything is erased. Below that, older tool output stays.</span></div>
     </div>
   </div>
@@ -994,7 +997,7 @@ html.notes-view #presenter { display:block; }
         <div class="fill">
           <div class="layer"><b>Last match</b><span>A later rule wins over an earlier one.</span></div>
           <div class="layer hot"><b>Deny wins the lattice</b><span>Deny beats ask, and ask beats allow, when several resources are judged together.</span></div>
-          <div class="layer"><b>A config string can widen</b><span>One permission string can become action star for every resource.</span></div>
+          <div class="layer"><b>A config string applies widely</b><span>A string value becomes that action on pattern star.</span></div>
         </div>
       </div>
     </div>
@@ -1106,7 +1109,7 @@ html.notes-view #presenter { display:block; }
     <div class="ledger cols3 anim">
       <div class="row head"><span>What is cut</span><span>Limit</span><span>Where the rest goes</span></div>
       <div class="row"><strong>Tool result</strong><span>2,000 lines or 50 KiB, whichever comes first</span><span>Full text saved for 7 days. The model sees the cut and the path.</span></div>
-      <div class="row"><strong>File read</strong><span>The same caps, one page</span><span>The tool returns the offset where the next page starts.</span></div>
+      <div class="row"><strong>File read</strong><span>2,000 lines, 2,000 characters a line, or 50 KiB</span><span>The tool returns the offset where the next page starts.</span></div>
       <div class="row"><strong>Summary input</strong><span>2,000 characters from the start of a tool result</span><span>Text for the summarizer. Not a clip of the prompt the model is answering.</span></div>
     </div>
   </div>
@@ -1140,7 +1143,7 @@ html.notes-view #presenter { display:block; }
       <div class="panel hot">
         <h3>On disk — the full turn</h3>
         <div class="fill">
-          <div class="layer hot"><b>opencode.db</b><span>Session, messages, and parts. The full tool text is a file beside it, kept 7 days.</span></div>
+          <div class="layer hot"><b>opencode.db</b><span>The file for latest, beta, and prod. Another channel uses a file named for that channel. Session, messages, and parts. Tool text beside it is kept 7 days.</span></div>
           <div class="layer"><b>Survives restart</b><span>The next turn resumes from this file.</span></div>
           <div class="layer"><b>The checkpoint is a message</b><span>Compaction writes a message. This tree does not load a personal memory file.</span></div>
         </div>
@@ -1226,7 +1229,7 @@ html.notes-view #presenter { display:block; }
         <div class="fill">
           <div class="layer hot arrive-msg"><b>The prompt</b><span>Fresh context. A follow-up passes task_id and keeps that session.</span></div>
           <div class="layer"><b>One level, by default</b><span>Depth is 1. A child cannot launch a child unless subagent_depth is raised.</span></div>
-          <div class="layer"><b>The catalog hides primaries</b><span>Build and Plan are not offered. The task tool is denied on the child session.</span></div>
+          <div class="layer"><b>The catalog hides primaries</b><span>Build and Plan are not offered. Task is denied unless that agent already has a task rule.</span></div>
           <div class="layer move"><b>Foreground waits</b><span>Background is experimental, and then the parent is told not to poll.</span></div>
         </div>
       </div>
@@ -1254,7 +1257,7 @@ html.notes-view #presenter { display:block; }
       </nav>
     </div>
   </div>
-  <div class="speaker">Part 1 was the console journey. This part names the same path in the controller. OpenClaw Control Plane stores the revision. Kubernetes Compute owns the Agent gateway. OpenShell owns the harness process and its storage. The Agent Sandbox controller, kubernetes-sigs/agent-sandbox v0.5.2, serves the Sandbox API in agent-sandbox-system and is ready before OpenShell. OCC calls the OpenShell gateway. It does not call that controller. docs/design.md, docs/reference/drivers/openshell-sandbox.md, and docs/guides/deploy/argocd.md.</div>
+  <div class="speaker">Part 1 was the console journey. This part names the same path in the controller. OpenClaw Control Plane stores the revision. Kubernetes Compute owns the Gateway. OpenShell owns the harness process and its storage. The Agent Sandbox controller, kubernetes-sigs/agent-sandbox v0.5.2, serves the Sandbox API in agent-sandbox-system and is ready before OpenShell. OCC calls the OpenShell gateway. It does not call that controller. docs/design.md, docs/reference/drivers/openshell-sandbox.md, and docs/guides/deploy/argocd.md.</div>
 </section>
 
 <section class="slide" data-slide="38">
@@ -1338,12 +1341,12 @@ html.notes-view #presenter { display:block; }
       <button class="row" data-jump="21"><span class="num">02</span><strong>Prompt</strong><span>Agent or provider prompt first. Environment and instruction files next.</span><span class="go">Open →</span></button>
       <button class="row" data-jump="24"><span class="num">03</span><strong>Call</strong><span>It resumes from the transcript on disk, then calls the model once per step.</span><span class="go">Open →</span></button>
       <button class="row" data-jump="26"><span class="num">04</span><strong>Gate</strong><span>Last rule wins. An allow here runs on the host. Another allow can stay in a sandbox.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="31"><span class="num">05</span><strong>Cut</strong><span>2,000 lines or 50 KiB. The rest is saved. The newest exchange is kept.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="31"><span class="num">05</span><strong>Cut</strong><span>2,000 lines or 50 KiB. The full tool text is saved for 7 days.</span><span class="go">Open →</span></button>
       <button class="row" data-jump="33"><span class="num">06</span><strong>Record</strong><span>The model sees a summary and the recent tail. The store keeps the full turn.</span><span class="go">Open →</span></button>
       <button class="row" data-jump="36"><span class="num">07</span><strong>Child</strong><span>Fresh prompt. The parent waits. One level, unless depth is raised.</span><span class="go">Open →</span></button>
     </div>
   </div>
-  <div class="speaker">Each row is a question for any coding agent, and the answer in this checkout. Open jumps back to that picture. The sandbox in the gate row is process confinement inside this OpenCode tree. An allow here runs on the host. OpenClaw Enterprise places Codex or OpenClaw in the Agent Sandbox. That journey is at the start of the deck. In this tree the brief has the directory and git yes or no, not the branch. The agent prompt comes first. The loop resumes from the database. The last matching rule wins, and an allow runs on the host. Tool output defaults to 2,000 lines or 50 KiB. The model sees a summary and the recent tail. A child starts from a fresh prompt, the parent waits, and depth defaults to 1.</div>
+  <div class="speaker">Each row is a question for any coding agent, and the answer in this checkout. Open jumps back to that picture. The gate row’s sandbox is another harness. An allow in this OpenCode tree runs on the host. OpenClaw Enterprise places Codex or OpenClaw in the Agent Sandbox. That journey is at the start of the deck. In this tree the brief has the directory and git yes or no, not the branch. The agent prompt comes first. The loop resumes from the database. The last matching rule wins, and an allow runs on the host. Tool output defaults to 2,000 lines or 50 KiB. The model sees a summary and the recent tail. A child starts from a fresh prompt, the parent waits, and depth defaults to 1.</div>
 </section>
 
 
