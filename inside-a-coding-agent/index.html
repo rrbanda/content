@@ -191,6 +191,11 @@ h2 { font-size:2.05rem; line-height:1.12; letter-spacing:-.02em; font-weight:700
 .stat { border-radius:14px; border:1px solid #333; background:linear-gradient(180deg, rgba(238,0,0,.2), #161616 48%); padding:1.4rem 1.3rem; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; }
 .stat b { font-size:clamp(2.2rem, 5vh, 3.4rem); letter-spacing:-.04em; color:#fff; line-height:1.05; }
 .stat span { margin-top:.55rem; max-width:22rem; font-family:var(--textf); font-size:.98rem; line-height:1.35; color:var(--soft); }
+.jobs { flex:1; min-height:0; margin-top:.35rem; }
+.jobs svg { width:100%; height:100%; display:block; overflow:visible; }
+.jobs text { font-family:var(--textf); }
+.jobs text.k { font-family:var(--mono); letter-spacing:.08em; }
+.slide.current .jobs .model-box { animation:modelpulse 2.8s ease-in-out infinite; }
 .nest { flex:1; min-height:0; margin-top:.4rem; display:flex; align-items:center; justify-content:center; }
 .box-h { width:min(100%, 54rem); height:100%; border-radius:18px; border:1px solid #3a3a3a; background:#141414; position:relative; display:flex; align-items:center; justify-content:center; }
 .box-h .tag { position:absolute; top:.7rem; left:0; right:0; text-align:center; font:700 .75rem var(--mono); letter-spacing:.16em; color:#a3a3a3; }
@@ -260,7 +265,7 @@ html.notes-view #presenter { display:block; }
   .slide.current .anim, .ring-spin, .core-halo, .orbiter, .pipe span::after, .rail i, .ticket i,
   .slide.current .arrive-msg, .slide.current .stay-key, .slide.current .steps .layer,
   .slide.current .already .layer, .slide.current .stack .layer, .slide.current .thin .layer,
-  .slide.current .gate .layer, .slide.current .box-m,
+  .slide.current .gate .layer, .slide.current .box-m, .slide.current .jobs .model-box,
   .slide.current .steer .filewalk li, .slide.current .steer .fallback, .slide.current .steer .travel { animation:none; }
   .traveler, .chip, .ball { transition:none; }
 }
@@ -280,8 +285,8 @@ html.notes-view #presenter { display:block; }
         <nav class="agenda anim" style="--i:3" aria-label="In this deck">
           <div class="agenda-k">In this deck</div>
           <button data-jump="2"><i>01</i><span><b>Where the harness runs</b><em>choose it, place it, reach it</em></span><small>02</small></button>
-          <button data-jump="7"><i>02</i><span><b>Inside the harness</b><em>one request, one turn</em></span><small>07</small></button>
-          <button data-jump="36"><i>03</i><span><b>Under the console</b><em>who owns the call</em></span><small>36</small></button>
+          <button data-jump="8"><i>02</i><span><b>Inside the harness</b><em>one request, one turn</em></span><small>08</small></button>
+          <button data-jump="37"><i>03</i><span><b>Under the console</b><em>who owns the call</em></span><small>37</small></button>
           <button data-jump="41"><i>04</i><span><b>Takeaway</b><em>the questions, and the cluster</em></span><small>41</small></button>
         </nav>
         <p class="by anim" style="--i:4">Raghuram Banda</p>
@@ -310,6 +315,95 @@ html.notes-view #presenter { display:block; }
 <section class="slide" data-slide="2">
   <div class="glow b"></div>
   <div class="inner">
+    <div class="eyebrow anim">01 · The map</div>
+    <h2 class="anim">The control plane commits it. The data plane runs the turn.</h2>
+    <div class="jobs anim" role="img" aria-label="OpenClaw Enterprise installation. The control plane commits desired state. The data plane runs the gateway and the OpenShell sandbox. Planned pieces are dashed.">
+      <svg viewBox="-2 -2 1124 504" overflow="visible">
+        <defs>
+          <marker id="oce-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 1.2 L8 5 L0 8.8 Z" fill="#8C8C8C"/>
+          </marker>
+        </defs>
+        <rect x="16" y="0" width="196" height="36" rx="12" fill="#1A1724" stroke="#5C4E86"/>
+        <text x="114" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Users and automation</text>
+        <line x1="70" y1="36" x2="100" y2="118" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <rect x="12" y="48" width="860" height="452" rx="16" fill="#121212" stroke="#3A3A3A"/>
+        <text class="k" x="32" y="72" font-size="12" font-weight="700" fill="#F56E6E">OCE INSTALLATION</text>
+        <text x="852" y="72" text-anchor="end" font-size="12" fill="#A3A3A3">Namespace boundaries isolate tenants</text>
+        <rect x="28" y="88" width="310" height="252" rx="12" fill="#141820" stroke="#3A4A62"/>
+        <text class="k" x="44" y="112" font-size="12" font-weight="700" fill="#9BB4D4">CONTROL PLANE</text>
+        <rect x="44" y="126" width="128" height="58" rx="10" fill="#1C2430" stroke="#3A4A62"/>
+        <text x="108" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">API and console</text>
+        <text x="108" y="166" text-anchor="middle" font-size="11" fill="#C4C4C4">Desired state</text>
+        <rect x="194" y="126" width="128" height="58" rx="10" fill="#1C2430" stroke="#3A4A62"/>
+        <text x="258" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Worker</text>
+        <text x="258" y="166" text-anchor="middle" font-size="11" fill="#C4C4C4">Claims work</text>
+        <line x1="172" y1="155" x2="190" y2="155" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <line x1="108" y1="184" x2="108" y2="214" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <text x="116" y="204" font-size="10" fill="#8C8C8C">commit</text>
+        <line x1="258" y1="184" x2="258" y2="214" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <rect x="44" y="218" width="128" height="64" rx="10" fill="#1C2430" stroke="#3A4A62"/>
+        <text x="108" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">PostgreSQL</text>
+        <text x="108" y="260" text-anchor="middle" font-size="11" fill="#C4C4C4">State and the queue</text>
+        <rect x="194" y="218" width="128" height="64" rx="10" fill="#1C2430" stroke="#3A4A62"/>
+        <text x="258" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Compute Driver</text>
+        <text x="258" y="260" text-anchor="middle" font-size="11" fill="#C4C4C4">Gateway, then sandbox</text>
+        <line x1="172" y1="250" x2="190" y2="250" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <rect x="352" y="88" width="504" height="252" rx="12" fill="#141414" stroke="#3A3A3A"/>
+        <text class="k" x="368" y="112" font-size="12" font-weight="700" fill="#F56E6E">DATA PLANE</text>
+        <text x="460" y="112" font-size="12" fill="#A3A3A3">one tenant</text>
+        <rect x="368" y="124" width="230" height="48" rx="10" fill="#1C1414" stroke="#EE0000"/>
+        <text x="483" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Agent gateway</text>
+        <text x="483" y="160" text-anchor="middle" font-size="11" fill="#C4C4C4">Sessions arrive in this namespace</text>
+        <rect x="368" y="178" width="472" height="86" rx="12" fill="#141C14" stroke="#4E7A3A"/>
+        <text class="k" x="382" y="198" font-size="11" font-weight="700" fill="#A9C896">SANDBOX</text>
+        <text x="450" y="198" font-size="11" fill="#A9C896">OpenShell</text>
+        <rect x="382" y="208" width="300" height="54" rx="8" fill="#1C1C1C" stroke="#3A3A3A"/>
+        <text x="532" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Harness · model turn and tools</text>
+        <text x="532" y="246" text-anchor="middle" font-size="11" fill="#C4C4C4">Workspace /sandbox/oce/workspace</text>
+        <text x="756" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Model key</text>
+        <text x="756" y="246" text-anchor="middle" font-size="11" fill="#C4C4C4">A placeholder</text>
+        <rect x="368" y="286" width="228" height="44" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text x="482" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Tool Gateway</text>
+        <text x="482" y="320" text-anchor="middle" font-size="11" fill="#A3A3A3">Planned</text>
+        <rect x="612" y="286" width="228" height="44" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text x="726" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Agent Identity</text>
+        <text x="726" y="320" text-anchor="middle" font-size="11" fill="#A3A3A3">Planned</text>
+        <line x1="482" y1="286" x2="482" y2="268" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <line x1="726" y1="286" x2="726" y2="268" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <line x1="322" y1="248" x2="364" y2="148" stroke="#8C8C8C" stroke-width="1.3" marker-end="url(#oce-arrow)"/>
+        <text x="338" y="188" font-size="10" fill="#8C8C8C">lifecycle</text>
+        <rect x="28" y="352" width="828" height="52" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text class="k" x="44" y="374" font-size="11" font-weight="700" fill="#A3A3A3">CONTEXT</text>
+        <text x="120" y="374" font-size="13" font-weight="700" fill="#FFFFFF">Shared context layer · Planned</text>
+        <text x="120" y="392" font-size="11" fill="#A3A3A3">Knowledge, session history, and long-term memory</text>
+        <rect x="28" y="414" width="828" height="70" rx="12" fill="#141C14" stroke="#4E7A3A"/>
+        <text class="k" x="44" y="440" font-size="11" font-weight="700" fill="#A9C896">OBSERVABILITY AND AUDIT</text>
+        <text x="44" y="462" font-size="13" fill="#FFFFFF">Metrics and logs. Traces are planned.</text>
+        <text x="640" y="462" text-anchor="end" font-size="12" fill="#A9C896">Dashed means planned</text>
+        <rect x="888" y="88" width="216" height="140" rx="12" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text class="k" x="996" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#C8B6F0">INFERENCE</text>
+        <text x="996" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Model Registry · Router</text>
+        <text x="996" y="162" text-anchor="middle" font-size="12" fill="#A3A3A3">Planned</text>
+        <text x="996" y="186" text-anchor="middle" font-size="11" fill="#C4C4C4">The harness still calls</text>
+        <text x="996" y="202" text-anchor="middle" font-size="11" fill="#C4C4C4">the model</text>
+        <line x1="840" y1="220" x2="884" y2="150" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
+        <rect x="888" y="244" width="216" height="126" rx="12" fill="#1A1724" stroke="#5C4E86"/>
+        <text class="k" x="996" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#C8B6F0">TOOLS</text>
+        <text x="996" y="294" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">MCP servers</text>
+        <text x="996" y="316" text-anchor="middle" font-size="12" fill="#C4C4C4">Custom and third-party tools</text>
+        <text x="996" y="342" text-anchor="middle" font-size="11" fill="#A3A3A3">Tool Gateway path is planned</text>
+        <line x1="840" y1="230" x2="884" y2="290" stroke="#8C8C8C" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#oce-arrow)"/>
+      </svg>
+    </div>
+  </div>
+  <div class="speaker">docs/design.md is the architecture overview. The API serves the console. An independent worker claims operations from the queue and calls the selected Drivers. PostgreSQL stores platform state, IAM policy, controller work, and audit evidence. Namespace boundaries isolate tenants. Kubernetes Compute starts the Agent gateway in the tenant namespace. With OpenShell, OpenShell alone manages the harness namespace and storage. The workspace mount is /sandbox/oce/workspace. With Credential Proxy the harness sees a placeholder. Direct delivery places the key on the harness and requires development mode. Dashed boxes are the remaining design work in that same document: Tool Gateway, Agent Identity, Model Registry and Router, and the shared context layer. Metrics and logs have an operational contract. Traces on this picture are the planned portion. Existing per-Agent OpenClaw gateways remain the supported tool path. Install Agent Sandbox 0.5.2 first, in agent-sandbox-system, and wait for its API. Then install OpenShell. OCC calls the OpenShell gateway. On a local cluster, oce-system holds OCC and the OpenShell gateway. Tenant oce-* namespaces hold the gateway Pod and the sandboxes.</div>
+</section>
+
+
+<section class="slide" data-slide="3">
+  <div class="glow b"></div>
+  <div class="inner">
     <div class="eyebrow anim">01 · You</div>
     <h2 class="anim">You choose a harness in a ready Namespace</h2>
     <div class="fill anim">
@@ -323,7 +417,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="3">
+<section class="slide" data-slide="4">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">01 · Create</div>
@@ -339,7 +433,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="4">
+<section class="slide" data-slide="5">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">01 · Cluster</div>
@@ -368,7 +462,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="5">
+<section class="slide" data-slide="6">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">01 · A turn</div>
@@ -384,7 +478,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="6">
+<section class="slide" data-slide="7">
   <div class="glow b"></div>
   <div class="inner">
     <div class="chapter">
@@ -395,14 +489,14 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="The bridge">
         <div class="agenda-k">Before the walk</div>
-        <button data-jump="7"><i>01</i><span><b>Start the walk</b><em>The build is red</em></span><small>07</small></button>
+        <button data-jump="8"><i>01</i><span><b>Start the walk</b><em>The build is red</em></span><small>08</small></button>
       </nav>
     </div>
   </div>
   <div class="speaker">The harness OpenClaw Enterprise just started is dedicated Codex, or dedicated OpenClaw, inside the OpenShell sandbox. The following slides read packages in the local OpenCode tree at commit a092466961. In that tree an allow runs on the host. The Codex process OCC started is already inside the Agent Sandbox. Codex also has its own OS sandbox in other installs. On this OpenShell path the app-server policy is danger-full-access, because a restricted native profile needs nested namespaces OpenShell blocks. Ask the seven questions of both. Expect a different answer at the gate. Claude Code, Qwen Code, and Antigravity differ again, and this commit does not confirm the articles’ quiz scores or token totals.</div>
 </section>
 
-<section class="slide" data-slide="7">
+<section class="slide" data-slide="8">
   <div class="glow a"></div><div class="glow b"></div>
   <div class="inner">
     <div class="hero">
@@ -412,13 +506,13 @@ html.notes-view #presenter { display:block; }
         <div class="ticket anim" style="--i:3"><i></i>The build is red</div>
         <nav class="agenda anim" style="--i:4" aria-label="In this deck">
           <div class="agenda-k">This part</div>
-          <button data-jump="8"><i>01</i><span><b>Why the harness exists</b><em>a chat box and a coding agent</em></span><small>08</small></button>
-          <button data-jump="12"><i>02</i><span><b>One turn, in order</b><em>seven control points</em></span><small>12</small></button>
-          <button data-jump="14"><i>03</i><span><b>Brief</b><em>what is already known</em></span><small>14</small></button>
-          <button data-jump="18"><i>04</i><span><b>Prompt</b><em>steady front, moving tail</em></span><small>18</small></button>
-          <button data-jump="22"><i>05</i><span><b>Call and gate</b><em>propose, then decide</em></span><small>22</small></button>
-          <button data-jump="28"><i>06</i><span><b>Cut and record</b><em>what is shortened, what is kept</em></span><small>28</small></button>
-          <button data-jump="34"><i>07</i><span><b>Child</b><em>the task tool, foreground</em></span><small>34</small></button>
+          <button data-jump="9"><i>01</i><span><b>Why the harness exists</b><em>a chat box and a coding agent</em></span><small>09</small></button>
+          <button data-jump="13"><i>02</i><span><b>One turn, in order</b><em>seven control points</em></span><small>13</small></button>
+          <button data-jump="15"><i>03</i><span><b>Brief</b><em>what is already known</em></span><small>15</small></button>
+          <button data-jump="19"><i>04</i><span><b>Prompt</b><em>steady front, moving tail</em></span><small>19</small></button>
+          <button data-jump="23"><i>05</i><span><b>Call and gate</b><em>propose, then decide</em></span><small>23</small></button>
+          <button data-jump="29"><i>06</i><span><b>Cut and record</b><em>what is shortened, what is kept</em></span><small>29</small></button>
+          <button data-jump="35"><i>07</i><span><b>Child</b><em>the task tool, foreground</em></span><small>35</small></button>
         </nav>
         <p class="by anim" style="--i:5">Raghuram Banda</p>
       </div>
@@ -456,7 +550,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="8">
+<section class="slide" data-slide="9">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -467,9 +561,9 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" style="--i:3" aria-label="This chapter">
         <div class="agenda-k">This chapter</div>
-        <button data-jump="9"><i>01</i><span><b>Chat box and harness</b><em>the model is the same</em></span><small>09</small></button>
-        <button data-jump="10"><i>02</i><span><b>What is a tool call?</b><em>propose, then the harness</em></span><small>10</small></button>
-        <button data-jump="11"><i>03</i><span><b>Three jobs</b><em>model, loop, harness</em></span><small>11</small></button>
+        <button data-jump="10"><i>01</i><span><b>Chat box and harness</b><em>the model is the same</em></span><small>10</small></button>
+        <button data-jump="11"><i>02</i><span><b>What is a tool call?</b><em>propose, then the harness</em></span><small>11</small></button>
+        <button data-jump="12"><i>03</i><span><b>Three jobs</b><em>model, loop, harness</em></span><small>12</small></button>
       </nav>
     </div>
   </div>
@@ -477,7 +571,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="9">
+<section class="slide" data-slide="10">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">01 · Why the harness exists</div>
@@ -509,7 +603,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="10">
+<section class="slide" data-slide="11">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">01 · Why the harness exists</div>
@@ -526,36 +620,79 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="11">
+<section class="slide" data-slide="12">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">01 · Why the harness exists</div>
     <h2 class="anim">Three jobs — model, loop, harness</h2>
-    <div class="nest anim">
-      <div class="box-h">
-        <div class="tag">HARNESS</div>
-        <div class="corner tl">repo context</div>
-        <div class="corner tr">permission rules</div>
-        <div class="corner bl">session storage</div>
-        <div class="corner br">compaction</div>
-        <div class="box-l">
-          <div class="tag">LOOP</div>
-          <div class="corner tl">assembles the prompt</div>
-          <div class="corner tr">parses the reply</div>
-          <div class="corner bl">decides to continue</div>
-          <div class="box-m">
-            <b>MODEL</b>
-            <span>predicts the next tokens</span>
-          </div>
-        </div>
-      </div>
+    <div class="jobs anim" role="img" aria-label="The harness holds the brief, the rules, and the record. The loop reads the transcript and makes one model call. The model proposes. A tool runs only after an allow, on the host.">
+      <svg viewBox="-2 -2 1124 464" overflow="visible">
+        <defs>
+          <marker id="jobs-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 1.2 L8 5 L0 8.8 Z" fill="#8C8C8C"/>
+          </marker>
+          <marker id="jobs-arrow-dash" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 1.2 L8 5 L0 8.8 Z" fill="#8C8C8C"/>
+          </marker>
+        </defs>
+        <rect x="16" y="178" width="156" height="88" rx="14" fill="#1A1724" stroke="#5C4E86"/>
+        <text x="94" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">The request</text>
+        <text x="94" y="236" text-anchor="middle" font-size="12" fill="#C8BEDD">The build is red</text>
+        <line x1="172" y1="222" x2="198" y2="222" stroke="#8C8C8C" stroke-width="1.4" marker-end="url(#jobs-arrow)"/>
+        <rect x="206" y="12" width="700" height="436" rx="16" fill="#141414" stroke="#3A3A3A"/>
+        <text x="226" y="36" font-size="13" font-weight="700" fill="#F56E6E" font-family="Red Hat Mono, monospace" letter-spacing="1.4">HARNESS</text>
+        <text x="310" y="36" font-size="13" fill="#A3A3A3">This checkout holds the brief, the rules, and the record</text>
+        <rect x="226" y="52" width="160" height="64" rx="10" fill="#1C1C1C" stroke="#333333"/>
+        <text x="306" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Brief</text>
+        <text x="306" y="96" text-anchor="middle" font-size="11" fill="#C4C4C4">Directory and git yes or no</text>
+        <rect x="396" y="52" width="160" height="64" rx="10" fill="#1C1C1C" stroke="#333333"/>
+        <text x="476" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Instruction files</text>
+        <text x="476" y="96" text-anchor="middle" font-size="11" fill="#C4C4C4">The name the walk keeps</text>
+        <rect x="566" y="52" width="160" height="64" rx="10" fill="#1C1C1C" stroke="#333333"/>
+        <text x="646" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Permission</text>
+        <text x="646" y="96" text-anchor="middle" font-size="11" fill="#C4C4C4">Last rule wins. No match asks.</text>
+        <rect x="736" y="52" width="150" height="64" rx="10" fill="#1C1C1C" stroke="#333333"/>
+        <text x="811" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Record</text>
+        <text x="811" y="96" text-anchor="middle" font-size="11" fill="#C4C4C4">Transcript on disk</text>
+        <rect x="226" y="132" width="660" height="228" rx="14" fill="#161220" stroke="#5C4E86"/>
+        <text x="246" y="156" font-size="13" font-weight="700" fill="#C8B6F0" font-family="Red Hat Mono, monospace" letter-spacing="1.4">LOOP</text>
+        <text x="300" y="156" font-size="13" fill="#C4C4C4">Reads the stored messages. One model call this step.</text>
+        <rect class="model-box" x="356" y="176" width="400" height="100" rx="12" fill="#2A0A0A" stroke="#EE0000" stroke-width="1.75"/>
+        <text x="556" y="214" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF" font-family="Red Hat Display, sans-serif" letter-spacing="1.6">MODEL</text>
+        <text x="556" y="236" text-anchor="middle" font-size="13" fill="#FFD0D0">Predicts the next tokens</text>
+        <text x="556" y="254" text-anchor="middle" font-size="13" fill="#FFD0D0">Proposes a name and arguments</text>
+        <rect x="246" y="292" width="620" height="52" rx="10" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text x="556" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Only while the reply still has tool calls</text>
+        <text x="556" y="332" text-anchor="middle" font-size="12" fill="#C4C4C4">The loop calls the model again</text>
+        <rect x="226" y="374" width="660" height="58" rx="12" fill="#141C14" stroke="#4E7A3A"/>
+        <text x="556" y="398" text-anchor="middle" font-size="14" font-weight="700" fill="#D7ECC4">The harness decides what runs</text>
+        <text x="556" y="416" text-anchor="middle" font-size="12" fill="#A9C896">The model still only proposes</text>
+        <line x1="756" y1="226" x2="908" y2="118" stroke="#8C8C8C" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#jobs-arrow-dash)"/>
+        <rect x="916" y="12" width="188" height="200" rx="14" fill="#1A1724" stroke="#5C4E86"/>
+        <text x="1010" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#C8B6F0" font-family="Red Hat Mono, monospace" letter-spacing="1.2">AFTER AN ALLOW</text>
+        <text x="1010" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">bash on the host</text>
+        <text x="1010" y="92" text-anchor="middle" font-size="12" fill="#C4C4C4">The gate has allowed it</text>
+        <text x="1010" y="112" text-anchor="middle" font-size="12" fill="#C4C4C4">Read, edit, and write too</text>
+        <text x="1010" y="140" text-anchor="middle" font-size="12" fill="#C4C4C4">Shell is one named tool</text>
+        <text x="1010" y="168" text-anchor="middle" font-size="12" fill="#C4C4C4">The model sees a cut</text>
+        <text x="1010" y="188" text-anchor="middle" font-size="12" fill="#C4C4C4">The file keeps the rest</text>
+        <rect x="916" y="226" width="188" height="150" rx="14" fill="#1C1C1C" stroke="#333333"/>
+        <text x="1010" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="#F56E6E" font-family="Red Hat Mono, monospace" letter-spacing="1.2">THE PROPOSAL</text>
+        <text x="1010" y="282" text-anchor="middle" font-size="13" fill="#FFFFFF">A name and arguments</text>
+        <text x="1010" y="304" text-anchor="middle" font-size="13" fill="#FFFFFF">The harness gates</text>
+        <text x="1010" y="322" text-anchor="middle" font-size="13" fill="#FFFFFF">that call</text>
+        <text x="1010" y="346" text-anchor="middle" font-size="12" fill="#C4C4C4">Then the tool may run</text>
+        <rect x="916" y="390" width="188" height="58" rx="12" fill="#121212" stroke="#6A6A6A" stroke-dasharray="6 4"/>
+        <text x="1010" y="414" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Dashed</text>
+        <text x="1010" y="430" text-anchor="middle" font-size="11" fill="#C4C4C4">Only when that step happens</text>
+      </svg>
     </div>
   </div>
   <div class="speaker">The model predicts the next tokens. The loop is SessionPrompt.run in packages/opencode/src/session/prompt.ts: it reads the messages already stored, calls the model, runs tool calls, and calls the model again while tool calls remain. The harness holds the environment, the instruction files, the permission rules, the truncation, and the database. A stronger model helps. The control points are in the harness.</div>
 </section>
 
 
-<section class="slide" data-slide="12">
+<section class="slide" data-slide="13">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -567,13 +704,13 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="The seven steps">
         <div class="agenda-k">Jump to a step</div>
-        <button data-jump="15"><i>01</i><span><b>Brief</b><em>what is already known</em></span><small>15</small></button>
-        <button data-jump="19"><i>02</i><span><b>Prompt</b><em>what can be cached</em></span><small>19</small></button>
-        <button data-jump="23"><i>03</i><span><b>Call</b><em>resume, then one call</em></span><small>23</small></button>
-        <button data-jump="24"><i>04</i><span><b>Gate</b><em>no rule, then ask</em></span><small>24</small></button>
-        <button data-jump="30"><i>05</i><span><b>Cut</b><em>what is shortened</em></span><small>30</small></button>
-        <button data-jump="32"><i>06</i><span><b>Record</b><em>stored, or sent back</em></span><small>32</small></button>
-        <button data-jump="35"><i>07</i><span><b>Child</b><em>what a child starts with</em></span><small>35</small></button>
+        <button data-jump="16"><i>01</i><span><b>Brief</b><em>what is already known</em></span><small>16</small></button>
+        <button data-jump="20"><i>02</i><span><b>Prompt</b><em>what can be cached</em></span><small>20</small></button>
+        <button data-jump="24"><i>03</i><span><b>Call</b><em>resume, then one call</em></span><small>24</small></button>
+        <button data-jump="25"><i>04</i><span><b>Gate</b><em>no rule, then ask</em></span><small>25</small></button>
+        <button data-jump="31"><i>05</i><span><b>Cut</b><em>what is shortened</em></span><small>31</small></button>
+        <button data-jump="33"><i>06</i><span><b>Record</b><em>stored, or sent back</em></span><small>33</small></button>
+        <button data-jump="36"><i>07</i><span><b>Child</b><em>what a child starts with</em></span><small>36</small></button>
       </nav>
     </div>
   </div>
@@ -581,26 +718,26 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="13">
+<section class="slide" data-slide="14">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">02 · One turn</div>
     <h2 class="anim">Seven control points, in this order</h2>
     <div class="fill anim">
-      <button class="layer shared" data-jump="15"><b>1 · Brief</b><span>What does the harness already know?</span></button>
-      <button class="layer shared" data-jump="19"><b>2 · Prompt</b><span>What is assembled, and in what order?</span></button>
-      <button class="layer" data-jump="23"><b>3 · Call</b><span>Resume from disk, or start cold?</span></button>
-      <button class="layer hot" data-jump="24"><b>4 · Gate</b><span>Allowed in a sandbox, or on the host?</span></button>
-      <button class="layer" data-jump="30"><b>5 · Cut</b><span>What is clipped, and where does the rest go?</span></button>
-      <button class="layer move" data-jump="32"><b>6 · Record</b><span>What is stored, and what is sent back?</span></button>
-      <button class="layer" data-jump="35"><b>7 · Child</b><span>What does a child start with?</span></button>
+      <button class="layer shared" data-jump="16"><b>1 · Brief</b><span>What does the harness already know?</span></button>
+      <button class="layer shared" data-jump="20"><b>2 · Prompt</b><span>What is assembled, and in what order?</span></button>
+      <button class="layer" data-jump="24"><b>3 · Call</b><span>Resume from disk, or start cold?</span></button>
+      <button class="layer hot" data-jump="25"><b>4 · Gate</b><span>Allowed in a sandbox, or on the host?</span></button>
+      <button class="layer" data-jump="31"><b>5 · Cut</b><span>What is clipped, and where does the rest go?</span></button>
+      <button class="layer move" data-jump="33"><b>6 · Record</b><span>What is stored, and what is sent back?</span></button>
+      <button class="layer" data-jump="36"><b>7 · Child</b><span>What does a child start with?</span></button>
     </div>
   </div>
   <div class="speaker">Brief, prompt, call, and record belong to the turn. The gate runs when the model proposes a tool. The cut runs when tool output or history is too long. A child starts only when the task tool is called. Question 4 asks whether an allow runs on the host or stays inside a sandbox. In this tree it runs on the host. The order is the review checklist.</div>
 </section>
 
 
-<section class="slide" data-slide="14">
+<section class="slide" data-slide="15">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -611,9 +748,9 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Brief">
         <div class="agenda-k">This step</div>
-        <button data-jump="15"><i>01</i><span><b>Why a brief</b><em>“The build is red” is not a complete task</em></span><small>15</small></button>
-        <button data-jump="16"><i>02</i><span><b>In, and not in</b><em>directory and git yes or no</em></span><small>16</small></button>
-        <button data-jump="17"><i>03</i><span><b>How the repo steers</b><em>AGENTS.md, then CLAUDE.md</em></span><small>17</small></button>
+        <button data-jump="16"><i>01</i><span><b>Why a brief</b><em>“The build is red” is not a complete task</em></span><small>16</small></button>
+        <button data-jump="17"><i>02</i><span><b>In, and not in</b><em>directory and git yes or no</em></span><small>17</small></button>
+        <button data-jump="18"><i>03</i><span><b>How the repo steers</b><em>AGENTS.md, then CLAUDE.md</em></span><small>18</small></button>
       </nav>
     </div>
   </div>
@@ -621,7 +758,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="15">
+<section class="slide" data-slide="16">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">03 · Brief</div>
@@ -638,7 +775,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="16">
+<section class="slide" data-slide="17">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">03 · Brief</div>
@@ -669,7 +806,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="17">
+<section class="slide" data-slide="18">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">03 · Brief</div>
@@ -711,7 +848,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="18">
+<section class="slide" data-slide="19">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -722,9 +859,9 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Prompt">
         <div class="agenda-k">This step</div>
-        <button data-jump="19"><i>01</i><span><b>What is assembled</b><em>agent prompt, then the workspace</em></span><small>19</small></button>
-        <button data-jump="20"><i>02</i><span><b>The order</b><em>agent prompt first</em></span><small>20</small></button>
-        <button data-jump="21"><i>03</i><span><b>Prune</b><em>off until compaction.prune</em></span><small>21</small></button>
+        <button data-jump="20"><i>01</i><span><b>What is assembled</b><em>agent prompt, then the workspace</em></span><small>20</small></button>
+        <button data-jump="21"><i>02</i><span><b>The order</b><em>agent prompt first</em></span><small>21</small></button>
+        <button data-jump="22"><i>03</i><span><b>Prune</b><em>off until compaction.prune</em></span><small>22</small></button>
       </nav>
     </div>
   </div>
@@ -732,7 +869,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="19">
+<section class="slide" data-slide="20">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">04 · Prompt</div>
@@ -748,7 +885,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="20">
+<section class="slide" data-slide="21">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">04 · Prompt</div>
@@ -766,7 +903,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="21">
+<section class="slide" data-slide="22">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">04 · Prompt</div>
@@ -781,7 +918,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="22">
+<section class="slide" data-slide="23">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -792,11 +929,11 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Call and gate">
         <div class="agenda-k">This chapter</div>
-        <button data-jump="23"><i>01</i><span><b>One step of the loop</b><em>resume, call, run, continue</em></span><small>23</small></button>
-        <button data-jump="24"><i>02</i><span><b>What is checked</b><em>name, schema, permission, path</em></span><small>24</small></button>
-        <button data-jump="25"><i>03</i><span><b>Deny, ask, allow</b><em>no rule means ask</em></span><small>25</small></button>
-        <button data-jump="26"><i>04</i><span><b>Four agents</b><em>same gate, different rules</em></span><small>26</small></button>
-        <button data-jump="27"><i>05</i><span><b>A prompt is not a rule</b><em>Explore still allows bash</em></span><small>27</small></button>
+        <button data-jump="24"><i>01</i><span><b>One step of the loop</b><em>resume, call, run, continue</em></span><small>24</small></button>
+        <button data-jump="25"><i>02</i><span><b>What is checked</b><em>name, schema, permission, path</em></span><small>25</small></button>
+        <button data-jump="26"><i>03</i><span><b>Deny, ask, allow</b><em>no rule means ask</em></span><small>26</small></button>
+        <button data-jump="27"><i>04</i><span><b>Four agents</b><em>same gate, different rules</em></span><small>27</small></button>
+        <button data-jump="28"><i>05</i><span><b>A prompt is not a rule</b><em>Explore still allows bash</em></span><small>28</small></button>
       </nav>
     </div>
   </div>
@@ -804,7 +941,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="23">
+<section class="slide" data-slide="24">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Call</div>
@@ -820,7 +957,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="24">
+<section class="slide" data-slide="25">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Gate</div>
@@ -837,7 +974,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="25">
+<section class="slide" data-slide="26">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Gate</div>
@@ -866,7 +1003,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="26">
+<section class="slide" data-slide="27">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Gate</div>
@@ -883,7 +1020,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="27">
+<section class="slide" data-slide="28">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">05 · Gate</div>
@@ -911,7 +1048,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="28">
+<section class="slide" data-slide="29">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -922,11 +1059,11 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Cut and record">
         <div class="agenda-k">This chapter</div>
-        <button data-jump="29"><i>01</i><span><b>Context bloat</b><em>an input-side problem</em></span><small>29</small></button>
-        <button data-jump="30"><i>02</i><span><b>Three cuts</b><em>tool, file, summary input</em></span><small>30</small></button>
-        <button data-jump="31"><i>03</i><span><b>Compaction</b><em>five sections, then prune</em></span><small>31</small></button>
-        <button data-jump="32"><i>04</i><span><b>Kept, and sent back</b><em>two views of one session</em></span><small>32</small></button>
-        <button data-jump="33"><i>05</i><span><b>What is stored</b><em>session, messages, parts, todo</em></span><small>33</small></button>
+        <button data-jump="30"><i>01</i><span><b>Context bloat</b><em>an input-side problem</em></span><small>30</small></button>
+        <button data-jump="31"><i>02</i><span><b>Three cuts</b><em>tool, file, summary input</em></span><small>31</small></button>
+        <button data-jump="32"><i>03</i><span><b>Compaction</b><em>five sections, then prune</em></span><small>32</small></button>
+        <button data-jump="33"><i>04</i><span><b>Kept, and sent back</b><em>two views of one session</em></span><small>33</small></button>
+        <button data-jump="34"><i>05</i><span><b>What is stored</b><em>session, messages, parts, todo</em></span><small>34</small></button>
       </nav>
     </div>
   </div>
@@ -934,7 +1071,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="29">
+<section class="slide" data-slide="30">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Cut</div>
@@ -961,7 +1098,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="30">
+<section class="slide" data-slide="31">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Cut</div>
@@ -977,7 +1114,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="31">
+<section class="slide" data-slide="32">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Cut</div>
@@ -994,7 +1131,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="32">
+<section class="slide" data-slide="33">
   <div class="glow a"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Record</div>
@@ -1022,7 +1159,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="33">
+<section class="slide" data-slide="34">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">06 · Record</div>
@@ -1050,7 +1187,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="34">
+<section class="slide" data-slide="35">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -1061,7 +1198,7 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Child">
         <div class="agenda-k">This step</div>
-        <button data-jump="35"><i>01</i><span><b>What crosses</b><em>the prompt, parent denies, then a task id</em></span><small>35</small></button>
+        <button data-jump="36"><i>01</i><span><b>What crosses</b><em>the prompt, parent denies, then a task id</em></span><small>36</small></button>
       </nav>
     </div>
   </div>
@@ -1069,7 +1206,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="35">
+<section class="slide" data-slide="36">
   <div class="glow b"></div>
   <div class="inner">
     <div class="eyebrow anim">07 · Child</div>
@@ -1099,7 +1236,7 @@ html.notes-view #presenter { display:block; }
 </section>
 
 
-<section class="slide" data-slide="36">
+<section class="slide" data-slide="37">
   <div class="glow a"></div>
   <div class="inner">
     <div class="chapter">
@@ -1110,7 +1247,7 @@ html.notes-view #presenter { display:block; }
       </div>
       <nav class="agenda anim" aria-label="Under the console">
         <div class="agenda-k">The call</div>
-        <button data-jump="37"><i>01</i><span><b>Three owners</b><em>control plane, gateway, sandbox</em></span><small>37</small></button>
+        <button data-jump="2"><i>01</i><span><b>The installation</b><em>control plane, then the data plane</em></span><small>02</small></button>
         <button data-jump="38"><i>02</i><span><b>The revision</b><em>written before anything starts</em></span><small>38</small></button>
         <button data-jump="39"><i>03</i><span><b>The call</b><em>from the worker to CreateSandbox</em></span><small>39</small></button>
         <button data-jump="40"><i>04</i><span><b>What stays apart</b><em>key in custody, workspace, identity</em></span><small>40</small></button>
@@ -1119,33 +1256,6 @@ html.notes-view #presenter { display:block; }
   </div>
   <div class="speaker">Part 1 was the console journey. This part names the same path in the controller. OpenClaw Control Plane stores the revision. Kubernetes Compute owns the Agent gateway. OpenShell owns the harness process and its storage. The Agent Sandbox controller, kubernetes-sigs/agent-sandbox v0.5.2, serves the Sandbox API in agent-sandbox-system and is ready before OpenShell. OCC calls the OpenShell gateway. It does not call that controller. docs/design.md, docs/reference/drivers/openshell-sandbox.md, and docs/guides/deploy/argocd.md.</div>
 </section>
-
-<section class="slide" data-slide="37">
-  <div class="glow b"></div>
-  <div class="inner">
-    <div class="eyebrow anim">03 · Under the console</div>
-    <h2 class="anim">One Agent, three owners</h2>
-    <div class="cards c3 mid anim">
-      <article>
-        <div class="k">OpenClaw Control Plane</div>
-        <h3>The revision</h3>
-        <p>Admits the Agent, the harness, and the sandbox driver. Authorizes the change. The model turn runs later, in the data plane.</p>
-      </article>
-      <article>
-        <div class="k">Kubernetes Compute</div>
-        <h3>The gateway</h3>
-        <p>Starts the Agent gateway in the tenant namespace. Sessions and channels arrive there.</p>
-      </article>
-      <article>
-        <div class="k">OpenShell</div>
-        <h3>The sandbox</h3>
-        <p>Runs Codex, or dedicated OpenClaw, and keeps the workspace. The Agent Sandbox controller is already serving that cluster.</p>
-      </article>
-    </div>
-  </div>
-  <div class="speaker">docs/design.md: OCC owns desired state, authorization, and resource lifecycles. Installation-selected Drivers turn that state into infrastructure. The data plane runs the conversation. docs/reference/drivers/openshell-sandbox.md: OpenShell owns the harness and persistent storage. OCE owns the Agent gateway and revision activation. OpenShell’s controller creates the harness Pod. Install Agent Sandbox 0.5.2 first, in agent-sandbox-system, and wait for its API and conversion webhook. Then install OpenShell. A missing Sandbox API fails the OpenShell render. After an Agent creates a Sandbox, that object is readable through the Sandbox API. docs/guides/deploy/argocd.md and docs/guides/deploy/local-kubernetes-development.md. On a local cluster, oce-system holds OCC and the OpenShell gateway. Tenant oce-* namespaces hold the gateway Pod and the sandboxes.</div>
-</section>
-
 
 <section class="slide" data-slide="38">
   <div class="glow a"></div>
@@ -1224,13 +1334,13 @@ html.notes-view #presenter { display:block; }
     <div class="eyebrow anim">04 · Takeaway</div>
     <h2 class="anim">Seven places to point when you review an agent</h2>
     <div class="ledger anim">
-      <button class="row" data-jump="16"><span class="num">01</span><strong>Brief</strong><span>Directory, platform, git yes or no. Not the branch, the files, or a README.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="20"><span class="num">02</span><strong>Prompt</strong><span>Agent or provider prompt first. Environment and instruction files next.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="23"><span class="num">03</span><strong>Call</strong><span>It resumes from the transcript on disk, then calls the model once per step.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="25"><span class="num">04</span><strong>Gate</strong><span>Last rule wins. An allow here runs on the host. Another allow can stay in a sandbox.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="30"><span class="num">05</span><strong>Cut</strong><span>2,000 lines or 50 KiB. The rest is saved. The newest exchange is kept.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="32"><span class="num">06</span><strong>Record</strong><span>The model sees a summary and the recent tail. The store keeps the full turn.</span><span class="go">Open →</span></button>
-      <button class="row" data-jump="35"><span class="num">07</span><strong>Child</strong><span>Fresh prompt. The parent waits. One level, unless depth is raised.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="17"><span class="num">01</span><strong>Brief</strong><span>Directory, platform, git yes or no. Not the branch, the files, or a README.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="21"><span class="num">02</span><strong>Prompt</strong><span>Agent or provider prompt first. Environment and instruction files next.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="24"><span class="num">03</span><strong>Call</strong><span>It resumes from the transcript on disk, then calls the model once per step.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="26"><span class="num">04</span><strong>Gate</strong><span>Last rule wins. An allow here runs on the host. Another allow can stay in a sandbox.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="31"><span class="num">05</span><strong>Cut</strong><span>2,000 lines or 50 KiB. The rest is saved. The newest exchange is kept.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="33"><span class="num">06</span><strong>Record</strong><span>The model sees a summary and the recent tail. The store keeps the full turn.</span><span class="go">Open →</span></button>
+      <button class="row" data-jump="36"><span class="num">07</span><strong>Child</strong><span>Fresh prompt. The parent waits. One level, unless depth is raised.</span><span class="go">Open →</span></button>
     </div>
   </div>
   <div class="speaker">Each row is a question for any coding agent, and the answer in this checkout. Open jumps back to that picture. The sandbox in the gate row is process confinement inside this OpenCode tree. An allow here runs on the host. OpenClaw Enterprise places Codex or OpenClaw in the Agent Sandbox. That journey is at the start of the deck. In this tree the brief has the directory and git yes or no, not the branch. The agent prompt comes first. The loop resumes from the database. The last matching rule wins, and an allow runs on the host. Tool output defaults to 2,000 lines or 50 KiB. The model sees a summary and the recent tail. A child starts from a fresh prompt, the parent waits, and depth defaults to 1.</div>
